@@ -329,9 +329,10 @@ p,li{text-wrap:pretty}
 .other img{max-height:100%;max-width:100%;object-fit:contain}
 .other figcaption{margin-top:10px;font-size:15px}
 .rail .im img,.other .im img{cursor:pointer}
-.lb-x{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 24px 32px;background:rgba(8,10,9,.94);opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
+.lb-x{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 24px 32px;background:rgba(8,10,9,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
 .lb-x.on{opacity:1;visibility:visible;transition:opacity .18s}
-.lb-x img{max-width:min(1400px,100%,var(--nw,9999px));max-height:min(calc(100svh - 140px),var(--nh,9999px));object-fit:contain;border-radius:12px}
+.lb-x img{box-sizing:border-box;max-width:min(1400px,100%,var(--nw,9999px));max-height:min(calc(100svh - 140px),var(--nh,9999px));object-fit:contain;border-radius:12px}
+.lb-x img.st{padding:clamp(16px,5%,56px)}
 .lb-x p{margin:0;color:var(--mut);font-size:15px}
 .lb-x button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:400 24px/1 "Inter Tight",sans-serif;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.lb-x,.lb-x.on{transition:none}}
@@ -711,7 +712,7 @@ for(const r of document.querySelectorAll('.rail')){let on=false,sx=0,sl=0,d=0,lx
  const close=()=>{lb.classList.remove('on');document.documentElement.style.overflow='';if(last)last.focus({preventScroll:true})};
  lb.addEventListener('click',close);addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='Tab'){e.preventDefault();lc.focus()}});
  document.querySelectorAll('.rail .im img,.other .im img').forEach(im=>{im.tabIndex=0;im.setAttribute('role','button');
-  const open=()=>{last=im;li.src=im.currentSrc||im.src;const fs=im.dataset.full;if(fs){const f=new Image();f.onload=()=>{if(last===im&&lb.classList.contains('on'))li.src=fs};f.src=fs};li.alt=im.alt;const c=im.closest('figure').querySelector('figcaption');lp.textContent=c?c.textContent:'';lb.classList.add('on');document.documentElement.style.overflow='hidden';lc.focus({preventScroll:true})};
+  const open=()=>{last=im;const card=im.closest('.im'),ph=card.classList.contains('ph');li.classList.toggle('st',!ph);li.style.background=ph?'':getComputedStyle(card).backgroundImage;li.src=im.currentSrc||im.src;const fs=im.dataset.full;if(fs){const f=new Image();f.onload=()=>{if(last===im&&lb.classList.contains('on'))li.src=fs};f.src=fs};li.alt=im.alt;const c=im.closest('figure').querySelector('figcaption');lp.textContent=c?c.textContent:'';lb.classList.add('on');document.documentElement.style.overflow='hidden';lc.focus({preventScroll:true})};
   im._open=open;if(!im.closest('.rail'))im.addEventListener('click',open);im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
  // rails capture the mouse pointer for dragging, so find the photo under the click point
  document.querySelectorAll('.rail').forEach(r=>r.addEventListener('click',e=>{const t=document.elementFromPoint(e.clientX,e.clientY),im=t&&t.closest('.im')&&t.closest('.im').querySelector('img');if(im&&im._open)im._open()}))}
