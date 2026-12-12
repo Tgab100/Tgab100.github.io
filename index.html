@@ -122,7 +122,7 @@ p,li{text-wrap:pretty}
 .tlr button{all:unset;cursor:pointer;box-sizing:border-box;width:100%}
 .tlr button:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:8px}
 .tlr b{position:absolute;left:-64px;top:0;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-weight:500;font-size:15px;transition:background .3s,color .3s,border-color .3s}
-.tlr li.on b{background:var(--acc);border-color:var(--acc);color:#141414}
+.tlr li.on b,.tlr li.done b{background:var(--acc);border-color:var(--acc);color:#141414}
 .tlr h4{margin:0;font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.025em;line-height:44px}
 .tlr button{display:block}
 .tlr dl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
@@ -302,6 +302,8 @@ p,li{text-wrap:pretty}
  .steps .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .stx{display:block;margin:16px 0 0;min-height:calc(3*1.45em);font-size:17px;line-height:1.45;color:var(--ink)}.stx .abc{margin-top:10px;font-size:16px;color:var(--mut)}}
 @media(max-width:700px){.hs>.how{padding:14px 0}}
+/* phones: more scroll per step so pinned sections don't race */
+@media(max-width:700px){.hs{height:calc(var(--hh,600px) + (var(--n) - 1)*135svh)}.tl{height:calc(100svh + 200svh)}}
 @media(prefers-reduced-motion:reduce){.hs{height:auto}.hs>.how{position:relative;top:0;min-height:0}}
 /* concepts */
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
@@ -625,7 +627,7 @@ const tlGo=a=>{tlm.classList.remove('pend');const to=tlV[a];tlAp=to.ap;cancelAni
  if(TRM){tlCur.t=to.t;tlCur.r=to.r;tlShow();return}const f={...tlCur},ms=f.t===0?1300:900,t0=performance.now(),ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
  const st=t=>{const p=Math.min(1,(t-t0)/ms),e=ez(p);tlCur.t=f.t+(to.t-f.t)*e;tlCur.r=f.r+(to.r-f.r)*e;tlShow();if(p<1)tlRaf=requestAnimationFrame(st)};tlRaf=requestAnimationFrame(st)};
 const tlBurst=()=>{if(TRM)return;for(const [el,c] of [[swI,'spin'],[rgI,'go']]){el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c)}};
-const tlSet=k=>{const n=tims.length-1;tlr.style.setProperty('--p',(k/n).toFixed(4));const a=Math.round(k);lis.forEach((l,i)=>l.classList.toggle('on',i===a));if(a!==tlA){if(tlA>=0&&tlSeen){tlGo(a);tlBurst()}tlA=a}
+const tlSet=k=>{const n=tims.length-1;tlr.style.setProperty('--p',(k/n).toFixed(4));const a=Math.round(k);lis.forEach((l,i)=>{l.classList.toggle('on',i===a);l.classList.toggle('done',i<a)});if(a!==tlA){if(tlA>=0&&tlSeen){tlGo(a);tlBurst()}tlA=a}
  tims.forEach((m,i)=>{const d=Math.abs(k-i),o=TRM?(i===a?1:0):Math.min(1,Math.max(0,(0.5-d)/0.06));m.style.opacity=o.toFixed(3);m.style.transform=TRM?'':`scale(${(0.94+0.06*o).toFixed(4)})`})};
 function tlUpdate(){if(!tl.offsetParent||TRM)return;const r=tl.getBoundingClientRect(),ph=tl.firstElementChild.offsetHeight,p=Math.min(1,Math.max(0,(60-r.top)/Math.max(1,r.height-ph)));const k=p*(tims.length-1);tls.classList.remove('settle');tlSet(k);clearTimeout(tlIdle);tlIdle=setTimeout(()=>{const a=Math.round(k);tls.classList.add('settle');tims.forEach((m,i)=>{m.style.opacity=i===a?'1':'0';m.style.transform=''})},150)}
 let tlIdle=0;const tls=document.getElementById('tls');
