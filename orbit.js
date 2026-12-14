@@ -348,10 +348,13 @@ function setup(root) {
   const config=assemblies[root.id];
   const effects=document.createElement('div');
   effects.className='effects';
-  const icon=shape=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+shape+'</svg>';
+  const icon=(shape,size=21)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+shape+'</svg>';
   effects.innerHTML='<button type="button" class="explode">Explode</button>'+
-    (config.shell?'<button type="button" class="glass" aria-label="Transparent" title="Transparent" aria-pressed="false">'+
-      icon('<circle cx="9" cy="9" r="6.5"/><circle cx="15" cy="15" r="6.5"/>')+'<span>Transparent</span></button>':'')+
+    (config.shell?'<button type="button" class="glass" aria-label="Transparent shell" title="Transparent shell" aria-pressed="false">'+
+      icon('<path d="M11 2.5q1-.6 2 0l7 4q1 .6 1 1.7v7.6q0 1.1-1 1.7l-7 4q-1 .6-2 0l-7-4q-1-.6-1-1.7V8.2q0-1.1 1-1.7Z"/>'+
+        '<path d="M3.3 7 12 12l8.7-5M12 12v10"/>'+
+        '<path d="M3.3 17 12 12l8.7 5M12 2v10" stroke-width="1.4" stroke-dasharray="1.5 2.6" opacity=".86"/>',22)+
+      '<span>Transparent</span></button>':'')+
     '<button type="button" class="labels" aria-label="Labels" title="Labels" aria-pressed="false" hidden>'+
       icon('<path d="M3 3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/>')+'<span>Labels</span></button>';
   const explode=effects.querySelector('.explode');
@@ -360,7 +363,7 @@ function setup(root) {
   const enabled=b=>b?.getAttribute('aria-pressed')==='true';
   for(const b of effects.querySelectorAll('[aria-pressed]'))b.addEventListener('click',()=>{
     b.setAttribute('aria-pressed',!enabled(b));
-    announce(b.getAttribute('aria-label')+(enabled(b)?' on':' off'));
+    if(b===labels)announce(enabled(labels)?'Labels on':'Labels off');
     request();
   });
   explode.onclick=toggle;
@@ -668,7 +671,7 @@ function updateControls(touch){
       '<div><b>Reset</b> with the Home key.</div>';
   for(const guide of document.querySelectorAll('.view-guide')){
     const shell=guide.parentElement.querySelector('.glass') ?
-      '<div>The <b>overlapping circles</b> make the shell transparent.</div>' : '';
+      '<div>Use the <b>X-ray cube</b> to see through the shell.</div>' : '';
     guide.innerHTML='<strong>Viewer controls</strong>'+instructions+
       '<div class="dock-guide">'+shell+'<div>The <b>tag</b> shows part labels in the exploded view.</div></div>';
   }
