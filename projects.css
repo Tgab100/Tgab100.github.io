@@ -1,0 +1,335 @@
+/* Fold the cover into a short header while the project is open. */
+.ib[aria-expanded=true]{grid-template-columns:1fr auto;grid-template-rows:auto auto;min-height:0;gap:6px 16px;padding:clamp(17px,2vw,28px) clamp(22px,3vw,46px)}
+.ib[aria-expanded=true] .th{display:none}
+.ib[aria-expanded=true] span{font-size:clamp(27px,3vw,42px);max-width:none}
+.ib[aria-expanded=true] .pm{grid-area:1/2/3;align-self:center}
+.ipi>*:first-child{margin-top:0}
+.ip h3{line-height:1.1}
+.ip button{font-family:inherit;cursor:pointer}
+.choices{display:flex;gap:5px;align-items:stretch;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:18px}
+.choices button{background:white;border:0;color:var(--ink);font-size:var(--caption-size);font-weight:600;padding:8px 22px;min-height:var(--tap-size);border-radius:99px;transition:background .18s,color .18s}
+.choices button:focus-visible{position:relative;z-index:1;outline-offset:1px}
+@media(hover:hover){.choices button:hover{background:var(--soft,#eeeaff)}}
+.choices button[aria-selected=true]{color:white;background:var(--blue)}
+.chapter[hidden],.inside[hidden]{display:none}
+.brief{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,5vw,76px);margin-block:26px}
+.ipi>.brief:last-child{margin-bottom:0}
+.brief p,.comparison p{margin:0;font-size:var(--body-size);line-height:1.5;color:var(--ink);max-width:64ch}
+.brief a{white-space:nowrap;color:var(--blue);text-underline-offset:.18em}
+.results{display:flex;margin:0;gap:clamp(20px,3.2vw,54px);flex:none}
+.results div{display:flex;flex-direction:column-reverse;gap:4px;border-left:2px solid var(--tint);padding-left:clamp(14px,1.5vw,22px)}
+.results dd{margin:0;font-weight:600;letter-spacing:-.05em;line-height:1.15;font-size:clamp(27px,3vw,44px);color:var(--blue)}
+.results dt{font-size:15px;color:var(--mut)}
+
+/* Product overview and annotated diagrams share the same frame. */
+.how .bp .pl{border-color:var(--line);background:white}
+.comparison{padding:clamp(20px,3vw,42px);border-radius:var(--panel-radius)}
+.comparison p{margin-top:10px}
+.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.compare-grid button{display:grid;background:white;border:0;border-radius:18px;padding:clamp(18px,2.1vw,30px);color:var(--ink);text-align:left;font:inherit;transition:transform .25s,box-shadow .25s}
+@media(hover:hover){.compare-grid button:hover{transform:translateY(-3px);box-shadow:0 10px 25px #3822a51a}}
+.compare-grid img{width:100%;height:clamp(116px,13vw,202px);object-fit:contain;margin:8px 0}
+.compare-grid strong{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.04em;color:var(--ink);font-weight:600}
+.compare-grid span{color:var(--mut)}
+.compare-grid span+span:not(.build-order){display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.compare-grid b{font-weight:600;color:var(--ink)}
+
+/* Software walkthrough, followed by the gallery. */
+.gal{margin-top:var(--panel-gap)}
+.other strong{display:block;color:var(--ink);font-size:clamp(18px,1.55vw,22px);line-height:1.2;letter-spacing:-.025em;margin-bottom:6px}
+.other img{transition:transform .5s}
+@media(hover:hover){.other .im:hover img{transform:scale(1.06)}}
+
+@media(max-width:940px){
+ .brief{align-items:start;flex-direction:column;gap:18px}
+ .brief p{max-width:100%}
+ .results{gap:clamp(18px,8vw,70px)}
+ .compare-grid{gap:10px}
+ .compare-grid button{font-size:15px}
+}
+@media(max-width:700px){
+ .ipi{padding-block:16px 46px}
+ .ipi>.brief:last-child{padding-top:18px;border-top:1px solid var(--line);margin-top:12px}
+ .brief{margin-block:20px}
+ .brief p,.comparison p{font-size:16px}
+ .results dt{font-size:14px;line-height:1.25}
+ .results div{justify-content:flex-end;padding-left:12px}
+ .choices{width:100%;gap:2px;margin-bottom:14px}
+ .choices button{flex:auto;padding:6px 3px;font-size:clamp(13px,3.6vw,16px)}
+ .how .bp .pl{font-size:clamp(12px,3.2vw,14px)}
+ .how .bp .pl{padding:4px 8px}
+ .comparison{padding:16px}
+ .compare-grid{grid-template-columns:1fr;margin-top:14px}
+ .compare-grid button{grid-template-columns:37% 1fr;column-gap:14px;align-items:center;padding:12px}
+ .compare-grid img{grid-row:1/6;margin:0;height:96px}
+ .compare-grid span+span:not(.build-order){padding-top:4px;margin-top:4px}
+ .other{gap:24px 12px}
+ .other strong{font-size:17px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .chapter:not([hidden]){animation:panel-in .24s ease-out}
+ @keyframes panel-in{from{opacity:.35}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ .other img,.compare-grid button,.steps button,.choices button{transition:none}
+}
+
+/* Shared controls and playback */
+[hidden]{display:none!important}
+.effects button{display:inline-grid;place-items:center;cursor:pointer;background:white;color:var(--ink);font:600 var(--control-size)/1.25 var(--sans);border:1px solid var(--control-border);border-radius:99px;min-width:var(--tap-size);height:var(--tap-size);padding:0 14px}
+@media(hover:hover){.effects button:hover{border-color:var(--blue);color:var(--blue)}}
+.effects button[aria-pressed=true],
+.orbit-surface[aria-pressed=true] ~ .effects .explode{background:var(--blue);color:white;border-color:var(--blue)}
+.how .bp .pl{font-weight:600;color:var(--ink)}
+.how .bp .pl{padding:3px 8px}
+.brief .maker{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 20px;background:var(--blue);color:white;text-decoration:none;font:600 var(--caption-size)/1.3 var(--sans);border-radius:99px;flex:none}
+@media(hover:hover){.maker:hover{background:var(--ink)}}
+.compare-grid .build-order{color:var(--blue);font:var(--label);letter-spacing:.08em;text-transform:uppercase}
+@media(hover:hover){.compare-grid button:hover strong{color:var(--blue)}}
+.compare-grid b,.results dd{color:var(--ink)}
+.comparison{padding:clamp(18px,2.6vw,34px)}
+/* Assembly overlays stay in the viewer when it expands. */
+.orbit button[hidden]{display:none}
+.orbit .orbit-surface{touch-action:none}
+:is(.render-stage,.diagram-stage) .results{position:absolute;bottom:18px;left:18px;gap:18px;background:#fffffff5;padding:13px 17px;border-radius:17px;box-shadow:0 2px 12px #201d2610;pointer-events:none;transition:opacity .24s}
+:is(.render-stage,.diagram-stage) .results div{border:0;gap:1px;padding:0}
+:is(.render-stage,.diagram-stage) .results div+div{border-left:1px solid var(--line);padding-left:17px}
+:is(.render-stage,.diagram-stage) .results dd{font-size:clamp(22px,1.8vw,28px)}
+:is(.render-stage,.diagram-stage) .results dt{font-size:14px;letter-spacing:0}
+@media(min-width:941px){.orbit:is(.zoomed,.exploding,.placeholder,.panned)+.results{opacity:0}}
+.orbit .effects{display:flex;gap:6px;position:absolute;top:14px;left:14px;z-index:4}
+.part-layer,.part-layer svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+ .part-layer span{position:absolute;left:0;top:0;font:500 15px/1.25 var(--sans);color:var(--ink);white-space:nowrap;text-shadow:0 0 4px white,0 0 2px white}
+.part-layer path{stroke:#29263b;stroke-width:1;stroke-opacity:.62;fill:none;stroke-linecap:round}
+@starting-style{.part-layer:not([hidden]){opacity:0}}
+@media(max-width:700px){.part-layer span{font-size:13px}.part-layer path{stroke-width:.85}}
+@media(max-width:940px){
+ .orbit .effects{left:8px;top:8px}
+}
+@media(max-width:700px){
+ .ip .choices button{font-size:14px}
+ .orbit .effects{gap:4px}
+ .effects button{padding:0 11px}
+ .orbit .orbit-tools{gap:4px}
+ .compare-grid span{font-size:14px}
+ .other figcaption{font-size:15px}
+ .ib em{gap:7px;letter-spacing:.055em}
+}
+@media(max-width:380px){
+ .ip .choices button{font-size:13px}
+ .effects button{padding:0 9px;font-size:13px}
+ .orbit .orbit-tools{gap:2px}
+ .compare-grid button{padding:10px;column-gap:9px;grid-template-columns:34% 1fr}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .orbit:not(.expanded){height:75svh}
+}
+
+
+/* On narrow displays the return control takes the place of the brand icon,
+   leaving project text and viewer controls unobstructed. */
+@media(max-width:1380px){
+ .jump-top{width:40px;height:40px;inset:17px auto auto calc(5vw - 3px);box-shadow:none;border:0}
+ .jump-top svg{width:20px;height:20px}
+ body:has(.jump-top:not([hidden])) .nav .brand:before{visibility:hidden}
+}
+@media(max-width:860px){.jump-top{top:11px}}
+@media(max-width:700px){.jump-top{left:16px}}
+@media(max-width:385px){.jump-top{left:9px}}
+@media(max-width:520px){
+ .orbit .effects{gap:4px}
+ .compare-grid .build-order{letter-spacing:.05em}
+}
+@media(min-width:1381px){.jump-top{right:max(10px,calc((100vw - 1392px)/2 - 60px))}}
+.choices,.choices button,.effects button,.maker{touch-action:manipulation}
+.choices button:focus-visible,.steps button:focus-visible{outline-offset:1px}
+
+@media(max-width:940px){
+ :is(.render-stage,.diagram-stage) .results{position:static;background:none;border-radius:0;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:15px 0;border-bottom:1px solid var(--line)}
+ .orbit+.results div,.diagram-stage .results div{padding:0;border:0;text-align:center;gap:2px}
+ .orbit+.results div+div,.diagram-stage .results div+div{border-left:1px solid var(--line)}
+ .orbit+.results dd,.diagram-stage .results dd{font-size:clamp(21px,5vw,25px);letter-spacing:-.03em}
+ .orbit+.results dt,.diagram-stage .results dt{font-size:14px;color:var(--mut)}
+ .render-stage+.brief{margin-top:16px}
+}
+
+.part-layer{transition:opacity .15s ease-out}
+
+/* Render statistics use one treatment across diagrams and interactive views. */
+.render-stage,.diagram-stage{position:relative}
+/* Model actions and view tools stay anchored when the assembly moves. */
+.orbit .effects,.orbit .orbit-tools{top:max(14px,env(safe-area-inset-top))}
+.orbit .effects{flex-wrap:wrap;max-width:calc(100% - 196px)}
+.orbit-tools .gesture-help{font:600 18px/1 var(--sans)}
+.orbit:not(.ready) :is(.gesture-help,.orbit-reset,.glass,.labels),
+.orbit:not(.ready,.stills) .effects{display:none}
+.drag-hint{
+ position:absolute;right:24px;bottom:23px;pointer-events:none;
+ color:var(--ink);font:500 15px/1.4 var(--sans);
+ opacity:0;transition:opacity .3s;
+}
+.orbit.ready:not(.interacted) .drag-hint{opacity:.8}
+.view-guide{
+ position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 53px);right:14px;z-index:6;
+ color:var(--ink);background:white;border-radius:18px;box-shadow:0 6px 28px #211a4130;
+ width:min(344px,calc(100% - 20px));max-height:calc(100% - 86px);overflow:auto;
+ padding:17px 19px;line-height:1.4;font-size:15px;overscroll-behavior:contain
+}
+.view-guide div{margin-top:8px}
+.view-guide strong{font-size:18px}
+.view-guide b,.view-guide strong{font-weight:600}
+@media(max-width:940px){
+ .orbit .effects,.orbit .orbit-tools{top:max(10px,env(safe-area-inset-top))}
+ .orbit .orbit-tools{right:8px}
+ .drag-hint{bottom:14px;right:18px;font-size:14px}
+ .view-guide{right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 50px);max-height:calc(100% - 72px)}
+}
+@media(max-width:700px){
+ .orbit .effects{max-width:calc(100% - 152px)}
+ .effects button{padding-inline:10px}
+ .view-guide{font-size:14px;padding:14px}
+ .view-guide div{margin-top:5px}
+}
+@media(max-width:380px){
+ .effects button{padding-inline:8px}
+ .orbit .effects{max-width:calc(100% - 146px)}
+}
+@media(max-width:356px){
+ .orbit .orbit-tools .gesture-help{position:absolute;top:45px;right:0}
+ .orbit .effects{max-width:calc(100% - 108px)}
+ .view-guide{top:102px;max-height:calc(100% - 112px)}
+}
+@media(prefers-reduced-motion:reduce){.drag-hint{transition:none}}
+
+
+
+
+.app-demo{
+ display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;
+ gap:4%;padding:clamp(26px,4vw,58px) clamp(34px,7vw,106px);
+ background:linear-gradient(116deg,#fafdec 10%,var(--soft));border-radius:var(--panel-radius);margin-top:var(--panel-gap)
+}
+.tour-title{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.tour-play{background:white;color:var(--ink);border:1px solid var(--control-border);width:var(--tap-size);height:var(--tap-size);flex:none;border-radius:50%;display:grid;place-items:center;padding:0}
+@media(hover:hover){.tour-play:hover{background:var(--blue);color:white}}
+.tour-play svg{width:18px;height:18px;fill:currentColor}
+.tour-play.playing .play-icon,.tour-play:not(.playing) .pause-icon{display:none}
+.tour-chapters{display:grid;margin-top:clamp(18px,2.2vw,36px);gap:5px}
+.tour-chapters button{
+ position:relative;padding:16px 8px 17px 22px;background:none;border:none;color:var(--mut);
+ text-align:left;font:inherit;line-height:1.4;border-radius:0 12px 12px 0
+}
+.tour-chapters button:before,.tour-chapters button:after{
+ content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:#2213491f;border-radius:6px
+}
+.tour-chapters button:after{height:var(--progress,0%);background:var(--blue)}
+.tour-chapters b{display:block;letter-spacing:-.035em;font-size:clamp(19px,1.6vw,24px);font-weight:600;color:var(--ink)}
+.tour-chapters span{display:block;font-size:clamp(16px,1.2vw,18px);max-width:37ch;margin-top:5px}
+.tour-chapters button[aria-pressed=true],.tour-chapters button:hover{background:#ffffff92}
+.tour-chapters button[aria-pressed=true] b,.tour-chapters button:hover b{color:var(--blue)}
+.tour-screen{
+ margin:auto;width:min(100%,34svh,344px);aspect-ratio:393/852;position:relative;
+ background:white;box-shadow:0 16px 38px #38400324,0 0 0 1px #2c371019;
+ border:5px solid white;border-radius:24px;overflow:hidden;box-sizing:content-box
+}
+.tour-screen figure,.tour-screen img,.tour-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;margin:0}
+.tour-screen{isolation:isolate}
+.tour-screen figure[aria-hidden=true]{visibility:hidden}
+.tour-screen figure.previous{visibility:visible;z-index:1}
+.tour-screen figure.current{z-index:2}
+.tour-screen video{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .tour-chapters button,.tour-chapters b{transition:background-color .45s,color .45s}
+}
+.tour-screen video.has-frame{opacity:1}
+.tour-caption{display:none}
+@media(max-width:760px){
+ .app-demo{display:block;padding:20px 14px 24px}
+ .tour-title{gap:6px}
+ .tour-chapters{display:flex;gap:6px;margin:10px 0 0}
+ .tour-chapters button{flex:1;text-align:center;border-radius:10px 10px 0 0;padding:11px 0 13px}
+ .tour-chapters button:before,.tour-chapters button:after{top:auto;bottom:0;width:100%;height:3px}
+ .tour-chapters button:after{width:var(--progress,0%)}
+ .tour-chapters b{font-size:clamp(14px,3.9vw,17px)}
+ .tour-chapters span{display:none}
+ .tour-caption{margin:0 auto;display:grid;place-items:center;text-align:center;max-width:40ch;font-size:15px;line-height:1.38;min-height:76px;padding:8px 0}
+ .tour-screen{width:min(94%,31svh,320px);border-width:3px;border-radius:20px}
+}
+
+/* The assembled view and numbered frames share the same image space. */
+.how{display:block;margin:0;container:diagram / inline-size}
+.how h3{text-align:center;font-size:var(--section-size);margin:0 auto 16px}
+.diagram-art{position:relative;user-select:none;-webkit-user-select:none}
+.diagram-art .view{touch-action:pan-y pinch-zoom;width:100%;height:clamp(380px,57svh,580px);aspect-ratio:auto}
+.diagram-art .view img{-webkit-user-drag:none;pointer-events:none}
+.show-step .view{cursor:pointer}
+.diagram-art .overview{padding:30px 8% 94px}
+.diagram-art .hc{top:calc(50% - 32px);width:min(91cqw,calc((100cqh - 116px)*var(--r)));pointer-events:none}
+.how .steps{
+ display:flex;align-items:center;gap:3px;list-style:none;padding:4px;margin:0;
+ position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;
+ max-width:calc(100% - 16px);border:1px solid #26174011;background:#fffffff5;
+ box-shadow:0 3px 14px #21184812;border-radius:32px
+}
+.how .steps button,.how .step-reset{
+ display:grid;place-items:center;width:44px;height:44px;cursor:pointer;
+ padding:0;border:0;border-radius:50%;color:var(--ink);background:transparent;
+ font:600 16px/1 var(--sans);font-variant-numeric:tabular-nums;touch-action:manipulation
+}
+.how .step-reset{
+ position:absolute;right:14px;top:14px;background:white;border:1px solid var(--control-border);
+ box-shadow:0 2px 10px #2118480b
+}
+.how .steps button.preview{color:white;background:var(--blue)}
+@media(hover:hover){.how .step-reset:hover{background:var(--blue);color:white}}
+/* Leave room for the centered step controls when both metrics are overlaid. */
+@media(min-width:941px) and (max-width:1100px){
+ .how[data-step="fixture"] .results{gap:10px;padding:12px;max-width:calc(50% - 110px)}
+ .how[data-step="fixture"] .results div+div{padding-left:10px}
+}
+.how .step-caption{
+ text-align:center;font-size:clamp(16px,2cqw,20px);font-weight:500;line-height:1.4;
+ margin:0 auto;padding:0 8px;min-height:64px;display:grid;place-items:center
+}
+.how:not(.show-step) .step-caption{font-size:15px;color:var(--mut);font-weight:400}
+.how:not(.show-step) .step-caption:before{content:"Select a number to see how it works."}
+@container diagram (max-width:740px){
+ .diagram-art .view{height:auto;aspect-ratio:1.15}
+ .how[data-step="button"] .view{aspect-ratio:.94}
+ .diagram-art .overview{padding:6% 6% 74px}
+ .diagram-art .hc{top:calc(50% - 30px);width:min(93cqw,calc((100cqh - 86px)*var(--r)))}
+ .how .step-reset{right:10px;top:10px;width:40px;height:40px}
+ .how .steps{bottom:11px;gap:2px}
+ .how:not(.show-step) .step-caption:before{content:"Swipe the picture or tap a number."}
+}
+@media(max-width:940px){
+ /* Reserve the same space for the overview metrics and the step description. */
+ .how .diagram-stage .results{padding:0;min-height:64px;align-items:center}
+ .how:not(.show-step) .step-caption{min-height:34px}
+ .how.show-step .step-caption{min-height:98px;padding:4px 0}
+ .diagram-stage .results div:only-child{grid-column:1/-1}
+ .how .diagram-stage .results{border-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+ @container diagram (max-width:740px){
+  .how[data-step="button"] .view{aspect-ratio:.8}
+  .diagram-art .bp{top:calc(50% - 10px);width:min(93cqw,calc((100cqh - 140px)*var(--r)))}
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ .effects button,.tour-play,.brief .maker,.how .steps button,.step-reset{transition:background-color .18s,color .18s}
+ .step-reset:not([hidden]){animation:reveal-reset .2s ease-out}
+ @keyframes reveal-reset{from{opacity:0;transform:scale(.9)}}
+
+ /* Identically framed close-ups dissolve in place, leaving the section view fixed. */
+ .how .bp{--press-ratio:1.78;grid-template-columns:76fr 32fr 440fr;grid-template-rows:44fr 189fr 58fr}
+ .how .bp .w2{grid-row:2;z-index:1}
+ .how .bp .p2{grid-row:3}
+ .how .bp .w2,.how .bp .p2{opacity:0}
+ .how .bp.on .w2,.how .bp.on .pl{animation:press-cycle 2.2s ease-in-out infinite}
+ .how .bp.on .p1{animation-name:press-before}
+ .how .bp.on .p2{animation-name:press-after}
+ @keyframes press-cycle{0%,30%,100%{opacity:0}50%,80%{opacity:1}}
+ @keyframes press-before{0%,32%,98%,100%{opacity:1}40%,90%{opacity:0}}
+ @keyframes press-after{0%,40%,90%,100%{opacity:0}48%,82%{opacity:1}}
+}
