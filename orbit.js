@@ -172,7 +172,7 @@ function renderer(gl, mesh, homePitch) {
   gl.enable(gl.DEPTH_TEST);
   const track=cameraTrack(mesh,homePitch);
   let oldKey='',rot;
-  return (progress,yaw,pitch,zoom,transparent,panX,panY) => {
+  return (progress,yaw,pitch,zoom,transparent,panX,panY,dockSpace) => {
     const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
     const key=[yaw,pitch,w,h].join('/');
     if(key!==oldKey){
@@ -202,8 +202,8 @@ function renderer(gl, mesh, homePitch) {
     // Dragging the part never changes zoom, even if the projected bounds change.
     const width=gl.canvas.clientWidth,height=gl.canvas.clientHeight;
     const compact=width<=940 || height<410;
-    const top=compact ? 53 : 20;
-    const bottom=compact ? 33 : 42;
+    const top=dockSpace ? 30 : compact ? 53 : 20;
+    const bottom=dockSpace || (compact ? 33 : 42);
     const view=Math.max(.52,1-(top+bottom)/height);
     const offset=(top-bottom)/height;
     const scale=zoom*Math.min(w/halfWidth,h*view/halfHeight);
@@ -261,7 +261,7 @@ const assemblies={
     [7,'Rear arm',[35,-212,-52]],
     [55,'Camera',[-97,-56,-101]],
   ]},
-  falXa:{shell:[3, 4, 5, 0],parts:[
+  falXa:{mobileCenter:.078,shell:[3, 4, 5, 0],parts:[
     [5,'Lid',[-41,23,241]],
     [15,'6S battery',[-44,81,-283]],
     [10,'Power lead',[5,5,199],[-4,24,121]],
@@ -348,15 +348,19 @@ function setup(root) {
   const config=assemblies[root.id];
   const effects=document.createElement('div');
   effects.className='effects';
+  const icon=shape=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+shape+'</svg>';
   effects.innerHTML='<button type="button" class="explode">Explode</button>'+
-    (config.shell?'<button type="button" class="glass" aria-pressed="false">Transparent</button>':'')+
-    '<button type="button" class="labels" aria-pressed="false" hidden>Labels</button>';
+    (config.shell?'<button type="button" class="glass" aria-label="Transparent" title="Transparent" aria-pressed="false">'+
+      icon('<circle cx="9" cy="9" r="6.5"/><circle cx="15" cy="15" r="6.5"/>')+'<span>Transparent</span></button>':'')+
+    '<button type="button" class="labels" aria-label="Labels" title="Labels" aria-pressed="false" hidden>'+
+      icon('<path d="M3 3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/>')+'<span>Labels</span></button>';
   const explode=effects.querySelector('.explode');
   const glass=effects.querySelector('.glass');
   const labels=effects.querySelector('.labels');
   const enabled=b=>b?.getAttribute('aria-pressed')==='true';
   for(const b of effects.querySelectorAll('[aria-pressed]'))b.addEventListener('click',()=>{
     b.setAttribute('aria-pressed',!enabled(b));
+    announce(b.getAttribute('aria-label')+(enabled(b)?' on':' off'));
     request();
   });
   explode.onclick=toggle;
@@ -365,7 +369,7 @@ function setup(root) {
   const help=document.createElement('button');
   help.type='button';
   help.className='gesture-help';
-  help.textContent='?';
+  help.innerHTML=icon('<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 1.7M12 17h.01"/>')+'<span>?</span>';
   help.title='Viewer controls';
   help.setAttribute('aria-label',help.title);
   help.setAttribute('aria-expanded','false');
@@ -379,7 +383,20 @@ function setup(root) {
   const hint=document.createElement('span');
   hint.className='drag-hint';
   hint.setAttribute('aria-hidden','true');
-  root.append(effects,guide,hint);
+  const controls=document.createElement('div');
+  controls.className='orbit-controls';
+  controls.append(tools,effects);
+  const status=document.createElement('span');
+  status.className='dock-status';
+  status.setAttribute('role','status');
+  root.append(controls,guide,hint,status);
+  let statusTimer;
+  function announce(message){
+    if(!controls.offsetHeight)return;
+    clearTimeout(statusTimer);
+    status.textContent=message;
+    statusTimer=setTimeout(()=>status.textContent='',1200);
+  }
   function showGuide(show){
     guide.hidden=!show;
     help.setAttribute('aria-expanded',show);
@@ -423,7 +440,13 @@ function setup(root) {
       progress=reduced.matches ? target : progress+clamp(target-progress,-delta,delta);
       last=time;
     }
-    const project=draw(progress,yaw,pitch,zoom,enabled(glass)?config.shell:null,panX,panY);
+    // On mobile, frame the model above the dock, including the safe area.
+    const labelMargin=root.clientWidth>root.clientHeight ? 24 : 12;
+    const dockSpace=controls.offsetHeight ? root.clientHeight-controls.offsetTop+labelMargin : 0;
+    // Center the assembled silhouette in the initial mobile view.
+    const center=dockSpace && config.mobileCenter ?
+      config.mobileCenter*(1-progress)*Math.max(0,Math.cos(yaw-start[0]*radians))**8 : 0;
+    const project=draw(progress,yaw,pitch,zoom,enabled(glass)?config.shell:null,panX-center,panY,dockSpace);
     labels.hidden=progress!==1;
     callouts(enabled(labels)?project:null,root.clientWidth,root.clientHeight);
     root.classList.toggle('exploding',progress>0);
@@ -493,6 +516,7 @@ function setup(root) {
   function home(){
     translate(0,0);showGuide(false);
     yaw=start[0]*radians; pitch=start[1]*radians; zoom=1;
+    announce('View reset');
     request();
   }
   reset.addEventListener('click',home);
@@ -643,7 +667,10 @@ function updateControls(touch){
       '<div><b>Zoom</b> with Ctrl + scroll or the − / + keys.</div>'+
       '<div><b>Reset</b> with the Home key.</div>';
   for(const guide of document.querySelectorAll('.view-guide')){
-    guide.innerHTML='<strong>Viewer controls</strong>'+instructions;
+    const shell=guide.parentElement.querySelector('.glass') ?
+      '<div>The <b>overlapping circles</b> make the shell transparent.</div>' : '';
+    guide.innerHTML='<strong>Viewer controls</strong>'+instructions+
+      '<div class="dock-guide">'+shell+'<div>The <b>tag</b> shows part labels in the exploded view.</div></div>';
   }
   for(const hint of document.querySelectorAll('.drag-hint')){
     hint.textContent=touch?'Drag with one finger to rotate':'Drag to rotate';

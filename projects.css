@@ -79,7 +79,7 @@
 .effects button{display:inline-grid;place-items:center;cursor:pointer;background:white;color:var(--ink);font:600 var(--control-size)/1.25 var(--sans);border:1px solid var(--control-border);border-radius:99px;min-width:var(--tap-size);height:var(--tap-size);padding:0 14px}
 @media(hover:hover){.effects button:hover{border-color:var(--blue);color:var(--blue)}}
 .effects button[aria-pressed=true],
-.orbit-surface[aria-pressed=true] ~ .effects .explode{background:var(--blue);color:white;border-color:var(--blue)}
+.orbit-surface[aria-pressed=true] ~ .orbit-controls .explode{background:var(--blue);color:white;border-color:var(--blue)}
 .how .bp .pl{font-weight:600;color:var(--ink)}
 .how .bp .pl{padding:3px 8px}
 .brief .maker{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 20px;background:var(--blue);color:white;text-decoration:none;font:600 var(--caption-size)/1.3 var(--sans);border-radius:99px;flex:none}
@@ -108,17 +108,12 @@
 }
 @media(max-width:700px){
  .ip .choices button{font-size:14px}
- .orbit .effects{gap:4px}
- .effects button{padding:0 11px}
- .orbit .orbit-tools{gap:4px}
  .compare-grid span{font-size:14px}
  .other figcaption{font-size:15px}
  .ib em{gap:7px;letter-spacing:.055em}
 }
 @media(max-width:380px){
  .ip .choices button{font-size:13px}
- .effects button{padding:0 9px;font-size:13px}
- .orbit .orbit-tools{gap:2px}
  .compare-grid button{padding:10px;column-gap:9px;grid-template-columns:34% 1fr}
 }
 @media(max-height:500px) and (orientation:landscape){
@@ -137,7 +132,6 @@
 @media(max-width:700px){.jump-top{left:16px}}
 @media(max-width:385px){.jump-top{left:9px}}
 @media(max-width:520px){
- .orbit .effects{gap:4px}
  .compare-grid .build-order{letter-spacing:.05em}
 }
 @media(min-width:1381px){.jump-top{right:max(10px,calc((100vw - 1392px)/2 - 60px))}}
@@ -158,6 +152,8 @@
 /* Render statistics use one treatment across diagrams and interactive views. */
 .render-stage,.diagram-stage{position:relative}
 /* Model actions and view tools stay anchored when the assembly moves. */
+.orbit-controls{display:contents}
+.orbit-controls :is(.effects,.gesture-help) svg,.dock-guide,.dock-status{display:none}
 .orbit .effects,.orbit .orbit-tools{top:max(14px,env(safe-area-inset-top))}
 .orbit .effects{flex-wrap:wrap;max-width:calc(100% - 196px)}
 .orbit-tools .gesture-help{font:600 18px/1 var(--sans)}
@@ -185,19 +181,59 @@
  .view-guide{right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 50px);max-height:calc(100% - 72px)}
 }
 @media(max-width:700px){
- .orbit .effects{max-width:calc(100% - 152px)}
- .effects button{padding-inline:10px}
  .view-guide{font-size:14px;padding:14px}
  .view-guide div{margin-top:5px}
 }
-@media(max-width:380px){
- .effects button{padding-inline:8px}
- .orbit .effects{max-width:calc(100% - 146px)}
-}
-@media(max-width:356px){
- .orbit .orbit-tools .gesture-help{position:absolute;top:45px;right:0}
- .orbit .effects{max-width:calc(100% - 108px)}
- .view-guide{top:102px;max-height:calc(100% - 112px)}
+/* Right-handed dock. Keep the primary action stationary when Labels appears. */
+@media(max-width:700px),(max-width:940px) and (pointer:coarse){
+ .orbit{
+  --tap-size:44px;--dock-right:12px;--dock-bottom:14px;--tool-top:12px;
+  --tool-shadow:0 2px 10px #20165215,0 1px 2px #2016520d;
+  container:viewer / inline-size;display:flex
+ }
+ .orbit .part-layer span{font-size:13px}
+ .orbit.expanded{
+  --dock-right:max(12px,env(safe-area-inset-right));
+  --dock-bottom:max(14px,env(safe-area-inset-bottom));
+  --tool-top:max(12px,env(safe-area-inset-top))
+ }
+ .orbit-controls{
+  display:flex;align-items:center;gap:1px;margin:auto var(--dock-right) var(--dock-bottom) auto;
+  padding:5px 5px 5px 6px;background:white;border-radius:40px;box-shadow:var(--tool-shadow);z-index:5
+ }
+ .orbit .orbit-tools,.orbit .effects{display:contents}
+ .orbit-controls button{padding:0;border:0;touch-action:manipulation}
+ .orbit-controls :is(.effects,.gesture-help) svg,.dock-guide{display:block}
+ .orbit-controls button span{display:none}
+ .orbit-controls .gesture-help{order:1}
+ .orbit-controls .expand-view{order:2}
+ .orbit-controls .orbit-reset{order:3}
+ .orbit-controls .orbit-tools::after{content:"";order:4;width:1px;height:20px;background:var(--line);margin:0 3px}
+ .orbit-controls .glass{order:5}
+ .orbit .orbit-controls .explode{
+  order:6;min-width:95px;padding:0 10px;margin-left:4px;font-size:14px;
+  background:var(--blue);color:white;box-shadow:0 3px 10px #3a1f9c28
+ }
+ .orbit-controls button[aria-pressed=true]{box-shadow:0 3px 10px #3a1f9c28}
+ .dock-status:not(:empty){
+  display:block;position:absolute;z-index:4;top:var(--tool-top);left:12px;pointer-events:none;
+  font:500 14px/1.35 var(--sans);background:white;padding:7px 12px;border-radius:20px;box-shadow:var(--tool-shadow)
+ }
+ .orbit .drag-hint{inset:calc(var(--tool-top) + 6px) auto auto 16px;max-width:calc(100% - 130px)}
+ .orbit .view-guide{right:var(--dock-right);top:var(--tool-top);max-height:calc(100% - var(--tool-top) - var(--dock-bottom) - 62px)}
+ .orbit.stills img{padding:14px 0 calc(58px + var(--dock-bottom))}
+ @container viewer (max-width:368px){
+  .orbit-controls .gesture-help{position:absolute;top:var(--tool-top);right:var(--dock-right);box-shadow:var(--tool-shadow)}
+  .orbit .view-guide{top:calc(var(--tool-top) + 50px);max-height:calc(100% - var(--tool-top) - var(--dock-bottom) - 112px)}
+ }
+ @container viewer (max-width:330px){
+  .orbit-controls{padding:4px;gap:0}
+  .orbit-controls .orbit-tools::after{display:none}
+  .orbit .orbit-controls .explode{min-width:90px;margin-left:2px}
+ }
+ @container viewer (max-width:300px){
+  .orbit-controls .expand-view{position:absolute;top:var(--tool-top);right:calc(var(--dock-right) + 50px);box-shadow:var(--tool-shadow)}
+ }
 }
 @media(prefers-reduced-motion:reduce){.drag-hint{transition:none}}
 
