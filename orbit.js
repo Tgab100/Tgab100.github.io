@@ -376,16 +376,9 @@ function setup(root) {
   guide.id=root.id+'-guide';
   guide.hidden=true;
   help.setAttribute('aria-controls',guide.id);
-  guide.innerHTML='<strong>Viewer controls</strong>'+
-    '<div><b>Tap the model</b> to explode or reassemble.</div>'+
-    '<div><b>Rotate</b> by dragging with one finger or a mouse.</div>'+
-    '<div><b>Pan</b> with two fingers or Ctrl + drag.</div>'+
-    '<div><b>Zoom</b> with a pinch or Ctrl + scroll.</div>'+
-    '<div>On the model, use <b>arrow keys</b> to rotate, <b>Ctrl + arrows</b> to pan, <b>− / +</b> to zoom and <b>Home</b> to reset.</div>';
   const hint=document.createElement('span');
   hint.className='drag-hint';
   hint.setAttribute('aria-hidden','true');
-  hint.textContent='Drag to rotate';
   root.append(effects,guide,hint);
   function showGuide(show){
     guide.hidden=!show;
@@ -457,6 +450,7 @@ function setup(root) {
       callouts=makeCallouts(root,mesh,config.parts);
       draw=renderer(gl,mesh,start[1]*radians);
       duration=mesh.steps.length*205;
+      surface.setAttribute('aria-describedby',guide.id);
       request();
     }catch(error){
       console.warn('Using assembly stills',error);
@@ -630,4 +624,34 @@ function setup(root) {
   });
 }
 document.querySelectorAll('.orbit').forEach(setup);
+
+// Start with the primary pointer, then follow the actual input on hybrid devices.
+const coarse=matchMedia('(pointer: coarse)');
+let usingTouch;
+function updateControls(touch){
+  if(touch===usingTouch)return;
+  usingTouch=touch;
+  document.documentElement.toggleAttribute('data-touch',touch);
+  const instructions=touch
+    ? '<div><b>Tap the model</b> to explode or reassemble.</div>'+
+      '<div><b>Rotate</b> by dragging with one finger.</div>'+
+      '<div><b>Pan</b> by dragging with two fingers.</div>'+
+      '<div><b>Zoom</b> by pinching or spreading two fingers.</div>'
+    : '<div><b>Click the model</b> to explode or reassemble.</div>'+
+      '<div><b>Rotate</b> by dragging or using the arrow keys.</div>'+
+      '<div><b>Pan</b> with Ctrl + drag or Ctrl + arrows.</div>'+
+      '<div><b>Zoom</b> with Ctrl + scroll or the − / + keys.</div>'+
+      '<div><b>Reset</b> with the Home key.</div>';
+  for(const guide of document.querySelectorAll('.view-guide')){
+    guide.innerHTML='<strong>Viewer controls</strong>'+instructions;
+  }
+  for(const hint of document.querySelectorAll('.drag-hint')){
+    hint.textContent=touch?'Drag with one finger to rotate':'Drag to rotate';
+  }
+}
+updateControls(coarse.matches);
+coarse.addEventListener('change',e=>updateControls(e.matches));
+document.addEventListener('pointerdown',e=>{
+  if(e.pointerType)updateControls(e.pointerType!=='mouse');
+},true);
 })();

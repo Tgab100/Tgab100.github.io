@@ -293,6 +293,7 @@
 }
 .how:not(.show-step) .step-caption{font-size:15px;color:var(--mut);font-weight:400}
 .how:not(.show-step) .step-caption:before{content:"Select a number to see how it works."}
+html[data-touch] .how:not(.show-step) .step-caption:before{content:"Swipe the picture or tap a number."}
 @container diagram (max-width:740px){
  .diagram-art .view{height:auto;aspect-ratio:1.15}
  .how[data-step="button"] .view{aspect-ratio:.94}
@@ -300,7 +301,6 @@
  .diagram-art .hc{top:calc(50% - 30px);width:min(93cqw,calc((100cqh - 86px)*var(--r)))}
  .how .step-reset{right:10px;top:10px;width:40px;height:40px}
  .how .steps{bottom:11px;gap:2px}
- .how:not(.show-step) .step-caption:before{content:"Swipe the picture or tap a number."}
 }
 @media(max-width:940px){
  /* Reserve the same space for the overview metrics and the step description. */
