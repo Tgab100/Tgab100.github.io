@@ -22,9 +22,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .nav ul li:last-child a:hover{background:var(--ink)}
 .nav ul svg{width:16px}
 .nav .brand b{font-size:17px;font-weight:600}
-.nav .brand svg{display:none}
-.nav .brand:before{content:"";width:34px;height:34px;background:repeating-conic-gradient(from 0deg,#5a3be6 0deg 17deg,transparent 17deg 36deg);border-radius:50%;transition:transform .7s}
-.nav .brand:hover:before{transform:rotate(108deg)}
+.nav .brand::before{content:"";width:34px;height:34px;background:center/contain no-repeat url("logo.svg")}
 .grid-head{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin-block:clamp(46px,5vw,90px) clamp(38px,4vw,65px)}
 .grid-head h1,#about h2,.contact h2{margin:0;font:700 clamp(52px,6.7vw,110px)/1 var(--sans);letter-spacing:-.05em;word-spacing:.035em}
 .grid-head h1 em,#about h2 em,.contact h2 em{font:italic 1.03em/.9 Georgia,serif;color:var(--blue);letter-spacing:-.055em}
