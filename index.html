@@ -307,9 +307,9 @@ p,li{text-wrap:pretty}
   <div class="ip" id="p-smart-planter" role="region" aria-label="Self-Watering Smart Planter" hidden>
  <div class="ipi">
  <div class="render-stage">
- <div class="orbit" id="potXa" data-angle="40 19" data-mesh="img/assembly/pot.mesh.js" data-closed="img/assembly/smartpot.webp" data-open="img/assembly/smartpot-exploded.webp">
+ <div class="orbit" id="potXa" data-angle="220 19" data-model="smart-pot" data-closed="models/smart-pot-closed.webp" data-open="models/smart-pot-open.webp">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Smart planter. Toggle exploded view.">
-   <img src="img/assembly/smartpot.webp" loading="lazy" draggable="false" alt="">
+   <img src="models/smart-pot-closed.webp" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
   </button>
   <div class="orbit-tools">
@@ -330,29 +330,29 @@ p,li{text-wrap:pretty}
     </button>
    </div>
    <div class="tour-chapters" role="group" aria-label="App walkthrough">
-    <button id="tab-schedule" type="button" aria-controls="schedule"><b>Plant setup</b><span>Choose basil to set a daily watering time and a target moisture level.</span></button>
-    <button id="tab-readings" type="button" aria-controls="readings"><b>Moisture</b><span>See how the soil dries between waterings and when the tank will need a refill.</span></button>
-    <button id="tab-alerts" type="button" aria-controls="alerts"><b>Alerts</b><span>Open a low-water alert to check the tank level, soil moisture and battery.</span></button>
+    <button id="tab-schedule" type="button" aria-controls="schedule"><b>Plant setup</b><span>Connect a pot, pick its plant and color, and get a watering schedule to match.</span></button>
+    <button id="tab-readings" type="button" aria-controls="readings"><b>Moisture</b><span>Open basil to see its soil, tank and battery, plus every watering this week.</span></button>
+    <button id="tab-alerts" type="button" aria-controls="alerts"><b>Alerts</b><span>Filter the garden to the plants that need water, a charge or a cooler spot.</span></button>
    </div>
    <p class="tour-caption"></p>
   </div>
   <div class="tour-screen">
    <figure id="schedule">
-    <img src="img/smartpot-setup.jpg" alt="Choose basil to set a daily watering time and a target moisture level.">
+    <img src="img/smartpot-setup.jpg" alt="Connect a pot, pick its plant and color, and get a watering schedule to match.">
     <video muted playsinline preload="metadata" poster="img/smartpot-setup.jpg" aria-label="Plant setup" controlslist="nodownload">
      <source src="img/smartpot-setup.webm" type="video/webm">
      <source src="img/smartpot-setup.mp4" type="video/mp4">
     </video>
    </figure>
    <figure id="readings" hidden>
-    <img src="img/smartpot-moisture.jpg" alt="See how the soil dries between waterings and when the tank will need a refill.">
+    <img src="img/smartpot-moisture.jpg" alt="Open basil to see its soil, tank and battery, plus every watering this week.">
     <video muted playsinline preload="metadata" poster="img/smartpot-moisture.jpg" aria-label="Moisture" controlslist="nodownload">
      <source src="img/smartpot-moisture.webm" type="video/webm">
      <source src="img/smartpot-moisture.mp4" type="video/mp4">
     </video>
    </figure>
    <figure id="alerts" hidden>
-    <img src="img/smartpot-alerts.jpg" alt="Open a low-water alert to check the tank level, soil moisture and battery.">
+    <img src="img/smartpot-alerts.jpg" alt="Filter the garden to the plants that need water, a charge or a cooler spot.">
     <video muted playsinline preload="metadata" poster="img/smartpot-alerts.jpg" aria-label="Alerts" controlslist="nodownload">
      <source src="img/smartpot-alerts.webm" type="video/webm">
      <source src="img/smartpot-alerts.mp4" type="video/mp4">
@@ -402,9 +402,9 @@ p,li{text-wrap:pretty}
  <button type="button" id="tab-falcon" role="tab" aria-selected="false" aria-controls="falcon" tabindex="-1">Falcon</button>
  </div>
  <div id="five-inch" class="chapter" role="tabpanel" aria-labelledby="tab-five-inch" hidden> <div class="render-stage">
- <div class="orbit" id="finXa" data-angle="39 24" data-mesh="img/assembly/fin.mesh.js" data-closed="img/assembly/five-inch.webp" data-open="img/assembly/five-inch-exploded.webp">
+ <div class="orbit" id="finXa" data-angle="39 24" data-model="five-inch" data-closed="models/five-inch-closed.webp" data-open="models/five-inch-open.webp">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="5-inch FPV drone. Toggle exploded view.">
-   <img src="img/assembly/five-inch.webp" loading="lazy" draggable="false" alt="">
+   <img src="models/five-inch-closed.webp" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
   </button>
   <div class="orbit-tools">
@@ -457,9 +457,9 @@ p,li{text-wrap:pretty}
  <div class="im"><img loading="lazy" src="img/fin_sec34.webp" data-full="img/full/fin_sec34.webp" alt="5-inch drone three-quarter section"></div>
  <figcaption>Section, three-quarter</figcaption></figure></div></div></div>
  <div id="skyhopper" class="chapter" role="tabpanel" aria-labelledby="tab-skyhopper" hidden> <div class="render-stage">
- <div class="orbit" id="skyXa" data-angle="142 24" data-mesh="img/assembly/sky.mesh.js" data-closed="img/assembly/skyhopper.webp" data-open="img/assembly/skyhopper-exploded.webp">
+ <div class="orbit" id="skyXa" data-angle="142 24" data-model="skyhopper" data-shell data-closed="models/skyhopper-closed.webp" data-open="models/skyhopper-open.webp">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Skyhopper. Toggle exploded view.">
-   <img src="img/assembly/skyhopper.webp" loading="lazy" draggable="false" alt="">
+   <img src="models/skyhopper-closed.webp" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
   </button>
   <div class="orbit-tools">
@@ -515,9 +515,9 @@ p,li{text-wrap:pretty}
  <div class="im"><img loading="lazy" src="img/sky_sec34.webp" data-full="img/full/sky_sec34.webp" alt="Skyhopper three-quarter section"></div>
  <figcaption>Section, three-quarter</figcaption></figure></div></div></div>
  <div id="falcon" class="chapter" role="tabpanel" aria-labelledby="tab-falcon" hidden> <div class="render-stage">
- <div class="orbit" id="falXa" data-angle="143 22" data-mesh="img/assembly/fal.mesh.js" data-closed="img/assembly/falcon.webp" data-open="img/assembly/falcon-exploded.webp">
+ <div class="orbit" id="falXa" data-angle="143 22" data-model="falcon" data-shell data-mobile-center=".078" data-closed="models/falcon-closed.webp" data-open="models/falcon-open.webp">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Falcon. Toggle exploded view.">
-   <img src="img/assembly/falcon.webp" loading="lazy" draggable="false" alt="">
+   <img src="models/falcon-closed.webp" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
   </button>
   <div class="orbit-tools">
@@ -1002,7 +1002,8 @@ new ResizeObserver(queueNav).observe(document.querySelector('main'));
 syncNav();
 }
 </script>
-<script src="orbit.js?v=4"></script>
+<script src="model3d.js"></script>
+<script src="orbit.js?v=5"></script>
 <script src="portfolio.js"></script>
 
 </body>
