@@ -187,7 +187,7 @@ p,li{text-wrap:pretty}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.how .view>*{transition:none}.ib span, .ip.resizing{transition:none;animation:none}}
 </style>
 <link rel="stylesheet" href="portfolio.css?v=5">
-<link rel="stylesheet" href="projects.css?v=4">
+<link rel="stylesheet" href="projects.css?v=5">
 </head>
 <body id="top">
 <nav class="nav" aria-label="Sections"><div class="w">
@@ -323,42 +323,11 @@ p,li{text-wrap:pretty}
  </div>
  <div class="brief"><p>Three load cells weigh the planter to guide watering. I designed the two-layer ESP32-C3 board, wrote the firmware and built the web app. Four design iterations cut parts cost by 31%.</p></div>
  <section class="app-demo" aria-labelledby="app-title">
-  <div>
-   <div class="tour-title"><h3 id="app-title">Smart Pot app</h3>
-    <button class="tour-play" type="button" aria-label="Play walkthrough">
-     <svg viewBox="0 0 20 20" aria-hidden="true"><path class="play-icon" d="M4 2L18 10L4 18Z"/><path class="pause-icon" d="M4 2H8V18H4ZM12 2H16V18H12Z"/></svg>
-    </button>
-   </div>
-   <div class="tour-chapters" role="group" aria-label="App walkthrough">
-    <button id="tab-schedule" type="button" aria-controls="schedule"><b>Plant setup</b><span>Connect a pot, pick its plant and color, and get a watering schedule to match.</span></button>
-    <button id="tab-readings" type="button" aria-controls="readings"><b>Moisture</b><span>Open basil to see its soil, tank and battery, plus every watering this week.</span></button>
-    <button id="tab-alerts" type="button" aria-controls="alerts"><b>Alerts</b><span>Filter the garden to the plants that need water, a charge or a cooler spot.</span></button>
-   </div>
-   <p class="tour-caption"></p>
+  <div class="app-intro">
+   <h3 id="app-title">SmartPot app</h3>
+   <a class="try-demo" href="https://smart-pot-v1.web.app/?demo=1" target="_blank" rel="noopener">Try demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
   </div>
-  <div class="tour-screen">
-   <figure id="schedule">
-    <img src="img/smartpot-setup.jpg" alt="Connect a pot, pick its plant and color, and get a watering schedule to match.">
-    <video muted playsinline preload="metadata" poster="img/smartpot-setup.jpg" aria-label="Plant setup" controlslist="nodownload">
-     <source src="img/smartpot-setup.webm" type="video/webm">
-     <source src="img/smartpot-setup.mp4" type="video/mp4">
-    </video>
-   </figure>
-   <figure id="readings" hidden>
-    <img src="img/smartpot-moisture.jpg" alt="Open basil to see its soil, tank and battery, plus every watering this week.">
-    <video muted playsinline preload="metadata" poster="img/smartpot-moisture.jpg" aria-label="Moisture" controlslist="nodownload">
-     <source src="img/smartpot-moisture.webm" type="video/webm">
-     <source src="img/smartpot-moisture.mp4" type="video/mp4">
-    </video>
-   </figure>
-   <figure id="alerts" hidden>
-    <img src="img/smartpot-alerts.jpg" alt="Filter the garden to the plants that need water, a charge or a cooler spot.">
-    <video muted playsinline preload="metadata" poster="img/smartpot-alerts.jpg" aria-label="Alerts" controlslist="nodownload">
-     <source src="img/smartpot-alerts.webm" type="video/webm">
-     <source src="img/smartpot-alerts.mp4" type="video/mp4">
-    </video>
-   </figure>
-  </div>
+  <img class="app-still" src="img/smartpot-garden.webp" width="786" height="1412" loading="lazy" alt="SmartPot garden showing healthy Monstera, a refill reminder for Basil and a low battery on Peace lily.">
  </section>
  <div class="gal">
  <div class="hd">
@@ -838,162 +807,6 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
   for(const event of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(event,end);
   show(0);
 });
-
-
-(() => {
-// Swap only after the next clip is ready. Keep the last painted screen during a seek.
-const tour=document.querySelector('.app-demo');
-const chapters=[...tour.querySelectorAll('.tour-chapters button')];
-const clips=chapters.map(b=>document.getElementById(b.getAttribute('aria-controls')).querySelector('video'));
-const playback=tour.querySelector('.tour-play'),description=tour.querySelector('.tour-caption');
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-let active=0,shown=0,inView=false,paused=motion.matches,version=0,raf=0,fade,captionFade;
-let cancelPending=()=>{};
-function syncPlayback(){
-  cancelAnimationFrame(raf);
-  const clip=clips[active];
-  playback.hidden=!!clip.error;
-  playback.setAttribute('aria-label',clip.paused?'Play walkthrough':'Pause walkthrough');
-  playback.classList.toggle('playing',!clip.paused);
-  function progress(){
-    const t=clip.duration>0?clip.currentTime/clip.duration:0;
-    chapters[active].style.setProperty('--progress',String(Math.min(1,t)));
-    if(!clip.paused&&!clip.ended&&inView&&!document.hidden)raf=requestAnimationFrame(progress);
-  }
-  progress();
-}
-function reveal(index,frame){
-  if(index!==active)return;
-  const previous=shown,clip=clips[index];
-  clip.classList.toggle('has-frame',frame);
-  if(previous===index)return;
-  shown=index;
-  fade?.cancel();captionFade?.cancel();
-  clips.forEach((v,i)=>{
-    const screen=v.parentElement;
-    screen.classList.toggle('current',i===index);
-    screen.classList.toggle('previous',i===previous);
-    screen.setAttribute('aria-hidden',i!==index);
-  });
-  description.textContent=chapters[index].querySelector('span').textContent;
-  const old=clips[previous].parentElement;
-  if(motion.matches){old.classList.remove('previous');return}
-  const timing={duration:240,easing:'cubic-bezier(.2,0,.2,1)'};
-  fade=clip.parentElement.animate([{opacity:0},{opacity:1}],timing);
-  fade.onfinish=()=>{if(index===shown)old.classList.remove('previous')};
-  captionFade=description.animate([{opacity:.35},{opacity:1}],timing);
-}
-function awaitFrame(){
-  cancelPending();
-  const id=version,index=active,clip=clips[index];
-  let handle,timer;
-  function clear(){
-    if(handle!=null)clip.cancelVideoFrameCallback?.(handle);
-    clearTimeout(timer);
-    clip.removeEventListener('loadeddata',ready);
-    clip.removeEventListener('seeked',ready);
-    cancelPending=()=>{};
-  }
-  function paint(){
-    if(id!==version||clip.seeking||clip.readyState<2)return;
-    clear();
-    reveal(index,true);
-  }
-  function ready(){
-    if(id!==version||clip.seeking||clip.readyState<2||handle!=null)return;
-    // A paused first frame may never get a video callback on iOS.
-    if(!clip.requestVideoFrameCallback||clip.paused){paint();return}
-    handle=clip.requestVideoFrameCallback(paint);
-    clearTimeout(timer);timer=setTimeout(paint,180);
-  }
-  cancelPending=clear;
-  clip.addEventListener('loadeddata',ready);
-  clip.addEventListener('seeked',ready);
-  timer=setTimeout(()=>{if(id===version)reveal(index,false)},650);
-  ready();
-}
-function watchTour(){
-  const index=active,clip=clips[index],id=version;
-  if(!inView||document.hidden||paused||clip.error){
-    clip.pause();syncPlayback();return;
-  }
-  if(clip.paused){
-    clip.play().catch(()=>{
-      if(id!==version||!inView||document.hidden||paused||!clip.paused)return;
-      reveal(index,false);syncPlayback();
-    });
-  }
-}
-function chooseChapter(index){
-  if(index===active&&!clips[index].ended){
-    watchTour();return; // Tapping a playing chapter must never rewind it.
-  }
-  version++;cancelPending();
-  clips[active].pause();
-  active=index;
-  chapters.forEach((button,i)=>{
-    button.setAttribute('aria-pressed',String(i===index));
-    button.style.setProperty('--progress',i<index?'1':'0');
-  });
-  const clip=clips[index];
-  clip.classList.remove('has-frame');
-  if(clip.currentTime)clip.currentTime=0;
-  if(clip.error||paused||!inView||document.hidden)reveal(index,false);
-  else awaitFrame();
-  watchTour();syncPlayback();
-}
-clips.forEach((clip,i)=>{
-  const b=chapters[i],screen=clip.parentElement;
-  screen.hidden=false;
-  screen.classList.toggle('current',i===active);
-  screen.setAttribute('aria-hidden',i!==active);
-  b.setAttribute('aria-pressed',i===active);
-  b.onclick=()=>{paused=false;chooseChapter(i)};
-  clip.addEventListener('playing',()=>{
-    if(i!==active||paused||!inView||document.hidden){clip.pause();return}
-    if(!clip.classList.contains('has-frame'))awaitFrame();
-    syncPlayback();
-    // Prime one chapter, without starting a second player or using mobile data saver.
-    const next=clips[(i+1)%clips.length];
-    if(!motion.matches&&!navigator.connection?.saveData&&next.readyState<2)next.preload='auto';
-  });
-  clip.addEventListener('pause',()=>{if(i===active)syncPlayback()});
-  clip.addEventListener('ended',()=>{
-    if(i!==active||!clip.ended)return;
-    if(!motion.matches&&inView&&!document.hidden&&!paused)chooseChapter((i+1)%clips.length);
-    else{paused=true;syncPlayback()}
-  });
-  clip.addEventListener('error',()=>{
-    clip.classList.remove('has-frame');
-    if(i===active){cancelPending();reveal(i,false);syncPlayback()}
-  });
-});
-playback.onclick=()=>{
-  const clip=clips[active];
-  paused=!clip.paused;
-  if(!paused&&clip.ended)chooseChapter(active===clips.length-1?0:active);
-  else watchTour();
-};
-function openScreen(){
-  const index=clips.findIndex(c=>'#'+c.parentElement.id===location.hash);
-  if(index>=0)chooseChapter(index);
-}
-description.textContent=chapters[0].querySelector('span').textContent;
-syncPlayback();openScreen();
-window.addEventListener('hashchange',openScreen);
-document.addEventListener('visibilitychange',watchTour);
-window.addEventListener('pagehide',()=>clips[active].pause());
-window.addEventListener('pageshow',watchTour);
-motion.addEventListener('change',()=>{
-  if(motion.matches){paused=true;fade?.finish();captionFade?.finish();watchTour()}
-});
-new IntersectionObserver(entries=>{
-  const ratio=entries[entries.length-1].intersectionRatio;
-  const visible=inView?ratio>.12:ratio>=.45;
-  if(visible!==inView){inView=visible;watchTour()}
-},{threshold:[0,.12,.45]}).observe(tour.querySelector('.tour-screen'));
-
-})();
 
 // rails: swipe on touch; with a mouse, drag freely and glide to a stop (no snapping, so nothing springs back)
 for(const r of document.querySelectorAll('.rail')){let on=false,sx=0,sl=0,d=0,lx=0,lt=0,v=0,raf=0;
