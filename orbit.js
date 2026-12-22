@@ -117,17 +117,13 @@ function setup(root) {
       icon('<path d="M11 2.5q1-.6 2 0l7 4q1 .6 1 1.7v7.6q0 1.1-1 1.7l-7 4q-1 .6-2 0l-7-4q-1-.6-1-1.7V8.2q0-1.1 1-1.7Z"/>'+
         '<path d="M3.3 7 12 12l8.7-5M12 12v10"/>'+
         '<path d="M3.3 17 12 12l8.7 5M12 2v10" stroke-width="1.4" stroke-dasharray="1.5 2.6" opacity=".86"/>',22)+
-      '<span>Transparent</span></button>':'')+
-    '<button type="button" class="labels" aria-label="Labels" title="Labels" aria-pressed="true" hidden>'+
-      icon('<path d="M3 3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/>')+'<span>Labels</span></button>';
+      '<span>Transparent</span></button>':'');
   const explode=effects.querySelector('.explode');
   const glass=effects.querySelector('.glass');
-  const labels=effects.querySelector('.labels');
   const enabled=b=>b?.getAttribute('aria-pressed')==='true';
   for(const b of effects.querySelectorAll('[aria-pressed]'))b.addEventListener('click',()=>{
     b.setAttribute('aria-pressed',!enabled(b));
     if(b===glass)applyGlass();
-    if(b===labels)announce(enabled(labels)?'Labels on':'Labels off');
     request();
   });
   explode.onclick=toggle;
@@ -227,9 +223,8 @@ function setup(root) {
       y:-((top-bottom)/(2*h)+panY)*h-photoY*scale*focus};
   }
   function drawn(){
-    const open=engine.amount===1;
-    labels.hidden=!open;
-    callouts(open&&enabled(labels));
+    // Part labels show whenever the model is fully open.
+    callouts(engine.amount===1);
     root.classList.toggle('exploding',engine.amount>0);
     root.classList.toggle('zoomed',zoom>1.01);
     root.classList.toggle('panned',!!(panX||panY));
@@ -471,7 +466,7 @@ function updateControls(touch){
     const shell=guide.parentElement.querySelector('.glass') ?
       '<div>Use the <b>X-ray cube</b> to see through the shell.</div>' : '';
     guide.innerHTML='<strong>Viewer controls</strong>'+instructions+
-      '<div class="dock-guide">'+shell+'<div>The <b>tag</b> hides or shows the part labels in the exploded view.</div></div>';
+      (shell&&'<div class="dock-guide">'+shell+'</div>');
   }
   for(const hint of document.querySelectorAll('.drag-hint')){
     hint.textContent=touch?'Drag with one finger to rotate':'Drag to rotate';
