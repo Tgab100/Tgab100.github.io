@@ -105,7 +105,8 @@ function setup(root) {
   let engine, model, track, loading=false, visible=false, fallback=false;
   const pointers=new Map();
   let gesture,callouts;
-  const mobileCenter=Number(root.dataset.mobileCenter||0);
+  // Horizontal and vertical centre of the home silhouette (mm), then its fit factor.
+  const [photoX,photoY,fit]=(root.dataset.portrait||'0 0 1').split(' ').map(Number);
   const effects=document.createElement('div');
   effects.className='effects';
   const icon=(shape,size=21)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+shape+'</svg>';
@@ -215,11 +216,13 @@ function setup(root) {
     const top=dockSpace ? 30 : compact ? 53 : 20;
     const bottom=dockSpace || (compact ? 33 : 42);
     const view=Math.max(.52,1-(top+bottom)/h);
-    // Center the assembled silhouette in the initial mobile view.
-    const center=dockSpace && mobileCenter ?
-      mobileCenter*(1-progress/path.steps.length)*Math.max(0,Math.cos(yaw-start[0]*radians))**8 : 0;
-    return {center:[x,y,z],scale:.5*zoom*Math.min(w/halfWidth,h*view/halfHeight),
-      x:(panX-center)*w,y:-((top-bottom)/(2*h)+panY)*h};
+    // Fade the small home offset as the model turns or opens. Keep orbit scale fixed.
+    const nearHome=Math.max(0,1-progress/4);
+    const blend=nearHome*nearHome*(3-2*nearHome);
+    const focus=blend*Math.max(0,Math.cos(yaw-start[0]*radians)*Math.cos(pitch-start[1]*radians))**8;
+    const scale=.5*zoom*(1+(fit-1)*blend)*Math.min(w/halfWidth,h*view/halfHeight);
+    return {center:[x,y,z],scale,x:panX*w-photoX*scale*focus,
+      y:-((top-bottom)/(2*h)+panY)*h-photoY*scale*focus};
   }
   function drawn(){
     const open=engine.amount===1;
@@ -246,6 +249,8 @@ function setup(root) {
       pixelRatio:w=>Math.min(devicePixelRatio||1,2,1600/Math.max(1,w)),
     });
     callouts=makeCallouts(root,engine,data.labels);
+    // First paint, Reset and the generated fallback use the same camera.
+    engine.st.az=yaw/radians;engine.st.el=pitch/radians;
     applyGlass();
     if(target)engine.toStep(engine.path.steps.length,{instant:true});
     engine.active(visible);
