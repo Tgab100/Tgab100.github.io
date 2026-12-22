@@ -94,8 +94,8 @@ function shellRadius(p,level,buffer){
   }
   return rings[0]===-1&&rings[1]===-1?radius:0;
 }
-// Time from assembled to fully apart, on both sites (Taylor, 2026-12-21).
-const EXPLODE_MS=15000;
+// Time from assembled to fully apart, and back, on both sites (Taylor, 2026-12-22).
+const EXPLODE_MS=2000;
 // Options let each site keep its own controls and framing around the same renderer.
 //   onFirstFrame()          after the first drawn frame
 //   section(view,w,h)       section handle, returns four projected corners
@@ -215,7 +215,7 @@ void main(){
   const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
   // Position on a shared clock lets repeated taps and reversals keep each
   // step's timing without restarting the movement already on screen.
-  // The whole sequence always takes EXPLODE_MS, however many steps it has.
+  // The whole sequence always takes EXPLODE_MS.
   // An unthreading step gets twice the time of an ordinary one.
   const stepTimes=[0];
   for(const step of path.steps){
@@ -333,14 +333,16 @@ void main(){
     const span=focus?part.span:visible.size;
     const r=Math.max(...span);
     const xr=Math.abs(c)*span[0]+Math.abs(s)*span[2],yr=Math.abs(v)*(Math.abs(s)*span[0]+Math.abs(c)*span[2])+u*span[1];
+    // Zoom toward the size of the finished move from the start, so nothing leaves the frame on the way.
+    const end=opened.size,wide=Math.abs(c)*end[0]+Math.abs(s)*end[2],tall=Math.abs(v)*(Math.abs(s)*end[0]+Math.abs(c)*end[2])+u*end[1];
     // Lock the apparent scale through an orbit, including mobile. Expand framing only as parts separate.
     const size0=Math.max(...box.size),aspect=span[1]/r;
     const progress=k*path.steps.length;
     const expand=clamp(progress-path.fixedFrameSteps,0,1);
     const roomW=w*(st.axis>=0?.79:.86), roomH=h*(.9-.05*clamp(progress,0,1));
     const sx=focus?Math.min(w*.84/(1.17*r),h*.88/(1.23*r)):
-      Math.min(roomW/(1.12*size0*(1-expand)+xr*1.025*expand),
-               roomH/(1.32*size0*(1-expand)+yr*1.025*expand));
+      Math.min(roomW/(1.12*size0*(1-expand)+wide*1.025*expand),
+               roomH/(1.32*size0*(1-expand)+tall*1.025*expand));
     const ax=st.axis;
     const planeW=xr-(ax===1?0:Math.abs(M[3*ax])*span[ax]);
     const planeH=yr-(ax===1?Math.abs(u)*span[1]:Math.abs(M[3*ax+1])*span[ax]);
@@ -566,10 +568,18 @@ void main(){
   return engine;
 }
 
+// Every part leaves at once, in a straight line to where its recorded steps end (Taylor, 2026-12-22).
+// The rounds keep their full step lists, so using data.order here again brings the steps back.
+function oneMove(order){
+  const moves={};
+  for(const step of order||[])for(const [id,v] of Object.entries(step.moves||{}))
+    moves[id]=(moves[id]||[0,0,0]).map((n,j)=>n+v[j]);
+  return Object.keys(moves).length?[{moves}]:[];
+}
 // The assembly list is the source of truth. Reverse its steps for disassembly.
 function makePath(data) {
   const parts=data.components, index=new Map(parts.map((p,i)=>[p.n,i]));
-  const steps=[...(data.order||[])].reverse();
+  const steps=oneMove(data.order).reverse();
   const pos=parts.map(()=>[0,0,0]), poses=[pos.map(a=>a.slice())];
   const threads=new Map(), turns=new Map();
   const vec=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite);

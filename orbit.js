@@ -5,7 +5,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const radians = Math.PI / 180;
 
-// Models, exploded steps and labels come from the Project Viewer. models/ and model3d.js are
+// Models, exploded views and labels come from the Project Viewer. models/ and model3d.js are
 // written by its publisher, so change them there. This file only holds the page controls.
 let catalog;
 async function loadModel(name){
@@ -217,7 +217,7 @@ function setup(root) {
     const bottom=dockSpace || (compact ? 33 : 42);
     const view=Math.max(.52,1-(top+bottom)/h);
     // Fade the small home offset as the model turns or opens. Keep orbit scale fixed.
-    const nearHome=Math.max(0,1-progress/4);
+    const nearHome=Math.max(0,1-progress);
     const blend=nearHome*nearHome*(3-2*nearHome);
     const focus=blend*Math.max(0,Math.cos(yaw-start[0]*radians)*Math.cos(pitch-start[1]*radians))**8;
     const scale=.5*zoom*(1+(fit-1)*blend)*Math.min(w/halfWidth,h*view/halfHeight);
