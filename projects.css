@@ -109,6 +109,8 @@
 .part-layer,.part-layer svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
  .part-layer span{position:absolute;left:0;top:0;font:500 15px/1.25 var(--sans);color:var(--ink);white-space:nowrap;text-shadow:0 0 4px white,0 0 2px white}
 .part-layer path{stroke:#29263b;stroke-width:1;stroke-opacity:.62;fill:none;stroke-linecap:round}
+/* A light edge keeps the Smart Pot's label lines visible across its dark parts. */
+#p-smart-planter .part-layer svg{filter:drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff)}
 @starting-style{.part-layer:not([hidden]){opacity:0}}
 @media(max-width:700px){.part-layer span{font-size:13px}.part-layer path{stroke-width:.85}}
 @media(max-width:940px){
