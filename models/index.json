@@ -1,17 +1,17 @@
 {
  "falcon": {
   "closed": "falcon-closed.webp",
-  "model": "falcon-111ad8109ce5.model",
+  "model": "falcon-6888c6cb32fe.model",
   "open": "falcon-open.webp"
  },
  "five-inch": {
   "closed": "five-inch-closed.webp",
-  "model": "five-inch-4b1ebe4d1aa4.model",
+  "model": "five-inch-aeaf27a09f15.model",
   "open": "five-inch-open.webp"
  },
  "skyhopper": {
   "closed": "skyhopper-closed.webp",
-  "model": "skyhopper-0dec47912fdd.model",
+  "model": "skyhopper-014a4725e428.model",
   "open": "skyhopper-open.webp"
  },
  "smart-pot": {
