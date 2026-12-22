@@ -31,7 +31,8 @@
 .compare-grid img{width:100%;height:clamp(116px,13vw,202px);object-fit:contain;margin:8px 0}
 .compare-grid strong{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.04em;color:var(--ink);font-weight:600}
 .compare-grid span{color:var(--mut)}
-.compare-grid span+span:not(.build-order){display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.compare-grid strong svg{width:.72em;height:.72em;margin-left:.08em}
+.compare-grid strong~span{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 .compare-grid b{font-weight:600;color:var(--ink)}
 
 /* Software walkthrough, followed by the gallery. */
@@ -69,8 +70,8 @@
  .comparison{padding:16px}
  .compare-grid{grid-template-columns:1fr;margin-top:14px}
  .compare-grid button{grid-template-columns:37% 1fr;column-gap:14px;align-items:center;padding:12px}
- .compare-grid img{grid-row:1/6;margin:0;height:96px}
- .compare-grid span+span:not(.build-order){padding-top:4px;margin-top:4px}
+ .compare-grid img{grid-row:1/5;margin:0;height:96px}
+ .compare-grid strong~span{padding-top:4px;margin-top:4px}
  .other{column-gap:12px}
  .other strong{font-size:17px}
 }
