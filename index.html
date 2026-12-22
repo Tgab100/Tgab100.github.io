@@ -187,7 +187,7 @@ p,li{text-wrap:pretty}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.how .view>*{transition:none}.ib span, .ip.resizing{transition:none;animation:none}}
 </style>
 <link rel="stylesheet" href="portfolio.css?v=4">
-<link rel="stylesheet" href="projects.css?v=3">
+<link rel="stylesheet" href="projects.css?v=4">
 </head>
 <body id="top">
 <nav class="nav" aria-label="Sections"><div class="w">
@@ -402,7 +402,7 @@ p,li{text-wrap:pretty}
  <button type="button" id="tab-falcon" role="tab" aria-selected="false" aria-controls="falcon" tabindex="-1">Falcon</button>
  </div>
  <div id="five-inch" class="chapter" role="tabpanel" aria-labelledby="tab-five-inch" hidden> <div class="render-stage">
- <div class="orbit" id="finXa" data-angle="39 24" data-model="five-inch" data-closed="models/five-inch-closed.webp" data-open="models/five-inch-open.webp">
+ <div class="orbit" id="finXa" data-portrait="-1.09 -16.58 1" data-angle="38 22" data-model="five-inch" data-closed="models/five-inch-closed.webp" data-open="models/five-inch-open.webp">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="5-inch FPV drone. Toggle exploded view.">
    <img src="models/five-inch-closed.webp" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -457,7 +457,7 @@ p,li{text-wrap:pretty}
  <div class="im"><img loading="lazy" src="img/fin_sec34.webp" data-full="img/full/fin_sec34.webp" alt="5-inch drone three-quarter section"></div>
  <figcaption>Section, three-quarter</figcaption></figure></div></div></div>
  <div id="skyhopper" class="chapter" role="tabpanel" aria-labelledby="tab-skyhopper" hidden> <div class="render-stage">
- <div class="orbit" id="skyXa" data-angle="142 24" data-model="skyhopper" data-shell data-closed="models/skyhopper-closed.webp" data-open="models/skyhopper-open.webp">
+ <div class="orbit" id="skyXa" data-portrait="-41.51 -12.29 1.17" data-angle="218 22" data-model="skyhopper" data-shell data-closed="models/skyhopper-closed.webp" data-open="models/skyhopper-open.webp">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Skyhopper. Toggle exploded view.">
    <img src="models/skyhopper-closed.webp" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -515,7 +515,7 @@ p,li{text-wrap:pretty}
  <div class="im"><img loading="lazy" src="img/sky_sec34.webp" data-full="img/full/sky_sec34.webp" alt="Skyhopper three-quarter section"></div>
  <figcaption>Section, three-quarter</figcaption></figure></div></div></div>
  <div id="falcon" class="chapter" role="tabpanel" aria-labelledby="tab-falcon" hidden> <div class="render-stage">
- <div class="orbit" id="falXa" data-angle="143 22" data-model="falcon" data-shell data-mobile-center=".078" data-closed="models/falcon-closed.webp" data-open="models/falcon-open.webp">
+ <div class="orbit" id="falXa" data-angle="218 22" data-model="falcon" data-shell data-portrait="-59.98 -29.53 1.14" data-closed="models/falcon-closed.webp" data-open="models/falcon-open.webp">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Falcon. Toggle exploded view.">
    <img src="models/falcon-closed.webp" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -840,103 +840,160 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
 });
 
 
-// Loop the walkthrough while visible. A chapter click jumps directly to that screen.
+(() => {
+// Swap only after the next clip is ready. Keep the last painted screen during a seek.
 const tour=document.querySelector('.app-demo');
 const chapters=[...tour.querySelectorAll('.tour-chapters button')];
 const clips=chapters.map(b=>document.getElementById(b.getAttribute('aria-controls')).querySelector('video'));
-const playback=tour.querySelector('.tour-play');
-const description=tour.querySelector('.tour-caption');
-let active=0,inView=false,autoplay=!RM,paused=false,progressFrame;
-function progress(){
-  const clip=clips[active];
-  chapters[active].style.setProperty('--progress',(clip.currentTime/(clip.duration||8)*100)+'%');
-  if(!clip.paused)progressFrame=requestAnimationFrame(progress);
-}
+const playback=tour.querySelector('.tour-play'),description=tour.querySelector('.tour-caption');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let active=0,shown=0,inView=false,paused=motion.matches,version=0,raf=0,fade,captionFade;
+let cancelPending=()=>{};
 function syncPlayback(){
+  cancelAnimationFrame(raf);
   const clip=clips[active];
-  cancelAnimationFrame(progressFrame);
   playback.hidden=!!clip.error;
   playback.setAttribute('aria-label',clip.paused?'Play walkthrough':'Pause walkthrough');
   playback.classList.toggle('playing',!clip.paused);
+  function progress(){
+    const t=clip.duration>0?clip.currentTime/clip.duration:0;
+    chapters[active].style.setProperty('--progress',String(Math.min(1,t)));
+    if(!clip.paused&&!clip.ended&&inView&&!document.hidden)raf=requestAnimationFrame(progress);
+  }
   progress();
 }
-function playClip(){
-  const video=clips[active];
-  if(video.error)return;
-  video.play().catch(()=>{if(video===clips[active])syncPlayback()});
+function reveal(index,frame){
+  if(index!==active)return;
+  const previous=shown,clip=clips[index];
+  clip.classList.toggle('has-frame',frame);
+  if(previous===index)return;
+  shown=index;
+  fade?.cancel();captionFade?.cancel();
+  clips.forEach((v,i)=>{
+    const screen=v.parentElement;
+    screen.classList.toggle('current',i===index);
+    screen.classList.toggle('previous',i===previous);
+    screen.setAttribute('aria-hidden',i!==index);
+  });
+  description.textContent=chapters[index].querySelector('span').textContent;
+  const old=clips[previous].parentElement;
+  if(motion.matches){old.classList.remove('previous');return}
+  const timing={duration:240,easing:'cubic-bezier(.2,0,.2,1)'};
+  fade=clip.parentElement.animate([{opacity:0},{opacity:1}],timing);
+  fade.onfinish=()=>{if(index===shown)old.classList.remove('previous')};
+  captionFade=description.animate([{opacity:.35},{opacity:1}],timing);
 }
-function chooseChapter(index,play){
-  const previous=active;
-  clips[previous].pause();
+function awaitFrame(){
+  cancelPending();
+  const id=version,index=active,clip=clips[index];
+  let handle,timer;
+  function clear(){
+    if(handle!=null)clip.cancelVideoFrameCallback?.(handle);
+    clearTimeout(timer);
+    clip.removeEventListener('loadeddata',ready);
+    clip.removeEventListener('seeked',ready);
+    cancelPending=()=>{};
+  }
+  function paint(){
+    if(id!==version||clip.seeking||clip.readyState<2)return;
+    clear();
+    reveal(index,true);
+  }
+  function ready(){
+    if(id!==version||clip.seeking||clip.readyState<2||handle!=null)return;
+    // A paused first frame may never get a video callback on iOS.
+    if(!clip.requestVideoFrameCallback||clip.paused){paint();return}
+    handle=clip.requestVideoFrameCallback(paint);
+    clearTimeout(timer);timer=setTimeout(paint,180);
+  }
+  cancelPending=clear;
+  clip.addEventListener('loadeddata',ready);
+  clip.addEventListener('seeked',ready);
+  timer=setTimeout(()=>{if(id===version)reveal(index,false)},650);
+  ready();
+}
+function watchTour(){
+  const index=active,clip=clips[index],id=version;
+  if(!inView||document.hidden||paused||clip.error){
+    clip.pause();syncPlayback();return;
+  }
+  if(clip.paused){
+    clip.play().catch(()=>{
+      if(id!==version||!inView||document.hidden||paused||!clip.paused)return;
+      reveal(index,false);syncPlayback();
+    });
+  }
+}
+function chooseChapter(index){
+  if(index===active&&!clips[index].ended){
+    watchTour();return; // Tapping a playing chapter must never rewind it.
+  }
+  version++;cancelPending();
+  clips[active].pause();
   active=index;
   chapters.forEach((button,i)=>{
-    button.setAttribute('aria-pressed',i===index);
-    button.style.setProperty('--progress',i<index?'100%':'0%');
-    const screen=clips[i].parentElement;
-    if(i!==index)screen.getAnimations().forEach(a=>a.cancel());
-    screen.hidden=false;
-    screen.setAttribute('aria-hidden',i!==index);
-    screen.classList.toggle('current',i===index);
-    screen.classList.toggle('previous',i===previous&&previous!==index);
+    button.setAttribute('aria-pressed',String(i===index));
+    button.style.setProperty('--progress',i<index?'1':'0');
   });
   const clip=clips[index];
-  description.textContent=chapters[index].querySelector('span').textContent;
+  clip.classList.remove('has-frame');
   if(clip.currentTime)clip.currentTime=0;
-  if(index!==previous&&!RM){
-    const screen=clip.parentElement;
-    screen.getAnimations().forEach(a=>a.cancel());
-    screen.animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-in-out'});
-    description.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],
-      {duration:430,easing:'ease-out'});
-  }
-  syncPlayback();
-  if(play)playClip();
+  if(clip.error||paused||!inView||document.hidden)reveal(index,false);
+  else awaitFrame();
+  watchTour();syncPlayback();
 }
 clips.forEach((clip,i)=>{
-  const button=chapters[i];
-  button.onclick=()=>{autoplay=true;paused=false;chooseChapter(i,true)};
+  const b=chapters[i],screen=clip.parentElement;
+  screen.hidden=false;
+  screen.classList.toggle('current',i===active);
+  screen.setAttribute('aria-hidden',i!==active);
+  b.setAttribute('aria-pressed',i===active);
+  b.onclick=()=>{paused=false;chooseChapter(i)};
   clip.addEventListener('playing',()=>{
-    if(i!==active){clip.pause();return}
-    clip.classList.add('has-frame');
+    if(i!==active||paused||!inView||document.hidden){clip.pause();return}
+    if(!clip.classList.contains('has-frame'))awaitFrame();
     syncPlayback();
+    // Prime one chapter, without starting a second player or using mobile data saver.
+    const next=clips[(i+1)%clips.length];
+    if(!motion.matches&&!navigator.connection?.saveData&&next.readyState<2)next.preload='auto';
   });
   clip.addEventListener('pause',()=>{if(i===active)syncPlayback()});
   clip.addEventListener('ended',()=>{
-    if(i!==active)return;
-    if(!RM&&inView&&!document.hidden&&!paused)chooseChapter((i+1)%clips.length,true);
+    if(i!==active||!clip.ended)return;
+    if(!motion.matches&&inView&&!document.hidden&&!paused)chooseChapter((i+1)%clips.length);
     else{paused=true;syncPlayback()}
   });
   clip.addEventListener('error',()=>{
     clip.classList.remove('has-frame');
-    if(i===active)syncPlayback();
+    if(i===active){cancelPending();reveal(i,false);syncPlayback()}
   });
 });
 playback.onclick=()=>{
   const clip=clips[active];
-  autoplay=true;
-  if(clip.paused){
-    paused=false;
-    if(clip.ended)chooseChapter(active===clips.length-1?0:active,true);
-    else playClip();
-  }else{paused=true;clip.pause()}
+  paused=!clip.paused;
+  if(!paused&&clip.ended)chooseChapter(active===clips.length-1?0:active);
+  else watchTour();
 };
-function watchTour(){
-  if(!inView||document.hidden)clips[active].pause();
-  else if(autoplay&&!paused)playClip();
-}
 function openScreen(){
   const index=clips.findIndex(c=>'#'+c.parentElement.id===location.hash);
-  if(index>=0)chooseChapter(index,inView&&!RM);
+  if(index>=0)chooseChapter(index);
 }
-chooseChapter(0,false);
-openScreen();
+description.textContent=chapters[0].querySelector('span').textContent;
+syncPlayback();openScreen();
 window.addEventListener('hashchange',openScreen);
 document.addEventListener('visibilitychange',watchTour);
+window.addEventListener('pagehide',()=>clips[active].pause());
+window.addEventListener('pageshow',watchTour);
+motion.addEventListener('change',()=>{
+  if(motion.matches){paused=true;fade?.finish();captionFade?.finish();watchTour()}
+});
 new IntersectionObserver(entries=>{
-  inView=entries[entries.length-1].intersectionRatio>=.45;
-  watchTour();
-},{threshold:[0,.45]}).observe(tour.querySelector('.tour-screen'));
+  const ratio=entries[entries.length-1].intersectionRatio;
+  const visible=inView?ratio>.12:ratio>=.45;
+  if(visible!==inView){inView=visible;watchTour()}
+},{threshold:[0,.12,.45]}).observe(tour.querySelector('.tour-screen'));
 
+})();
 
 // rails: swipe on touch; with a mouse, drag freely and glide to a stop (no snapping, so nothing springs back)
 for(const r of document.querySelectorAll('.rail')){let on=false,sx=0,sl=0,d=0,lx=0,lt=0,v=0,raf=0;
@@ -1003,7 +1060,7 @@ syncNav();
 }
 </script>
 <script src="model3d.js"></script>
-<script src="orbit.js?v=5"></script>
+<script src="orbit.js?v=6"></script>
 <script src="portfolio.js"></script>
 
 </body>
