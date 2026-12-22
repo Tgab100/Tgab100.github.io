@@ -37,6 +37,14 @@
 /* Software walkthrough, followed by the gallery. */
 .gal{margin-top:var(--panel-gap)}
 .other strong{display:block;color:var(--ink);font-size:clamp(18px,1.55vw,22px);line-height:1.2;letter-spacing:-.025em;margin-bottom:6px}
+/* Every card is the same size; pictures, titles and captions share rows across the grid */
+.other{row-gap:0}
+.other figure{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+.other figcaption{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.other .im{position:relative;display:block;padding:0;overflow:hidden}
+.other .im img{position:absolute;inset:12%;width:76%;height:76%;max-width:none;max-height:none;object-fit:contain}
+.other .im.wide img{inset:6%;width:88%;height:88%}
+@media(max-width:860px){.other figure{padding-bottom:24px}}
 .other img{transition:transform .5s}
 @media(hover:hover){.other .im:hover img{transform:scale(1.06)}}
 
@@ -63,7 +71,7 @@
  .compare-grid button{grid-template-columns:37% 1fr;column-gap:14px;align-items:center;padding:12px}
  .compare-grid img{grid-row:1/6;margin:0;height:96px}
  .compare-grid span+span:not(.build-order){padding-top:4px;margin-top:4px}
- .other{gap:24px 12px}
+ .other{column-gap:12px}
  .other strong{font-size:17px}
 }
 @media(prefers-reduced-motion:no-preference){
