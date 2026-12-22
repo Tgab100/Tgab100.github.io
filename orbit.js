@@ -8,11 +8,13 @@ const radians = Math.PI / 180;
 // Models, exploded views and labels come from the Project Viewer. models/ and model3d.js are
 // written by its publisher, so change them there. This file only holds the page controls.
 let catalog;
-async function loadModel(name){
-  catalog??=fetch('models/index.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Model list unavailable');return r.json()});
+async function loadModel(name,cache='default'){
+  // Forget a failed list, so the next attempt downloads it again.
+  catalog??=fetch('models/index.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Model list unavailable');return r.json()})
+    .catch(error=>{catalog=null;throw error});
   const entry=(await catalog)[name];
   if(!entry)throw Error('Unknown model '+name);
-  const response=await fetch('models/'+entry.model);
+  const response=await fetch('models/'+entry.model,{cache});
   if(!response.ok)throw Error('Model unavailable');
   return Model3D.readPublicModel(response);
 }
@@ -102,7 +104,7 @@ function setup(root) {
   const start=root.dataset.angle.split(' ').map(Number);
   let yaw=start[0]*radians, pitch=start[1]*radians, zoom=1;
   let target=0, frame=0;
-  let engine, model, track, loading=false, visible=false, fallback=false;
+  let engine, model, track, loading=false, visible=false, fallback=false, final=false;
   const pointers=new Map();
   let gesture,callouts;
   // Horizontal and vertical centre of the home silhouette (mm), then its fit factor.
@@ -256,12 +258,20 @@ function setup(root) {
     engine.active(visible);
   }
   async function init(){
-    if(loading || engine || fallback)return;
+    if(loading || engine || final)return;
     loading=true;
     try{
-      if(!window.DecompressionStream)throw Error('Compression API unavailable');
-      model??=await loadModel(root.dataset.model);
+      if(!window.DecompressionStream){final=true;throw Error('Compression API unavailable')}
+      // Retry a failed download once. After that, scrolling back to the model tries again.
+      model??=await loadModel(root.dataset.model,fallback?'reload':'default').catch(async()=>{
+        await new Promise(done=>setTimeout(done,1000));
+        return loadModel(root.dataset.model,'reload');
+      });
+      final=true;
       start3d();
+      final=fallback=false;
+      root.classList.remove('stills');
+      reset.hidden=false;
       surface.setAttribute('aria-describedby',guide.id);
       request();
     }catch(error){
