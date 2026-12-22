@@ -167,7 +167,7 @@
 .orbit .effects,.orbit .orbit-tools{top:max(14px,env(safe-area-inset-top))}
 .orbit .effects{flex-wrap:wrap;max-width:calc(100% - 196px)}
 .orbit-tools .gesture-help{font:600 18px/1 var(--sans)}
-.orbit:not(.ready) :is(.gesture-help,.orbit-reset,.glass,.labels),
+.orbit:not(.ready) :is(.gesture-help,.orbit-reset,.glass),
 .orbit:not(.ready,.stills) .effects{display:none}
 .drag-hint{
  position:absolute;right:24px;bottom:23px;pointer-events:none;
@@ -194,7 +194,7 @@
  .view-guide{font-size:14px;padding:14px}
  .view-guide div{margin-top:5px}
 }
-/* Right-handed dock. Keep the primary action stationary when Labels appears. */
+/* Right-handed dock. */
 @media(max-width:700px),(max-width:940px) and (pointer:coarse){
  .orbit{
   --tap-size:44px;--dock-right:12px;--dock-bottom:14px;--tool-top:12px;
