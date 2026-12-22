@@ -94,13 +94,14 @@ function shellRadius(p,level,buffer){
   }
   return rings[0]===-1&&rings[1]===-1?radius:0;
 }
+// Time from assembled to fully apart, on both sites (Taylor, 2026-12-21).
+const EXPLODE_MS=15000;
 // Options let each site keep its own controls and framing around the same renderer.
 //   onFirstFrame()          after the first drawn frame
 //   section(view,w,h)       section handle, returns four projected corners
 //   shadow                  element for the contact shadow, or null for none
 //   controls:false          the host handles pointers and the wheel
 //   frame(view info)        returns {center,scale,x,y} to replace the default framing
-//   duration                total time in ms for the whole sequence
 //   fade                    opacity of a faded part
 //   pixelRatio(w,h)         drawing buffer density
 //   onRender(engine)        after every frame
@@ -214,15 +215,18 @@ void main(){
   const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
   // Position on a shared clock lets repeated taps and reversals keep each
   // step's timing without restarting the movement already on screen.
+  // The whole sequence always takes EXPLODE_MS, however many steps it has.
+  // An unthreading step gets twice the time of an ordinary one.
   const stepTimes=[0];
   for(const step of path.steps){
-    if(options.duration){stepTimes.push(stepTimes.at(-1)+options.duration/path.steps.length);continue}
     // A dedicated unthreading step ends at release. Ordinary fastener steps
     // also include a longer withdrawal after the screw leaves its thread.
     const unthread=Object.entries(step.threads||{}).some(([id,t])=>
       Math.abs(Math.hypot(...step.moves[id])-t.releaseMm)<1e-6);
-    stepTimes.push(stepTimes.at(-1)+(unthread?1600:800));
+    stepTimes.push(stepTimes.at(-1)+(unthread?2:1));
   }
+  const timeUnit=EXPLODE_MS/(stepTimes.at(-1)||1);
+  stepTimes.forEach((t,i)=>stepTimes[i]=t*timeUnit);
   let motion=null, visibleAmount=0, positionMs=0;
   function finishMove(){
     visibleAmount=st.amount;
