@@ -340,3 +340,8 @@
  .how .bp .p2{grid-row:3}
  .how .bp .w2,.how .bp .p2{opacity:0}
 }
+/* Three or four pictures share one row on a computer. Narrower screens swipe. */
+@media(min-width:941px){
+ .rail{overflow:visible;margin-inline:0;padding-inline:0}
+ .rail figure{flex:1 1 0}
+}
