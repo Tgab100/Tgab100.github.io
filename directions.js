@@ -282,11 +282,14 @@ function travel(open){
     bg.style.setProperty('--at',t*100+'%');
     bg.style.borderRadius=round+(corner-round)*t+'px';
     bg.style.setProperty('--model-center',glow[0]+(50-glow[0])*t+'% '+(glow[1]+(45-glow[1])*t)+'%');
-    item.style.clipPath='inset('+c.y+'px '+(innerWidth-c.x-c.w)+'px '+(innerHeight-c.y-c.h)+'px '+c.x+'px round '+round*(1-t)+'px)';
+    // A round card is cut out as a path: with a large radius Chrome leaves out what lies behind the corners.
+    const r=round*(1-t),turn='a'+r+' '+r+' 0 0 1 ';
+    item.style.clipPath=round>60?'path("M'+(c.x+r)+' '+c.y+'h'+(c.w-2*r)+turn+r+' '+r+'v'+(c.h-2*r)+turn+-r+' '+r+'h'+(2*r-c.w)+turn+-r+' '+-r+'v'+(2*r-c.h)+turn+r+' '+-r+'z")'
+      :'inset('+c.y+'px '+(innerWidth-c.x-c.w)+'px '+(innerHeight-c.y-c.h)+'px '+c.x+'px round '+r+'px)';
     // The soft edge is absent while the card is a card, and gone again once the page fills the screen.
     // Straight soft strips would box in a round card, so there they wait until it has opened out.
-    const soft=Math.max(0,Math.min(1,round>60?t*4-1:t*7,(1-t)*6)),out=EDGE*2/3,cut=sides?EDGE/3:0;
-    const place=(el,o,x,y,sx=1,sy=1)=>{el.style.opacity=o;el.style.transform='translate('+x+'px,'+y+'px) scale('+sx+','+sy+')'};
+    const soft=Math.max(0,Math.min(1,round>60?t*5-2.4:t*7,(1-t)*6)),out=EDGE*2/3,cut=sides?EDGE/3:0;
+    const place=(el,o,x,y,sx=1,sy=1)=>{el.style.opacity=o;el.style.visibility=o?'':'hidden';el.style.transform='translate('+x+'px,'+y+'px) scale('+sx+','+sy+')'};
     outer.forEach((el,k)=>k<2?place(el,soft,c.x+cut,k?c.y+c.h-EDGE/3:c.y-out,(c.w-2*cut)/innerWidth)
       :place(el,soft,k<3?c.x-out:c.x+c.w-EDGE/3,c.y+cut,1,(c.h-2*cut)/innerHeight));
     corners.forEach((el,k)=>place(el,soft,k%2?c.x+c.w+out:c.x-out,k>1?c.y+c.h+out:c.y-out,k%2?-1:1,k>1?-1:1));
