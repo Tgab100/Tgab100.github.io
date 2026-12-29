@@ -22,7 +22,7 @@ function drive(el,ms,step){
   const draw=()=>step(travelCurve(clock.effect.getComputedTiming().progress??0));
   const tick=()=>{draw();frame=requestAnimationFrame(tick)};
   tick();
-  return {finished:clock.finished.then(()=>{cancelAnimationFrame(frame);draw()}),reverse:()=>clock.reverse(),finish:()=>clock.finish(),
+  return {finished:clock.finished.then(()=>{cancelAnimationFrame(frame);draw()}),reverse:()=>clock.reverse(),pause:()=>clock.pause(),play:()=>clock.play(),finish:()=>clock.finish(),
     cancel(){cancelAnimationFrame(frame);clock.cancel()}};
 }
 
@@ -170,7 +170,8 @@ function closePage(quick){
   if(page.flight){
     if(page.closing)return;
     if(page.under){page.leaving=true;return}      // wait for the landing, then close
-    page.closing=true;page.flight.forEach(a=>a.reverse());return;     // tapped again on the way: turn round
+    if(!page.flight.started){finishClose(page);return}      // not under way yet
+    page.closing=true;page.flight.gone=true;page.flight.forEach(a=>a.reverse());return;     // tapped again on the way: turn round
   }
   place(page);
   if(quick||M.still.matches){finishClose(page);return}
@@ -245,6 +246,8 @@ function words(card){
   const copy=card.closest('.ih').cloneNode(true),box=document.createElement('div'),r=rect(card);
   copy.style.cssText='position:static;margin:0;height:100%';
   copy.querySelector('.th').style.visibility='hidden';
+  // A Next card's title is larger than the same project's on the home page.
+  copy.querySelector('span').style.fontSize=getComputedStyle(card.querySelector('span')).fontSize;
   box.className=card.closest('.next.back')?'words back':'words';box.style.width=r.w+'px';box.style.height=r.h+'px';box.inert=true;
   box.append(copy);
   return box;
@@ -296,7 +299,9 @@ function travel(open){
   else{if(open){target.stage.classList.add('clear');lift.classList.add('lift')}hide(target,true)}
   // Labels and buttons on the stage come with the page around them, and go before the product leaves.
   if(lift&&!away)for(const el of lift.querySelectorAll('.results,.orbit-controls,.orbit-tools,.effects,.orbit:not(.interacted) .drag-hint')){
-    fade(el,0,el.matches('.drag-hint')?.8:1,open?.35:.75,open?.75:1);
+    // The numbers stand where the product passes on a phone, so they wait for it.
+    const under=open&&el.matches('.results');
+    fade(el,0,el.matches('.drag-hint')?.8:1,under?.6:open?.35:.75,under?.95:open?.75:1);
     // Safari shows the first frame before a delayed fade takes hold.
     if(open){el.style.opacity=0;requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.opacity=''})))}
   }
@@ -328,8 +333,12 @@ function travel(open){
     target.stage?.classList.remove('clear');lift?.classList.remove('lift');hide(target,false);
     if(target.orbit){extras.splice(extras.indexOf(pic.el),1);pic.hold(target.orbit)}
   };
-  M.busy(ms);
+  M.busy(ms+60);
   const mine=page;
+  // The first frame of the page is the heavy one. It is drawn at the starting line, and the clock starts
+  // after it, so no part of the movement is lost to it.
+  flight.forEach(a=>a.pause?.());
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(page===mine&&mine.flight===flight&&!flight.gone){flight.started=true;flight.forEach(a=>a.play?.())}}));
   Promise.all(flight.map(a=>a.finished)).then(()=>{
     if(page!==mine)return;
     if(mine.closing){finishClose(mine);return}

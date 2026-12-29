@@ -42,7 +42,8 @@ h2,h3{font-weight:600}
 .nav.past::before{opacity:1}
 .nav .w{height:60px;max-width:none;padding:0 6px 0 20px}
 .nav .brand{min-width:44px;min-height:44px}
-.nav .brand::before{width:40px;height:40px;background-image:url("logo-white.svg")}
+.nav .brand::before{content:none}
+.nav .brand svg{display:block;width:40px;height:40px}
 .nav ul{background:none;border:0;padding:0;gap:2px}
 .nav ul a{height:48px;padding:0 18px;color:#fff;font-size:17px}
 .nav ul li a.on{background:#ffffff26;color:#fff}
@@ -105,11 +106,16 @@ h2,h3{font-weight:600}
 .builds img{-webkit-user-drag:none}
 /* The two pumps share one stage. The one that isn't picked stays laid out but unseen, so its picture is ready
    the moment a swipe or a tap brings it in. */
-#p-syringe-pumps>.ipi>[role=tabpanel][hidden]{display:block;position:absolute;left:0;width:100%;z-index:1;margin:0;visibility:hidden;pointer-events:none}
+#p-syringe-pumps>.ipi>[role=tabpanel][hidden]{display:block!important;position:absolute;left:0;width:100%;z-index:1;margin:0;visibility:hidden;pointer-events:none}
 #p-syringe-pumps .product .view{overflow:hidden;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
 #p-syringe-pumps .product .view img{-webkit-user-drag:none;will-change:transform}
 #p-syringe-pumps .product .view img.passing{visibility:visible}
 #p-syringe-pumps .product .results{z-index:2}
+
+/* So do the three drones, stage only. */
+#p-drones>.ipi>[role=tabpanel][hidden]{display:block!important;position:absolute;left:0;right:0;top:0;margin:0;visibility:hidden;pointer-events:none}
+#p-drones>.ipi>[role=tabpanel][hidden]>:not(.render-stage){display:none}
+[role=tabpanel][hidden]:not(.build-leaving) .held img{visibility:hidden!important}
 
 /* Smaller pieces of work share one light */
 .others{margin:0;padding:clamp(72px,8vw,128px) var(--pad) 0}
@@ -225,8 +231,15 @@ h2,h3{font-weight:600}
 .builds small,.builds .spec{color:inherit;font-size:16px}
 .builds b{color:inherit}
 .builds strong{font-size:26px;letter-spacing:-.04em}
-.builds button[aria-selected=true]{background:#fff;color:var(--dark);box-shadow:none}
-.builds button:not([aria-selected=true]) .pic{border-radius:14px;background:radial-gradient(closest-side,#fff,#e3dbffe6 45%,#b9a3ff80 75%,#7a58f500)}
+.builds button{position:relative;isolation:isolate;transition:color 0s .07s,background-color var(--fast)}
+.builds button::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#fff;opacity:0;transition:opacity var(--fast)}
+.builds button[aria-selected=true]{color:var(--dark);box-shadow:none}
+.builds button[aria-selected=true]::before{opacity:1}
+.builds .pic{position:relative}
+.builds .pic>img{position:relative}
+/* The light behind a drone goes exactly as its card turns white, so the drone never dims on the way. */
+.builds .pic::before{content:"";position:absolute;inset:0;border-radius:14px;background:radial-gradient(closest-side,#fff,#e3dbffe6 45%,#b9a3ff80 75%,#7a58f500);transition:opacity var(--fast)}
+.builds button[aria-selected=true] .pic::before{opacity:0}
 @media(hover:hover){.builds button:not([aria-selected=true]):hover{background:#ffffff33}}
 /* Numbers */
 :is(.render-stage,.product) .results{left:0;bottom:26px;gap:44px;background:none;box-shadow:none;padding:0;border-radius:0}
@@ -258,6 +271,8 @@ h2,h3{font-weight:600}
 .next{margin:clamp(72px,8vw,128px) calc(-1*var(--pad)) 0}
 .next p{margin:0 var(--pad) 20px;font-size:var(--head);letter-spacing:-.05em;line-height:.95}
 .it.sheet .next .ih{margin:0}
+/* The Next card fills the width, so every project's title is the full size there. */
+.it.sheet .next .ib[aria-expanded=false] span{font-size:var(--title)}
 .acc .next.back .pm,.acc .words.back .pm{transform:none}
 .acc .next.back .ib[aria-expanded=false] .pm::after,.acc .words.back .ib[aria-expanded=false] .pm::after{transform:rotate(-90deg)}
 .it.sheet .next .ib{overflow:hidden}
@@ -277,7 +292,7 @@ h2,h3{font-weight:600}
  :root{--display:min(78px,21.2vw);--title:43px;--head:42px}
  .nav{inset:10px 10px auto}
  .nav .w{height:56px;padding:0 5px 0 14px}
- .nav .brand::before{width:36px;height:36px}
+ .nav .brand svg{width:36px;height:36px}
  .nav ul a{height:46px;padding:0 11px;font-size:16px}
  .nav ul li:last-child a,.nav ul li:last-child a.on{padding:0 17px}
  .hero.grid-head{padding:88px 0 52px}
@@ -346,3 +361,11 @@ h2,h3{font-weight:600}
  .quote i{animation:light linear both;animation-timeline:--quote;animation-range:entry calc(40% + var(--n)*2.6%) entry calc(75% + var(--n)*4%)}
  @keyframes light{from{opacity:.42}to{opacity:1}}
 }}
+
+/* Small tools make room and fade; they don't pop in or out */
+.orbit .orbit-reset{overflow:hidden;transition:width var(--base) var(--glide),min-width var(--base) var(--glide),margin var(--base) var(--glide),opacity var(--fast),visibility 0s,background-color var(--fast)}
+.orbit:not(.moved):not(.stills) .orbit-reset:not([hidden]){display:inline-flex;width:0;min-width:0;margin-right:-6px;opacity:0;visibility:hidden;
+ transition:width var(--base) var(--glide),min-width var(--base) var(--glide),margin var(--base) var(--glide),opacity var(--fast),visibility 0s var(--base)}
+@media(max-width:700px),(max-width:940px) and (pointer:coarse){.orbit:not(.moved):not(.stills) .orbit-reset:not([hidden]){margin-right:-1px}}
+.how .step-reset{transition:opacity var(--fast),visibility 0s,background-color var(--fast)}
+.how .step-reset[hidden]{display:inline-flex!important;opacity:0;visibility:hidden;transition:opacity var(--fast),visibility 0s var(--fast)}

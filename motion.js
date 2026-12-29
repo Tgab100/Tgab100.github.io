@@ -187,24 +187,130 @@ function marker(list,picked='[aria-selected=true]'){
   return place;
 }
 
-// One thing slides out of its frame while the next slides in beside it, on one timing.
-// at is how far a finger has already pulled them, as a share of the frame.
-const SLIDING=440,SLIDE='cubic-bezier(.32,.72,0,1)';
-function slide(out,into,way,at=0){
-  if(still.matches)return Promise.resolve();
-  const x=v=>'translateX('+v*100+'%)',timing={duration:SLIDING*Math.max(.55,1-Math.abs(at)),easing:SLIDE,fill:'backwards'};
-  busy(timing.duration);
-  return Promise.all([
-    out?.animate([{transform:x(at)},{transform:x(-way)}],{...timing,fill:'both'}),
-    into?.animate([{transform:x(at+way)},{transform:x(0)}],timing)
-  ].filter(Boolean).map(a=>a.finished.then(()=>a.cancel(),()=>{})));
+// Pictures that pass through one frame: the pumps, the drones and the steps. They stand side by side on a belt,
+// and a tap or a finger only says which one the belt should bring in. The belt answers like a spring without
+// bounce, from wherever it is and as fast as it is already going, so any number of quick taps stays one movement.
+//   nodes(item)      the elements that move for it
+//   wide()           the width of the frame in px
+//   next(item,way)   its neighbor on that side, for a finger
+//   show(item,on)    an item other than the picked one comes into the frame, or has left it
+//   settled(item)    the belt has come to rest
+//   heavy            the first frame takes long to draw (3D), so the clock waits for it
+const SLIDE='cubic-bezier(.32,.72,0,1)',PULL=15,LASTS=620;
+function belt({nodes,wide,next,show,settled,heavy}){
+  let places=new Map(),goal=null,rest=0,clock=null,from=null,moving=[],speed=0,held=null;
+  const shift=(item,p,w)=>'translateX('+((places.get(item)-p)*w).toFixed(2)+'px)';
+  const at=t=>{const {d,v,to}=from,e=Math.exp(-PULL*t),b=v+PULL*d;return {p:to+(d+b*t)*e,v:(v-PULL*b*t)*e}};
+  // Where the belt is, in frame widths, and how fast it runs, in widths per second.
+  function stop(){
+    const now=clock?at(Math.min(LASTS,+clock.currentTime||0)/1000):{p:rest,v:speed};
+    clock=null;rest=now.p;speed=0;
+    return now;
+  }
+  const release=()=>{moving.forEach(a=>a.cancel());moving=[]};
+  function drop(item){places.delete(item);for(const el of nodes(item))el.style.transform='';show(item,false)}
+  function trim(){for(const [item,place] of [...places])if(item!==goal&&Math.abs(place-rest)>=1)drop(item)}
+  function add(item,way){
+    if(places.has(item))return;
+    const all=[...places.values()];
+    places.set(item,way>0?Math.max(...all)+1:Math.min(...all)-1);
+  }
+  function hold(p){
+    rest=p;const w=wide();
+    for(const item of places.keys())for(const el of nodes(item))el.style.transform=shift(item,p,w);
+  }
+  function set(item){
+    stop();release();goal=item;
+    for(const other of [...places.keys()])drop(other);
+    places.set(item,0);rest=0;
+  }
+  function land(){const item=goal;set(item);settled?.(item)}
+  function go(item,way=0){
+    const now=stop();
+    held=null;
+    if(still.matches){set(item);settled?.(item);return}
+    trim();add(item,way);goal=item;
+    for(const other of places.keys())if(other!==item)show(other,true);
+    const to=places.get(item),d=now.p-to;
+    // Thrown hard at its place, it still doesn't run past it.
+    const v=now.v*d<0?Math.sign(now.v)*Math.min(Math.abs(now.v),PULL*Math.abs(d)):Math.max(-6,Math.min(6,now.v));
+    from={d,v,to};
+    const w=wide(),steps=Math.round(LASTS/1000*60),path=Array.from({length:steps+1},(_,i)=>i===steps?to:at(i/steps*LASTS/1000).p);
+    const old=moving;moving=[];
+    for(const one of places.keys())for(const el of nodes(one)){
+      el.style.transform='';
+      moving.push(el.animate(path.map(p=>({transform:shift(one,p,w)})),{duration:LASTS,fill:'both'}));
+    }
+    old.forEach(a=>a.cancel());
+    busy(LASTS);
+    const mine=clock=moving[0],run=moving;
+    if(heavy&&!old.length){
+      run.forEach(a=>a.pause());
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{if(clock===mine)run.forEach(a=>a.play())}));
+    }
+    mine.finished.then(()=>{if(clock===mine)land()},()=>{});
+  }
+  // A finger takes hold of the belt where it is.
+  function grab(){const {p}=stop();hold(p);release();held=p}
+  function pull(by){
+    if(held===null)return;
+    const place=places.get(goal);
+    let p=held-by/wide();
+    const way=p>place?1:-1,near=next(goal,way);
+    // It gives a little beyond the first and the last.
+    if(!near)p=place+(p-place)*.25;
+    else if(!places.has(near)){places.set(near,place+way);show(near,true)}
+    hold(p);
+    trim();
+  }
+  // Let go, with the finger's speed in px per ms. Returns the item it is thrown to, if any.
+  function letGo(pace){
+    if(held===null)return null;
+    held=null;speed=Math.max(-9,Math.min(9,-pace*1000/wide()));
+    const off=rest-places.get(goal),way=off>0?1:-1,near=next(goal,way);
+    return near&&(Math.abs(off)>.3||speed*way>1)&&speed*way>-1?near:null;
+  }
+  return {set,go,grab,pull,letGo,get picked(){return goal}};
+}
+// A sideways drag on a frame moves its belt. pick(item) does what a tap on that item's button does; tap() is a plain tap.
+function swipe(frame,line,{pick,ready=()=>true,tap}){
+  let drag=null;
+  frame.addEventListener('pointerdown',e=>{
+    // The screen's own edge belongs to the phone's Back swipe.
+    if(!e.isPrimary||e.button!==0||e.pointerType==='touch'&&e.clientX<24)return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,trail:[]};
+  });
+  frame.addEventListener('pointermove',e=>{
+    if(drag?.id!==e.pointerId||still.matches||!ready())return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.on){
+      if(Math.abs(dx)<8||Math.abs(dx)<=Math.abs(dy))return;
+      drag.on=true;drag.x+=Math.sign(dx)*8;frame.setPointerCapture(e.pointerId);line.grab();
+    }
+    drag.trail=drag.trail.filter(p=>e.timeStamp-p.t<90);drag.trail.push({t:e.timeStamp,x:e.clientX});
+    line.pull(e.clientX-drag.x);
+  });
+  const end=e=>{
+    // A touch starts out held by the picture under the finger, and letting go of that is not the end of the swipe.
+    if(drag?.id!==e.pointerId||e.type==='lostpointercapture'&&e.target!==frame)return;
+    const {on,trail,x,y}=drag;drag=null;
+    if(!on){if(e.type==='pointerup'&&Math.hypot(e.clientX-x,e.clientY-y)<8)tap?.();return}
+    const a=trail[0],b=trail.at(-1),pace=trail.length>1&&e.timeStamp-b.t<90?(b.x-a.x)/Math.max(8,b.t-a.t):0;
+    const to=line.letGo(e.type==='pointerup'?pace:0);
+    if(to&&e.type==='pointerup')pick(to);else line.go(line.picked);
+  };
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])frame.addEventListener(type,end);
 }
 // Going to a part of the page: cut there, and let it settle into place, so nothing races past.
+let settling=null;
 function go(top){
-  const way=Math.sign(top-scrollY);
+  const was=scrollY;
   scrollTo({top,behavior:'instant'});
-  if(still.matches||!way)return;
-  document.querySelector('main').animate([{transform:'translateY('+way*72+'px)'},{transform:'none'}],{duration:380,easing:SLIDE});
+  const way=Math.sign(scrollY-was);
+  // Already there: nothing moves.
+  if(still.matches||Math.abs(scrollY-was)<2)return;
+  settling?.cancel();
+  settling=document.querySelector('main').animate([{transform:'translateY('+way*72+'px)'},{transform:'none'}],{duration:380,easing:SLIDE});
 }
 
 // Momentum after a drag, the same for galleries and 3D models. Velocities are per millisecond.
@@ -244,5 +350,5 @@ function tween(ms,step){
 }
 // iPhones only show pressed states when the page listens for touches.
 document.addEventListener('touchstart',()=>{},{passive:true});
-return {slide,go,SLIDE,still,off,fast,base,move,enter,leave,glide,idle,busy,lock,cards,land,row,panels,marker,coast,tween};
+return {belt,swipe,go,SLIDE,still,off,fast,base,move,enter,leave,glide,idle,busy,lock,cards,land,row,panels,marker,coast,tween};
 })();
