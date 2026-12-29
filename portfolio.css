@@ -211,6 +211,7 @@ body{font-size:var(--body-size)}
  .ib .th{--th:clamp(148px,43vw,200px);grid-area:3/1/4/-1;margin-top:-10px}
  .ipi{padding-block:12px 58px}
  .orbit{height:clamp(358px,104vw,55svh)}
+ .rail{scroll-padding-inline:19px}
  .orbit-tools{right:8px;top:8px;display:flex;flex-direction:row;gap:6px}
  .orbit.expanded .orbit-tools,.orbit.expanded .orbit-reset{top:max(8px,env(safe-area-inset-top))}
  .gal .hd{margin-bottom:14px}
