@@ -15,8 +15,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 .nav .w{height:72px}
 .nav a{color:var(--ink);font-weight:500}
 .nav .brand{padding:0;gap:11px;letter-spacing:-.02em}
-.nav .brand b{letter-spacing:inherit}
-.nav .brand b{font-size:17px;font-weight:600}
 .nav .brand::before{content:"";width:34px;height:34px;background:center/contain no-repeat url("logo.svg")}
 .grid-head{margin-block:clamp(40px,4.4vw,76px) clamp(38px,4vw,65px)}
 .grid-head h1{margin-block:0 14px;font:700 clamp(44px,5.6vw,80px)/1 var(--sans);letter-spacing:-.05em;word-spacing:.035em}
@@ -28,16 +26,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 /* Preview switch: today's violet name. */
 .keep-name .grid-head h1 em{color:var(--blue)}
 .grid-head h1{white-space:nowrap}
-.key-skills{
- display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;max-width:none;
- list-style:none;margin:9px 0 0;padding:0;
- font-size:clamp(14px,1.1vw,16px);font-weight:500;color:var(--mut);line-height:1.45
-}
-.key-skills li{display:flex;align-items:center;white-space:nowrap}
-.key-skills li:not(:first-child)::before{
- content:"";width:4px;height:4px;margin-inline:.55em;background:var(--blue);border-radius:50%
-}
-@media(max-width:700px){.key-skills{max-width:21em}.key-skills li:nth-child(4)::before{display:none}}
+.years{max-width:none;margin:9px 0 0;font-size:clamp(15px,1.1vw,16px);font-weight:500;color:var(--mut);line-height:1.45}
 .orbit-reset[hidden]{display:none}
 .proj h2 span{color:var(--blue)}
 .ihd{padding:0 0 22px;align-items:center}
@@ -111,8 +100,12 @@ html.viewing,html.viewing body{overscroll-behavior:none}
 .cols{margin-top:clamp(42px,5vw,72px);grid-template-columns:1.12fr 1fr;gap:clamp(44px,7vw,110px)}
 .cols h3{font-size:var(--section-size);font-weight:600;line-height:1.2;letter-spacing:var(--track);color:var(--ink);margin:0 0 20px}
 .cols h3:not(:first-child){margin-top:44px}
-.sk{border-top:1px solid var(--line);padding-top:16px}
-.sk ul{gap:5px}
+.sk{display:block;margin:0}
+.sk div{padding:12px 0;border-top:1px solid var(--line)}
+.sk dt{font-weight:600}
+.sk dd{margin:2px 0 0;color:var(--mut)}
+.xp li>div{font-weight:600}
+.xp li>div small{font-weight:400}
 .xd summary{padding-block:14px}
 .xp .xb li::before{background:var(--blue)}
 @media(max-width:940px){.cols{grid-template-columns:1fr}}
@@ -121,7 +114,6 @@ html.viewing,html.viewing body{overscroll-behavior:none}
  .about{grid-template-columns:1fr;gap:22px}
  .me{width:120px}
  .quote{margin-top:16px}
- .sk{gap:18px}
 }
 @media(max-width:480px){
  .xd summary{grid-template-columns:38px 1fr 28px;gap:3px 12px}
@@ -135,11 +127,11 @@ html.viewing,html.viewing body{overscroll-behavior:none}
 }
 /* Shared reading and display scale */
 body{font-size:var(--body-size)}
-.xp li,.sk ul,.xp .xb li{font-size:var(--body-size)}
+.xp li,.xp .xb li{font-size:var(--body-size)}
 .xp li small,.xp li span{font-size:var(--caption-size)}
 .xp .lgi>div,.xd summary div{font-weight:600}
 .xp .lgi small{font-weight:400}
-.sk ul,.xp .xb li{color:var(--ink)}
+.xp .xb li{color:var(--ink)}
 .contact{padding:0;border-top:1px solid var(--line)}
 .contact .w{padding-block:clamp(52px,6vw,90px)}
 /* Preview switch: today's violet band. */
@@ -183,9 +175,7 @@ body{font-size:var(--body-size)}
  .lb-x button:not(:focus-visible){width:44px;height:44px;clip:auto;clip-path:none;border:1px solid #fff6}
 }
 @media(max-width:360px){
- .sk{grid-template-columns:1fr;gap:5px}
 }
-@media(max-width:460px){.nav .brand b{display:none}}
 @media(max-width:385px){
  .nav .w{padding-inline:12px}
  .nav .brand{font-size:14px}

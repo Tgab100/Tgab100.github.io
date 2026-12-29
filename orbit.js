@@ -63,12 +63,16 @@ function makeCallouts(root,engine,labels){
   const svg=document.createElementNS(ns,'svg');
   svg.setAttribute('aria-hidden','true');
   layer.append(svg);
+  // On a phone only these names fit. Full screen shows them all.
+  const main=root.dataset.names?.split(', ')||labels.map(row=>row.text);
   const byName=new Map(engine.parts.map(p=>[p.n,p]));
   const annotations=labels.map(row=>{
     const text=document.createElement('span');
     text.textContent=row.text;
+    text.className=main.includes(row.text)?'':'extra';
     layer.append(text);
     const line=document.createElementNS(ns,'path');
+    line.setAttribute('class',text.className);
     svg.append(line);
     const part=byName.get(row.part),anchor=row.anchor||part.center;
     return {part,anchor,point:anchor.map((v,k)=>v+row.offset[k]),text,line};
@@ -93,7 +97,10 @@ function makeCallouts(root,engine,labels){
     // stays upright, centered at the projected point, with no screen-space layout.
     for(const [i,{part,anchor,point,text,line}] of annotations.entries()){
       const [ax,ay]=engine.project(part,anchor);
-      const [x,y]=engine.project(part,point);
+      let [x,y]=engine.project(part,point);
+      // Keep the whole name on screen; its line follows.
+      const edgeGap=widths[i]/2+8;
+      if(x>-widths[i]&&x<w+widths[i])x=Math.max(edgeGap,Math.min(w-edgeGap,x));
       const visible=x>=0&&x<=w&&y>=0&&y<=h&&ax>=0&&ax<=w&&ay>=0&&ay<=h;
       text.style.visibility=line.style.visibility=visible?'':'hidden';
       if(!visible)continue;
@@ -140,22 +147,15 @@ function setup(root) {
   explode.onclick=toggle;
 
   const tools=root.querySelector('.orbit-tools');
-  const help=document.createElement('button');
-  help.type='button';
-  help.className='gesture-help';
-  help.innerHTML=icon('<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 1.7M12 17h.01"/>')+'<span>?</span>';
-  help.title='Viewer controls';
-  help.setAttribute('aria-label',help.title);
-  help.setAttribute('aria-expanded','false');
   tools.prepend(reset);
-  tools.append(help);
-  const guide=document.createElement('div');
-  guide.className='view-guide';
-  guide.id=root.id+'-guide';
-  guide.hidden=true;
-  help.setAttribute('aria-controls',guide.id);
+  // Said by screen readers, because these keys have no button.
+  const keys=document.createElement('span');
+  keys.className='spoken';
+  keys.id=root.id+'-keys';
+  keys.textContent='Arrow keys rotate. Plus and minus zoom. Home resets.';
   const hint=document.createElement('span');
   hint.className='drag-hint';
+  hint.textContent='Drag to rotate';
   hint.setAttribute('aria-hidden','true');
   const controls=document.createElement('div');
   controls.className='orbit-controls';
@@ -163,7 +163,7 @@ function setup(root) {
   const status=document.createElement('span');
   status.className='dock-status';
   status.setAttribute('role','status');
-  root.append(controls,guide,hint,status);
+  root.append(controls,keys,hint,status);
   let statusTimer;
   function announce(message){
     if(!controls.offsetHeight)return;
@@ -171,27 +171,9 @@ function setup(root) {
     status.textContent=message;
     statusTimer=setTimeout(()=>status.textContent='',1200);
   }
-  function showGuide(show){
-    guide.hidden=!show;
-    help.setAttribute('aria-expanded',show);
-  }
-  help.onclick=()=>showGuide(guide.hidden);
   function dismissHint(){root.classList.add('interacted')}
   root.addEventListener('pointerdown',dismissHint,{once:true});
   root.addEventListener('click',dismissHint,{once:true});
-  document.addEventListener('pointerdown',e=>{
-    if(!guide.hidden&&!help.contains(e.target)&&!guide.contains(e.target))showGuide(false);
-  });
-  root.addEventListener('focusout',e=>{
-    if(!guide.hidden&&!help.contains(e.relatedTarget)&&!guide.contains(e.relatedTarget))showGuide(false);
-  });
-  root.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!guide.hidden){
-      showGuide(false);e.stopPropagation();help.focus({preventScroll:true});
-    }
-  });
-
-
   // Pan is stored as fractions of the viewport so expansion and resize keep the framing.
   let panX=0,panY=0;
   function translate(x,y){
@@ -286,7 +268,7 @@ function setup(root) {
       final=fallback=false;
       root.classList.remove('stills');
       reset.hidden=false;
-      surface.setAttribute('aria-describedby',guide.id);
+      surface.setAttribute('aria-describedby',keys.id);
       request();
     }catch(error){
       console.warn('Using assembly stills',error);
@@ -318,7 +300,6 @@ function setup(root) {
   function toggle(){
     target=1-target;
     explode.setAttribute('aria-pressed',String(!!target));
-    showGuide(false);
     surface.setAttribute('aria-pressed',String(!!target));
     if(fallback)showPoster();
     engine?.toStep(target?engine.path.steps.length:0);
@@ -348,7 +329,6 @@ function setup(root) {
   }
   function takeOver(){stopCamera();goal=null}
   function home(){
-    showGuide(false);
     // Turn back the short way round.
     const turn=2*Math.PI,first=start[0]*radians;
     flyTo({yaw:first+Math.round((yaw-first)/turn)*turn,pitch:start[1]*radians,zoom:1,panX:0,panY:0},Motion.move);
@@ -375,6 +355,8 @@ function setup(root) {
       root.setAttribute('role','dialog');
       root.setAttribute('aria-modal','true');
       root.setAttribute('aria-label','3D assembly');
+      // Full screen keeps the project's own color.
+      for(const name of ['--tint','--soft'])root.style.setProperty(name,getComputedStyle(root).getPropertyValue(name));
       document.body.append(root);
       for(const child of document.body.children){
         if(child!==root && !child.inert){child.inert=true;child.dataset.orbitInert=''}
@@ -388,6 +370,7 @@ function setup(root) {
       root.removeAttribute('aria-modal');
       root.removeAttribute('aria-label');
       root._marker.replaceWith(root);
+      root.style.removeProperty('--tint');root.style.removeProperty('--soft');
       // Restore layout and scroll together, before the next frame is painted.
       window.scrollTo({top:returnY,behavior:'instant'});
       document.documentElement.style.overflowAnchor='';
@@ -511,25 +494,6 @@ function updateControls(touch){
   if(touch===usingTouch)return;
   usingTouch=touch;
   document.documentElement.toggleAttribute('data-touch',touch);
-  const instructions=touch
-    ? '<div><b>Tap the model</b> to explode or reassemble.</div>'+
-      '<div><b>Rotate</b> by dragging with one finger.</div>'+
-      '<div><b>Pan</b> by dragging with two fingers.</div>'+
-      '<div><b>Zoom</b> by pinching or spreading two fingers.</div>'
-    : '<div><b>Click the model</b> to explode or reassemble.</div>'+
-      '<div><b>Rotate</b> by dragging or using the arrow keys.</div>'+
-      '<div><b>Pan</b> with Ctrl + drag or Ctrl + arrows.</div>'+
-      '<div><b>Zoom</b> with Ctrl + scroll or the − / + keys.</div>'+
-      '<div><b>Reset</b> with the Home key.</div>';
-  for(const guide of document.querySelectorAll('.view-guide')){
-    const shell=guide.parentElement.querySelector('.glass') ?
-      '<div>Use the <b>Transparent</b> cube to see through the shell.</div>' : '';
-    guide.innerHTML='<strong>Viewer controls</strong>'+instructions+
-      (shell&&'<div class="dock-guide">'+shell+'</div>');
-  }
-  for(const hint of document.querySelectorAll('.drag-hint')){
-    hint.textContent=touch?'Drag with one finger to rotate':'Drag to rotate';
-  }
 }
 updateControls(coarse.matches);
 coarse.addEventListener('change',e=>updateControls(e.matches));

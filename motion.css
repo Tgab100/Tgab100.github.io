@@ -39,9 +39,7 @@
  content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:0;width:var(--w,0);
  transform:translateX(var(--x,0));background:var(--on);border-radius:99px
 }
-.choices.placed::before{transition:transform var(--base) var(--glide),width var(--base) var(--glide)}
 .choices button,.choices button[aria-selected=true]{background-color:transparent}
-.chapter.entering :is(.how>.hd,.view>*,.results,.step-caption,.brief,.story,.gal){animation:appear var(--base) var(--enter)}
 
 /* How it works: the old picture clears before the new one arrives, so two mechanisms never overlap. */
 .how .view>*{transition:opacity calc(var(--fast)*.8) var(--leave)}
@@ -53,7 +51,7 @@
 .orbit:not(.ready,.stills)::after{animation:load 1.1s infinite linear,appear var(--base) .3s backwards}
 .drag-hint,.part-layer,:is(.render-stage,.product) .results{transition:opacity var(--base) var(--enter)}
 .part-layer.off{opacity:0;transition:opacity var(--fast) var(--leave)}
-.view-guide:not([hidden]),.dock-status:not(:empty){animation:appear var(--fast) var(--enter)}
+.dock-status:not(:empty){animation:appear var(--fast) var(--enter)}
 .orbit.expanded{animation:appear var(--base) var(--enter)}
 
 /* Enlarged photo */
