@@ -86,7 +86,7 @@
 .how .bp .pl{padding:3px 8px}
 .brief .maker{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--button-size);padding:12px 22px;background:var(--blue);color:white;text-decoration:none;font:600 var(--caption-size)/1.3 var(--sans);border-radius:99px;flex:none}
 @media(hover:hover){.maker:hover{background:var(--ink)}}
-.compare-grid .build-order{color:var(--blue);font:var(--label);letter-spacing:.08em;text-transform:uppercase}
+.compare-grid .build-order{color:var(--mut);font:500 14px/1.35 var(--sans)}
 @media(hover:hover){.compare-grid button:hover strong{color:var(--blue)}}
 .compare-grid b,.results dd{color:var(--ink)}
 .comparison{padding:clamp(18px,2.6vw,34px)}
