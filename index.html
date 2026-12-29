@@ -230,8 +230,8 @@ p,li{text-wrap:pretty}
     <li><button type="button" data-caption="The wheel turns and advances the rack one tooth."><span>2</span></button></li>
     <li><button type="button" data-caption="Open the lid to release the pawl and reset."><span>3</span></button></li>
    </ol>
-   <button type="button" class="step-reset" hidden aria-label="Reset to overview" title="Reset to overview">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+   <button type="button" class="step-reset" hidden aria-label="Replay">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path class="again" d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/><path class="play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
    </button>
   </div>
   <dl class="results"><div><dt>per actuation</dt><dd>100 µL</dd></div></dl>
@@ -258,8 +258,8 @@ p,li{text-wrap:pretty}
     <li><button type="button" data-caption="Return the plate to its starting position."><span>4</span></button></li>
     <li><button type="button" data-caption="Rotate again to prepare the next dose."><span>5</span></button></li>
    </ol>
-   <button type="button" class="step-reset" hidden aria-label="Reset to overview" title="Reset to overview">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+   <button type="button" class="step-reset" hidden aria-label="Replay">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path class="again" d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/><path class="play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
    </button>
   </div>
   <dl class="results"><div><dt>per actuation</dt><dd>100 µL</dd></div></dl>
@@ -287,8 +287,8 @@ p,li{text-wrap:pretty}
     <li><button type="button" data-caption="At the end of the stroke, the center piston extends."><span>2</span></button></li>
     <li><button type="button" data-caption="The backboard carriage moves down to finish assembly."><span>3</span></button></li>
    </ol>
-   <button type="button" class="step-reset" hidden aria-label="Reset to overview" title="Reset to overview">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+   <button type="button" class="step-reset" hidden aria-label="Replay">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path class="again" d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/><path class="play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
    </button>
   </div>
   <dl class="results"><div><dt>molded parts per cycle</dt><dd>4</dd></div><div><dt>measured cycle time</dt><dd>&lt;10 s</dd></div></dl>
@@ -536,7 +536,9 @@ p,li{text-wrap:pretty}
 </main>
 <a class="jump-top off" href="#top" aria-label="Back to top" title="Back to top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
 
-<script src="motion.js?v=1"></script>
+<link rel="stylesheet" href="directions.css">
+<script src="motion.js?v=2"></script>
+<script src="directions.js"></script>
 <script>
 {
 const projects = [...document.querySelectorAll('#acc .it')];
@@ -563,6 +565,7 @@ const instant = {block: 'start', behavior: 'instant'};
 projects.forEach(project => {
   const header = project.querySelector('.ib');
   header.addEventListener('click', () => {
+    if (window.Directions?.project(project)) return;
     const open = !isOpen(project), top = header.getBoundingClientRect().top;
     setOpen([project], open, () => {
       if (open) project.scrollIntoView(instant);
@@ -626,7 +629,7 @@ function openHash() {
   const chapter = target.closest('.chapter');
   const tab = chapter && document.getElementById(chapter.getAttribute('aria-labelledby'));
   if (tab) selectTab(tab, false, false);
-  setOpen([project], true);
+  if (!window.Directions?.link(project)) setOpen([project], true);
   const destination = tab ? tab.parentElement : target;
   requestAnimationFrame(() => destination.scrollIntoView());
 }
@@ -639,13 +642,12 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
   const view=art.querySelector('.view');
   const frames=[...view.children];
   const buttons=[...art.querySelectorAll('.steps button')];
-  const reset=art.querySelector('.step-reset');
+  const replay=art.querySelector('.step-reset');
   const stats=demo.querySelector('.results');
   const caption=demo.querySelector('.step-caption');
   let selected=0,drag=null;
   function show(index){
     demo.classList.toggle('show-step',index!==0);
-    reset.hidden=!selected;
     stats.hidden=!!index;
     const words=index?buttons[index-1].dataset.caption:'';
     if(caption.textContent!==words){
@@ -661,17 +663,36 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
       button.classList.toggle('preview',index===i+1);
     });
   }
-  function select(index){selected=index;show(index)}
+  function select(index){selected=index;show(index);offer(!!canReplay()&&!Motion.still.matches)}
   function home(){
-    if(document.activeElement===reset)buttons[selected-1]?.focus({preventScroll:true});
+    if(document.activeElement===replay)buttons[selected-1]?.focus({preventScroll:true});
     select(0);
   }
-  reset.onclick=home;
+  // The press plays when its step opens, then a replay button appears. Tapping the picture replays it too.
+  const canReplay=()=>selected&&frames[selected].matches('.bp');
+  let ending=0;
+  function offer(playing){
+    clearTimeout(ending);
+    replay.hidden=playing||!canReplay();
+    if(playing)ending=setTimeout(()=>offer(false),2000);
+  }
+  function play(){
+    const frame=frames[selected];
+    offer(true);
+    if(!Motion.still.matches){for(const a of frame.getAnimations({subtree:true})){a.cancel();a.play()}return}
+    // Reduced motion: the still shows the press; a tap cuts from before to after, with no fade.
+    const cut=(part,opacity)=>frame.querySelector(part).animate({opacity},{duration:2000,easing:'steps(1)'});
+    cut('.w2',[0,1,1]);cut('.p2',[0,1,1]);cut('.p1',[1,0,0]);
+  }
+  const word=()=>replay.setAttribute('aria-label',Motion.still.matches?'Play':'Replay');
+  word();Motion.still.addEventListener('change',word);
+  replay.onclick=()=>{play();buttons[selected-1].focus({preventScroll:true})};
   buttons.forEach((button,i)=>{
     const index=i+1;
     button.setAttribute('aria-label','Step '+index+'. '+button.dataset.caption);
     button.onpointerenter=e=>{if(e.pointerType==='mouse'&&!drag)show(index)};
     button.onpointerleave=e=>{if(e.pointerType==='mouse')show(selected)};
+    // Tapping the lit number returns to the whole product.
     button.onclick=()=>select(selected===index?0:index);
   });
   demo.addEventListener('keydown',e=>{
@@ -706,7 +727,7 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
       if(shift!=='none'&&!Motion.still.matches)held.animate([{transform:shift},{transform:to}],{duration:Motion.base,easing:Motion.glide});
     };
     if(e.type!=='pointerup'){release('none');return}
-    if(Math.hypot(dx,dy)<8){home();return}
+    if(Math.hypot(dx,dy)<8){canReplay()?play():home();return}
     if(Math.abs(dx)<32||Math.abs(dx)<=Math.abs(dy)*1.15){release('none');return}
     release('translateX('+(dx<0?-48:48)+'px)');
     const direction=dx<0?1:-1;
@@ -777,7 +798,7 @@ for(const g of document.querySelectorAll('.gal')){
 }
 // Experience rows open and close on the same clock as everything else.
 document.querySelectorAll('.xd details').forEach(details=>{
-  details.querySelector('summary').addEventListener('click',event=>{event.preventDefault();Motion.row(details)});
+  details.querySelector('summary').addEventListener('click',event=>{event.preventDefault();if(!window.Directions?.row(details))Motion.row(details)});
 });
 // Highlight the current section
 const nav=document.querySelector('.nav');

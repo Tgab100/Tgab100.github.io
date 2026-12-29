@@ -17,7 +17,10 @@ async function idle(){
 }
 
 // Lock page scroll without the page shifting sideways when the scrollbar goes.
+let locks=0;
 function lock(on){
+  locks+=on?1:-1;
+  if(locks!==(on?1:0))return;
   const gap=innerWidth-root.clientWidth;
   root.style.overflow=on?'hidden':'';
   root.style.paddingRight=on&&gap?gap+'px':'';

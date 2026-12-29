@@ -1,0 +1,49 @@
+/* Three ways to open things, for Taylor to choose between. Only the picked one stays. */
+.actor{position:fixed;left:0;top:0;pointer-events:none;transform-origin:0 0;max-width:none}
+.actor-stage{position:fixed;pointer-events:none;border-radius:var(--panel-radius);
+ background:radial-gradient(71% 74% at 50% 45%,#fff 2%,var(--soft) 58%,var(--tint) 118%)}
+.orbit .held{position:absolute;inset:auto;object-fit:fill;max-width:none;pointer-events:none;z-index:1;opacity:1;visibility:visible!important;transition:opacity var(--base) var(--enter)}
+.orbit.ready .held{opacity:0}
+.orbit:has(.held)::after{display:none}
+.in-flight{opacity:0!important;transition:none!important}
+
+/* Project as its own page */
+:is(html[data-open=grow],html[data-open=slide]) .all{visibility:hidden}
+.it.sheet{
+ position:fixed;inset:0;z-index:40;margin:0;overflow-y:auto;overscroll-behavior:contain;background:white;
+ padding:0 max(clamp(24px,5vw,76px),calc((100vw - 1392px)/2 + 76px)) calc(120px + env(safe-area-inset-bottom))
+}
+@media(max-width:700px){.it.sheet{padding-inline:19px}}
+.it.sheet.flying{background:transparent}
+.it.sheet.flying>.ih{background:none}
+.it.sheet .ib{overflow:visible}
+.it.sheet:not(.flying)>.ih{background:linear-gradient(white 82%,#fff0)}
+.it.sheet>.ih{position:sticky;top:0;z-index:7;margin-inline:-19px}
+.it.sheet .ib[aria-expanded=true]{background:none;border-radius:0;padding:14px 19px 16px;filter:none}
+.it.sheet .ib[aria-expanded=true] .pm{width:44px;height:44px;background:white;border:1px solid var(--control-border)}
+.it.sheet .ib[aria-expanded=true] .pm::before,.it.sheet .ib[aria-expanded=true] .pm::after{background:var(--ink)}
+.it.sheet .ib[aria-expanded=true] .pm::before{transform:rotate(45deg)}
+.it.sheet .ib[aria-expanded=true] .pm::after{transform:rotate(-45deg)}
+.it.sheet .ipi{padding-top:6px}
+.backing{position:fixed;inset:0;z-index:39;background:white;pointer-events:none}
+.dim{position:fixed;inset:0;z-index:39;background:#1c1924}
+.slot{pointer-events:none}
+
+/* More specific than the open look, because it sits inside an open project. */
+.next{margin-top:clamp(28px,4vw,56px)}
+.next p{margin:0 0 14px;font-weight:600;font-size:var(--section-size);letter-spacing:-.04em}
+.it.sheet .next .ih{position:static;margin:0}
+.it.sheet .ipi{padding-bottom:0}
+
+/* The switcher */
+.switch{position:fixed;z-index:200;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:5px;
+ background:var(--ink);color:white;border-radius:99px;box-shadow:0 8px 30px #1c192459;width:max-content;max-width:calc(100% - 20px)}
+.switch button{border:0;border-radius:99px;min-height:44px;padding:0 17px;background:transparent;color:white;font:600 15px/1 var(--sans);cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.switch button[aria-pressed=true]{background:white;color:var(--ink)}
+html.viewing .switch,body:has(.lb-x.on) .switch{display:none}
+body{padding-bottom:76px;background:white}
+
+/* A closed card shows an arrow when it opens a page, and + when it opens in place. */
+:is(html[data-open=grow],html[data-open=slide]) .ib[aria-expanded=false] .pm::before{width:18px;height:2px;margin:-1px 0 0 -9px;transform:none}
+:is(html[data-open=grow],html[data-open=slide]) .ib[aria-expanded=false] .pm::after{
+ width:9px;height:9px;margin:-4.5px 0 0 -1px;background:none;border:solid var(--ink);border-width:2px 2px 0 0;border-radius:1px;transform:rotate(45deg)}

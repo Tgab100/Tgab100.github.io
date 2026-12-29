@@ -159,17 +159,7 @@ function setup(root) {
   const controls=document.createElement('div');
   controls.className='orbit-controls';
   controls.append(tools,effects);
-  const status=document.createElement('span');
-  status.className='dock-status';
-  status.setAttribute('role','status');
-  root.append(controls,guide,hint,status);
-  let statusTimer;
-  function announce(message){
-    if(!controls.offsetHeight)return;
-    clearTimeout(statusTimer);
-    status.textContent=message;
-    statusTimer=setTimeout(()=>status.textContent='',1200);
-  }
+  root.append(controls,guide,hint);
   function showGuide(show){
     guide.hidden=!show;
     help.setAttribute('aria-expanded',show);
@@ -350,7 +340,6 @@ function setup(root) {
     // Turn back the short way round.
     const turn=2*Math.PI,first=start[0]*radians;
     flyTo({yaw:first+Math.round((yaw-first)/turn)*turn,pitch:start[1]*radians,zoom:1,panX:0,panY:0},Motion.move);
-    announce('View reset');
   }
   reset.addEventListener('click',home);
   const expand=root.querySelector('.expand-view');
