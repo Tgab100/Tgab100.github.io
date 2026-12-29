@@ -3,7 +3,8 @@
 window.Directions=(()=>{
 'use strict';
 const root=document.documentElement,M=Motion;
-const OPEN=460,CLOSE=380,EDGE=96;
+const OPEN=460,CLOSE=580,EDGE=96;
+const WASH=.34;      // closing: the share of the time in which the page turns into the card's own panel
 const TRAVEL='cubic-bezier(.36,0,.1,1)';      // the product: eases out of its card and into its place
 const rect=el=>{const r=el.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}};
 const run=(el,frames,o)=>el.animate(frames,{easing:M.glide,fill:'both',...o});
@@ -132,7 +133,7 @@ function openPage(item,start,centered){
   const card=item.querySelector('.ib');
   start??={card:rect(card),product:product(real),words:words(card)};
   // Where the list stands behind the page: as it was left, or on this project's card if it was reached from another.
-  const home=under||centered?null:scrollY;
+  const home=under||centered?null:Math.max(0,scrollY);
   const slot=item.cloneNode(false),head=item.querySelector('.ih').cloneNode(true);
   slot.removeAttribute('id');slot.className='it slot';slot.inert=true;slot.style.cssText='--tint:'+getComputedStyle(item).getPropertyValue('--tint')+';--soft:'+getComputedStyle(item).getPropertyValue('--soft');
   head.querySelector('.ib').removeAttribute('aria-controls');
@@ -169,7 +170,7 @@ function place(p){
   root.style.overflow='';
   scrollTo({top:Math.max(0,y),behavior:'instant'});
   root.style.overflow=locked;
-  hold=scrollY;
+  hold=Math.max(0,scrollY);
 }
 addEventListener('scroll',()=>{if(hold!==null&&Math.abs(scrollY-hold)>1)scrollTo({top:hold,behavior:'instant'})});
 for(const type of ['pointerdown','touchstart','wheel','keydown'])addEventListener(type,()=>{if(!page)hold=null},{capture:true,passive:true});
@@ -265,17 +266,20 @@ function travel(open){
   const outer=at4.map(k=>add('edge-out '+k)),inner=at4.map(k=>add('edge-in '+k,item)),corners=sides?[0,1,2,3].map(()=>add('edge-out corner')):[];
   if(item.classList.contains('scrolled'))fade(item.querySelector('.ih'),0,1,away?.6:.75,1);
   const bg=add('actor-stage',item),text=start?start.words:words(button);
-  bg.append(text);fade(text,1,0,0,.24);
+  // On the way back the words come in while the panel settles, so nothing is left for the last frames.
+  bg.append(text);open?fade(text,1,0,0,.24):fade(text,1,0,.1,.5);
   const pic=actor(thumb,item);extras.push(pic.el);
   const a=start?start.product:product(thumb);
   const at=!away&&(target.box||target.rest),b=at?at():{x:stage.x+stage.w/2-a.w/2,y:stage.y+stage.h/2-a.h/2,w:a.w,h:a.h};
   const fly=pic.fly(a,b),glow=getComputedStyle(button).getPropertyValue('--model-center').match(/[\d.]+/g).map(Number);
   if(pic.shadow&&target.box&&!away)fade(pic.shadow,1,0,.35,.9);
   // An open or turned model turns into its closed picture as it sets off, so the product is never missing.
-  if(away){fade(bg,1,0,.74,1);fade(pic.el,1,0,.52,.8)}
-  else if(!target.box){const [from,to]=target.rest?[.72,.98]:[.1,.4];fade(pic.el,1,0,from,to);fade(bg,1,0,target.rest?.72:.6,target.rest?.98:.95);
+  // Closing, the whole page first turns into the card's own colored panel, wherever it was left, and only that panel shrinks.
+  if(!open)fade(bg,1,0,1-WASH,1);
+  if(away)fade(pic.el,1,0,.52,.8);
+  else if(!target.box){const [from,to]=target.rest?[.72,.98]:open?[.1,.4]:[.3,.62];fade(pic.el,1,0,from,to);if(open)fade(bg,1,0,.6,.95);
     if(target.rest)for(const el of target.stage.querySelectorAll('canvas,.part-layer'))fade(el,0,1,.8,1)}
-  else{target.stage.classList.add('clear');lift.classList.add('lift');hide(target,true)}
+  else{if(open){target.stage.classList.add('clear');lift.classList.add('lift')}hide(target,true)}
   // Labels and buttons on the stage come with the page around them, and go before the product leaves.
   if(lift&&!away)for(const el of lift.querySelectorAll('.results,.orbit-controls,.orbit-tools,.effects,.orbit:not(.interacted) .drag-hint')){
     fade(el,0,el.matches('.drag-hint')?.8:1,open?.35:.75,open?.75:1);
@@ -283,15 +287,16 @@ function travel(open){
     if(open){el.style.opacity=0;requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.opacity=''})))}
   }
   // Once the panel covers it, the page's own stage is taken away, so it can't show beside the panel.
-  const covered=open?-1:away?.74:target.box?-1:target.rest?.72:.6;
+  const covered=open?-1:1-travelCurve(WASH),panel=open?stage:full;
   flight.push(drive(bg,ms,at=>{
-    const t=open?at:1-at,q=mix(card,stage,t),c=mix(card,full,t);
+    const t=open?at:1-at,q=mix(card,panel,t),c=mix(card,full,t);
     for(const [k,name] of [['x','left'],['y','top'],['w','width'],['h','height']])bg.style[name]=q[k]+'px';
     bg.style.setProperty('--at',t*100+'%');
     bg.style.setProperty('--model-center',glow[0]+(50-glow[0])*t+'% '+(glow[1]+(45-glow[1])*t)+'%');
     item.style.clipPath='inset('+c.y+'px '+(innerWidth-c.x-c.w)+'px '+(innerHeight-c.y-c.h)+'px '+c.x+'px round '+round*(1-t)+'px)';
     // The soft edge is absent while the card is a card, and gone again once the page fills the screen.
-    const soft=Math.max(0,Math.min(1,t*7,(1-t)*6)),out=EDGE*2/3,cut=sides?EDGE/3:0;
+    // Closing, it thins out all the way, because the panel's own color travels and not a black page.
+    const soft=Math.max(0,Math.min(1,open?t*7:t*.9,(1-t)*6)),out=EDGE*2/3,cut=sides?EDGE/3:0;
     const place=(el,o,x,y,sx=1,sy=1)=>{el.style.opacity=o;el.style.transform='translate('+x+'px,'+y+'px) scale('+sx+','+sy+')'};
     outer.forEach((el,k)=>k<2?place(el,soft,c.x+cut,k?c.y+c.h-EDGE/3:c.y-out,(c.w-2*cut)/innerWidth)
       :place(el,soft,k<3?c.x-out:c.x+c.w-EDGE/3,c.y+cut,1,(c.h-2*cut)/innerHeight));
@@ -418,7 +423,7 @@ function leave(){
 }
 function settle(){
   clearTimeout(going);going=0;
-  if(page?.flight)hold??=scrollY;
+  if(page?.flight)hold??=Math.max(0,scrollY);
   closePage();
 }
 addEventListener('popstate',()=>{

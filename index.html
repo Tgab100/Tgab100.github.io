@@ -14,13 +14,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Taylor Gabaldon, MedTech Design Engineer, alongside a render of a handheld syringe pump">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico?v=4" sizes="16x16 32x32 48x48">
-<link rel="icon" href="favicon-16.png?v=4" sizes="16x16" type="image/png">
-<link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png">
-<link rel="icon" href="favicon.svg?v=4" sizes="any" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
-<link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon-precomposed.png?v=4">
-<link rel="manifest" href="site.webmanifest?v=4">
+<link rel="icon" href="favicon.ico?v=5" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon-16.png?v=5" sizes="16x16" type="image/png">
+<link rel="icon" href="favicon-32.png?v=5" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.svg?v=5" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
+<link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon-precomposed.png?v=5">
+<link rel="manifest" href="site.webmanifest?v=5">
 <meta name="theme-color" content="#0b0a10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -187,6 +187,8 @@ p,li{text-wrap:pretty}
 .contact .btns{margin-top:28px}
 @media(min-width:941px){.brief:has(.story){align-items:start}}
 </style>
+<link rel="stylesheet" href="directions.css?v=8">
+<link rel="stylesheet" href="studio.css?v=6">
 </head>
 <body id="top">
 <nav class="nav" aria-label="Sections"><div class="w">
@@ -318,7 +320,7 @@ p,li{text-wrap:pretty}
   <div class="ip" id="p-smart-planter" role="region" aria-label="Self-Watering Smart Planter" hidden>
  <div class="ipi">
  <div class="render-stage">
- <div class="orbit" id="potXa" data-reach="249.6 402.3" data-home="157.94 159.022 209.02 257.07 1.83" data-angle="220 19" data-model="smart-pot" data-closed="models/smart-pot-closed.webp?v=2" data-open="models/smart-pot-open.webp?v=2">
+ <div class="orbit" id="potXa" data-reach="236.8 392.9" data-pivot="0 0" data-home="157.94 159.022 209.02 257.07 1.83" data-angle="220 19" data-model="smart-pot" data-closed="models/smart-pot-closed.webp?v=2" data-open="models/smart-pot-open.webp?v=2">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Smart planter. Toggle exploded view.">
    <img src="models/smart-pot-closed.webp?v=2" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -371,7 +373,7 @@ p,li{text-wrap:pretty}
  <button type="button" id="tab-falcon" role="tab" aria-selected="true" aria-controls="falcon" tabindex="0"><span class="pic"><img src="img/tli_fal.webp?v=2" alt="" style="--s:1"></span><span class="txt"><small>3rd build</small><strong>Falcon</strong><span class="spec"><span><b>20 min</b> flight<span class="wide"> time</span></span> <span><b>3 km</b> range</span></span></span></button>
  </div>
  <div id="five-inch" class="chapter" role="tabpanel" aria-labelledby="tab-five-inch" hidden> <div class="render-stage">
- <div class="orbit" id="finXa" data-reach="220.2 266.5" data-home="230.478 119.808 370.53 165.72 0" data-pose="img/pose_fin.webp" data-portrait="-1.09 -16.58 1" data-angle="38 22" data-model="five-inch" data-closed="models/five-inch-closed.webp?v=2" data-open="models/five-inch-open.webp?v=2">
+ <div class="orbit" id="finXa" data-reach="219.4 256.5" data-pivot="0 -10.55" data-home="230.478 119.808 370.53 165.72 0" data-pose="img/pose_fin.webp" data-portrait="-4.85 -15.46 1" data-angle="38 22" data-model="five-inch" data-closed="models/five-inch-closed.webp?v=2" data-open="models/five-inch-open.webp?v=2">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="5-inch FPV drone. Toggle exploded view.">
    <img src="models/five-inch-closed.webp?v=2" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -389,7 +391,7 @@ p,li{text-wrap:pretty}
  <h3>Inside the build</h3></div>
   <div class="rail">
  <figure>
- <div class="im ph"><img src="img/5in_photo.jpg" alt="The 5-inch drone held in hand"></div>
+ <div class="im ph"><img loading="lazy" src="img/5in_photo.jpg" alt="The 5-inch drone held in hand"></div>
  <figcaption>Built and flown</figcaption></figure>
  <figure>
  <div class="im"><img loading="lazy" src="img/fin_open.webp?v=3" data-full="img/full/fin_open.webp?v=3" alt="5-inch drone with the top plate removed"></div>
@@ -398,7 +400,7 @@ p,li{text-wrap:pretty}
  <div class="im"><img loading="lazy" src="img/fin_sec.webp?v=3" data-full="img/full/fin_sec.webp?v=3" alt="5-inch drone section view"></div>
  <figcaption>Section view</figcaption></figure></div></div></div>
  <div id="skyhopper" class="chapter" role="tabpanel" aria-labelledby="tab-skyhopper" hidden> <div class="render-stage">
- <div class="orbit" id="skyXa" data-reach="271.1 264.2" data-home="315.196 208.48 416.73 322.71 0" data-pose="img/pose_sky.webp" data-portrait="-41.51 -12.29 1.17" data-angle="218 22" data-model="skyhopper" data-shell data-closed="models/skyhopper-closed.webp?v=2" data-open="models/skyhopper-open.webp?v=2">
+ <div class="orbit" id="skyXa" data-reach="263.3 272.3" data-pivot="0 31.75" data-home="315.196 208.48 416.73 322.71 0" data-pose="img/pose_sky.webp" data-portrait="-39.85 -11.4 1.1" data-angle="218 22" data-model="skyhopper" data-shell data-closed="models/skyhopper-closed.webp?v=2" data-open="models/skyhopper-open.webp?v=2">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Skyhopper. Toggle exploded view.">
    <img src="models/skyhopper-closed.webp?v=2" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -416,7 +418,7 @@ p,li{text-wrap:pretty}
  <h3>Inside the build</h3></div>
   <div class="rail">
  <figure>
- <div class="im ph"><img src="img/sky_photo.jpg" alt="Skyhopper held in hand"></div>
+ <div class="im ph"><img loading="lazy" src="img/sky_photo.jpg" alt="Skyhopper held in hand"></div>
  <figcaption>Built and flown</figcaption></figure>
  <figure>
  <div class="im"><img loading="lazy" src="img/sky_hinge.webp?v=3" data-full="img/full/sky_hinge.webp?v=3" alt="Skyhopper with the shell hinged open"></div>
@@ -425,7 +427,7 @@ p,li{text-wrap:pretty}
  <div class="im"><img loading="lazy" src="img/sky_sec.webp?v=3" data-full="img/full/sky_sec.webp?v=3" alt="Skyhopper section view"></div>
  <figcaption>Section view</figcaption></figure></div></div></div>
  <div id="falcon" class="chapter" role="tabpanel" aria-labelledby="tab-falcon"> <div class="render-stage">
- <div class="orbit" id="falXa" data-reach="274 192" data-pose="img/pose_fal.webp" data-home="319.088 151.378 454.66 195.2 0" data-angle="218 22" data-model="falcon" data-shell data-portrait="-59.98 -29.53 1.14" data-closed="models/falcon-closed.webp?v=2" data-open="models/falcon-open.webp?v=2">
+ <div class="orbit" id="falXa" data-reach="279.9 193.3" data-pivot="0 71.2" data-pose="img/pose_fal.webp" data-home="319.088 151.378 454.66 195.2 0" data-angle="218 22" data-model="falcon" data-shell data-portrait="-52.37 -26.41 1.06" data-closed="models/falcon-closed.webp?v=2" data-open="models/falcon-open.webp?v=2">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Falcon. Toggle exploded view.">
    <img src="models/falcon-closed.webp?v=2" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -443,7 +445,7 @@ p,li{text-wrap:pretty}
  <h3>Inside the build</h3></div>
   <div class="rail">
  <figure>
- <div class="im ph"><img src="img/fal_front_v.jpg" alt="Falcon built, on a bench"></div>
+ <div class="im ph"><img loading="lazy" src="img/fal_front_v.jpg" alt="Falcon built, on a bench"></div>
  <figcaption>Built and flown</figcaption></figure>
  <figure>
  <div class="im"><img loading="lazy" src="img/fal_lid.webp?v=2" data-full="img/full/fal_lid.webp?v=2" alt="Falcon lid opening on its tab"></div>
@@ -517,10 +519,8 @@ p,li{text-wrap:pretty}
 </div></section>
 </main>
 
-<link rel="stylesheet" href="directions.css?v=8">
-<link rel="stylesheet" href="studio.css?v=4">
 <script src="motion.js?v=4"></script>
-<script src="directions.js?v=10"></script>
+<script src="directions.js?v=11"></script>
 <script>
 {
 const projects = [...document.querySelectorAll('#acc .it')];
@@ -841,7 +841,9 @@ const links=[...document.querySelectorAll('.nav ul a[href^="#"]')];const secs=li
 let tick=false;
 function syncNav(){
  tick=false;
- nav.classList.toggle('s',scrollY>8);
+ // Pulling an iPhone past the top gives a negative scrollY, which still counts as the top.
+ nav.classList.toggle('past',scrollY>innerHeight*.8);
+ document.documentElement.classList.toggle('at-top',scrollY<innerHeight/2);
  const atBottom=scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-2;
  const current=atBottom?secs.length-1:secs.findLastIndex(s=>s && s.getBoundingClientRect().top<innerHeight*.4);
  links.forEach((a,i)=>{
@@ -860,10 +862,10 @@ syncNav();
 }
 </script>
 <script src="model3d.js?v=2"></script>
-<script src="orbit.js?v=22"></script>
+<script src="orbit.js?v=23"></script>
 <script src="portfolio.js?v=5"></script>
 <script src="xray.js?v=1"></script>
-<script src="studio.js?v=2"></script>
+<script src="studio.js?v=3"></script>
 
 </body>
 </html>

@@ -202,8 +202,14 @@ function setup(root) {
   let engine, model, track, loading=false, visible=false, fallback=false, final=false;
   const pointers=new Map();
   let gesture,callouts;
-  // Horizontal and vertical centre of the home silhouette (mm), then its fit factor.
+  // Horizontal and vertical centre of the home silhouette, in mm from the turning axis, then its fit factor.
   const [photoX,photoY,fit]=(root.dataset.portrait||'0 0 1').split(' ').map(Number);
+  // The upright axis the model turns about, assembled or apart, like on a turntable: x and z in mm.
+  // A drone turns about the middle of its four motors, not of its outline, which antennas and propellers shift.
+  const pivot=(root.dataset.pivot||'0 0').split(' ').map(Number);
+  // Turned, moved or zoomed by hand. Only the reset button, or closing the model, clears it: passing
+  // through the starting angle does not.
+  let handled=false;
   const effects=document.createElement('div');
   effects.className='effects';
   const icon=(shape,size=21)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+shape+'</svg>';
@@ -305,7 +311,7 @@ function setup(root) {
     const [halfWidth,halfHeight,wide,tall,up]=root.dataset.home.split(' ').map(Number);
     const w=canvas.clientWidth,h=canvas.clientHeight,{top,bottom,view}=room(w,h);
     const scale=.5*fit*Math.min(w/halfWidth,h*view/halfHeight);
-    return {x:w/2-wide*scale/2,y:h/2+(top-bottom)/2-(up+tall/2)*scale,w:wide*scale,h:tall*scale};
+    return {x:w/2+(photoX-wide/2)*scale,y:h/2+(top-bottom)/2-(up+tall/2)*scale,w:wide*scale,h:tall*scale};
   };
   // How far the exploded model reaches from its center on a full turn, in mm: sideways, and up or down.
   const reach=root.dataset.reach.split(' ').map(Number);
@@ -322,17 +328,17 @@ function setup(root) {
     lastFrame=view3d;
     track??=cameraTrack(path,parts,start[1]*radians);
     const i=Math.min(Math.floor(progress),path.steps.length-1),t=progress-i;
-    const [x,y,z]=track[i].map((v,j)=>v+(track[i+1][j]-v)*t);
+    const y=track[i][1]+(track[i+1][1]-track[i][1])*t;
     const {top,bottom,view}=room(w,h);
-    // Fade the small home offset as the model turns or opens. Keep orbit scale fixed.
+    // The height that centres the starting view stays the same all the way round, so the model never rises,
+    // dips or slides as it turns. Only coming apart changes it.
     const nearHome=Math.max(0,1-progress);
     const blend=nearHome*nearHome*(3-2*nearHome);
-    const focus=blend*Math.max(0,Math.cos(yaw-start[0]*radians)*Math.cos(pitch-start[1]*radians))**8;
     // From the closed size to the open size in even steps, so the pull back never pumps.
     const closed=.5*fit*Math.min(w/track[0][3],h*view/track[0][4]),part=progress/path.steps.length;
     const scale=zoom*closed*Math.pow(plan(w,h).scale/closed,part);
-    return {center:[x,y,z],scale,x:panX*w-photoX*scale*focus,
-      y:-((top-bottom)/(2*h)+panY)*h-photoY*scale*focus};
+    return {center:[pivot[0],y,pivot[1]],scale,x:panX*w,
+      y:-((top-bottom)/(2*h)+panY)*h-photoY*scale*blend};
   }
   function drawn(){
     // Names arrive as the parts come to rest, and leave before they set off again.
@@ -342,7 +348,7 @@ function setup(root) {
     root.classList.toggle('exploding',engine.amount>0);
     root.classList.toggle('zoomed',zoom>1.01);
     root.classList.toggle('panned',!!(panX||panY));
-    root.classList.toggle('moved',zoom!==1||!!(panX||panY)||Math.cos(yaw-start[0]*radians)<.9999||Math.abs(pitch-start[1]*radians)>.01);
+    root.classList.toggle('moved',handled);
     root.classList.add('ready');
   }
   function showPoster(){
@@ -455,13 +461,15 @@ function setup(root) {
     request();
   }
   function changed(){
+    handled=true;
     dismissHint();
     request();
   }
   // Camera moves from a button or key glide. A finger on the model takes over at once.
   let stopCamera=()=>{},goal=null;
-  function flyTo(next,ms){
+  function flyTo(next,ms,back=false){
     stopCamera();
+    if(!back)handled=true;
     const from={yaw,pitch,zoom,panX,panY};
     goal={...(goal||from),...next};
     goal.pitch=clamp(goal.pitch,-Math.PI/2,Math.PI/2);
@@ -472,7 +480,7 @@ function setup(root) {
     stopCamera=Motion.tween(ms,t=>{
       yaw=mix('yaw',t);pitch=mix('pitch',t);zoom=mix('zoom',t);
       panX=mix('panX',t);panY=mix('panY',t);
-      if(t===1)goal=null;
+      if(t===1){goal=null;if(back)handled=false}
       request();
     });
   }
@@ -484,7 +492,7 @@ function setup(root) {
   }
   const lookFrom=view=>({yaw,pitch,zoom,panX,panY}=view);
   function home(){
-    flyTo(homeView(),Motion.move);
+    flyTo(homeView(),Motion.move,true);
     announce('View reset');
   }
   reset.addEventListener('click',home);
@@ -499,12 +507,12 @@ function setup(root) {
     from?.list.forEach(([,a])=>a.cancel());
     const box=root._marker.getBoundingClientRect(),W=root.clientWidth,H=root.clientHeight;
     const still=Motion.off('view')||!engine||!lastFrame||!inlineRoom||Math.abs(box.width-2-inlineRoom.w)>1||Math.abs(box.height-2-inlineRoom.h)>1;
-    if(still){if(!open){takeOver();lookFrom(homeView())}finishTrip();return done()}
+    if(still){if(!open){takeOver();lookFrom(homeView());handled=false}finishTrip();return done()}
     // Coming back, the model turns to its starting view on the way, so the page is as it was left.
     const now3d={yaw,pitch,zoom,panX,panY};
     if(!open)lookFrom(homeView());
     const small=framing({...lastFrame,w:inlineRoom.w,h:inlineRoom.h}),large=framing({...lastFrame,w:canvas.clientWidth,h:canvas.clientHeight});
-    if(!open){lookFrom(now3d);flyTo(homeView(),380)}
+    if(!open){lookFrom(now3d);flyTo(homeView(),380,true)}
     const k=small.scale/large.scale;
     const x=box.left+1+inlineRoom.w/2+small.x-k*(canvas.clientWidth/2+large.x);
     const y=box.top+1+inlineRoom.h/2-small.y-k*(canvas.clientHeight/2-large.y);
@@ -541,7 +549,7 @@ function setup(root) {
   root.comeApart=()=>{if(engine&&!target&&!Motion.still.matches)toggle()};
   // Back to how it was first shown, for the next visit.
   root.rest=()=>{
-    takeOver();yaw=start[0]*radians;pitch=start[1]*radians;zoom=1;panX=panY=0;target=0;
+    takeOver();yaw=start[0]*radians;pitch=start[1]*radians;zoom=1;panX=panY=0;target=0;handled=false;
     for(const b of [explode,surface])b.setAttribute('aria-pressed','false');
     engine?.toStep(0,{instant:true});
     root.classList.remove('exploding','moved','zoomed','panned');
@@ -579,7 +587,7 @@ function setup(root) {
     voyage(true,()=>{});
   }
   function collapse(){
-    takeOver();lookFrom(homeView());
+    takeOver();lookFrom(homeView());handled=false;
     Motion.lock(false);
     root.classList.remove('expanded');
     document.documentElement.classList.remove('viewing');

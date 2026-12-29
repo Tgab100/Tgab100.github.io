@@ -13,6 +13,9 @@
  --display:clamp(76px,8.6vw,136px);--title:clamp(42px,6.2vw,104px);--head:clamp(38px,4.4vw,68px);--lead:clamp(27px,3.7vw,58px);--section-size:clamp(24px,2.2vw,32px);
  --body-size:clamp(17px,1.2vw,19px);--caption-size:16px;--control-size:16px;--panel-radius:0px;--inner-radius:20px;--button-size:52px
 }
+/* What an iPhone shows when the page is pulled past its ends: the opening's violet above, the page's black below */
+html{background:var(--bg)}
+html.at-top{background:#482ae6}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);letter-spacing:-.015em}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .w{max-width:none;padding-inline:var(--pad)}
@@ -31,10 +34,11 @@ h2,h3{font-weight:600}
 /* Menu: one floating dark pill, always on top */
 .nav{position:fixed;inset:12px var(--pad) auto;z-index:20;width:auto;background:#211f2c;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:99px;border:0}
 /* Past the first screen the page fades out before it reaches the menu, so no line of text is cut by its edge */
-.nav::before{content:"";position:absolute;z-index:-1;inset:-12px calc(-1*var(--pad)) -34px;background:linear-gradient(var(--bg) 62%,#0b0a1000);opacity:0;pointer-events:none}
+.nav::before{content:"";position:absolute;z-index:-1;inset:-12px calc(-1*var(--pad)) -34px;background:linear-gradient(var(--bg) 62%,#0b0a1000);opacity:0;pointer-events:none;transition:opacity var(--fast)}
+.nav.past::before{opacity:1}
 .nav .w{height:60px;max-width:none;padding:0 6px 0 20px}
 .nav .brand{min-width:44px;min-height:44px}
-.nav .brand::before{width:40px;height:40px;filter:brightness(0) invert(1)}
+.nav .brand::before{width:40px;height:40px;background-image:url("logo-white.svg")}
 .nav ul{background:none;border:0;padding:0;gap:2px}
 .nav ul a{height:48px;padding:0 18px;color:#fff;font-size:17px}
 .nav ul li a.on{background:#ffffff26;color:#fff}
@@ -107,6 +111,10 @@ h2,h3{font-weight:600}
 .picker i{font-style:normal}.picker i+i{margin-left:10px}
 @media(hover:hover){.picker button:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}}
 .words .picker{pointer-events:none}
+/* A sideways swipe picks the next drone; up and down still scrolls the page */
+.it[data-p=drones]:not(.sheet)>.ih .ib,.picker,.builds{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.it[data-p=drones] .th,.picker img,.builds img{-webkit-user-drag:none}
+.picker.held::after{transition:none}
 .sheet>.picker{display:none}
 
 /* Smaller pieces of work share one light */
@@ -272,7 +280,7 @@ h2,h3{font-weight:600}
  .xp .xb{columns:1}
 }
 @media(max-width:700px){
- :root{--display:78px;--title:43px;--head:42px}
+ :root{--display:min(78px,21.2vw);--title:43px;--head:42px}
  .nav{inset:10px 10px auto}
  .nav .w{height:56px;padding:0 5px 0 14px}
  .nav .brand::before{width:36px;height:36px}
@@ -352,15 +360,9 @@ h2,h3{font-weight:600}
  .ib[data-p=drones][aria-expanded=false] .pm b{display:none}
 }
 
-/* Scrolling: the product passes a little faster than its light, big words a little slower. The scroll is the only clock. */
+/* Scrolling: products stay still in their light. Only the quote answers the scroll. */
 @supports(animation-timeline:view()){
 @media(prefers-reduced-motion:no-preference){
- .ib[aria-expanded=false] .th{animation:pass linear both;animation-timeline:view()}
- @keyframes pass{from{translate:0 34px}to{translate:0 -34px}}
- .nav::before{animation:veil linear both;animation-timeline:scroll(root);animation-range:70vh 95vh}
- @keyframes veil{to{opacity:1}}
- .hero .xray{animation:leave linear both;animation-timeline:scroll(root);animation-range:0 100vh}
- @keyframes leave{to{translate:0 -70px}}
  .quote{view-timeline:--quote}
  .quote i{animation:light linear both;animation-timeline:--quote;animation-range:entry calc(40% + var(--n)*2.6%) entry calc(75% + var(--n)*4%)}
  @keyframes light{from{opacity:.42}to{opacity:1}}
