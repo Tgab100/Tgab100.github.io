@@ -371,7 +371,7 @@ function setup(root) {
     engine.st.az=yaw/radians;engine.st.el=pitch/radians;
     applyGlass();
     // Explode tapped while the picture was still standing in: play it now, rather than jump to the end.
-    if(target)engine.toStep(engine.path.steps.length,{instant:!root.querySelector('.held')});
+    if(target&&covered())play();else if(target)engine.toStep(engine.path.steps.length,{instant:true});
     engine.active(visible);
   }
   async function init(){
@@ -455,7 +455,17 @@ function setup(root) {
     explode.setAttribute('aria-pressed',String(!!target));
     surface.setAttribute('aria-pressed',String(!!target));
     if(fallback)showPoster();
-    engine?.toStep(target?engine.path.steps.length:0);
+    play();
+  }
+  // While a picture still stands in for the model, the parts wait for it to go. Otherwise they would
+  // already be apart when the model shows, and the picture would snap to them.
+  const covered=()=>canvas.classList.contains('in-flight')||!!root.querySelector('.held');
+  function play(){
+    if(!engine)return;
+    if(covered())return requestAnimationFrame(play);
+    // An engine that isn't awake yet would skip straight to the end.
+    visible=true;engine.active(true);
+    engine.toStep(target?engine.path.steps.length:0);
     request();
   }
   function changed(){

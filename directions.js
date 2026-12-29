@@ -28,8 +28,13 @@ function drive(el,ms,step){
 
 // --- Where the product itself sits inside a picture ------------------------
 const boxes=new Map();
+// Left, top, right and bottom of each model picture's product, as shares of the file, see-through propeller
+// tips included and shadow left out. They must be exact, or the picture lands at another size than the
+// 3D model and snaps when the model takes over. Measure them again if a picture changes.
+const MODELS={lit_fin:[.1294,.2976,.87,.7706],lit_sky:[.0833,.0175,.9167,.9397],lit_fal:[.0456,.2548,.9544,.8127],card_pot:[.1573,.069,.8427,.8179]};
 function solid(img){
-  const key=img.currentSrc||img.src;
+  const key=img.currentSrc||img.src,known=MODELS[key.match(/([^/]+)\.webp/)?.[1]];
+  if(known)return known;
   if(boxes.has(key))return boxes.get(key);
   let box=[0,0,1,1];
   if(img.naturalWidth)try{
