@@ -1,0 +1,100 @@
+/* One motion system. Every time and curve on the site comes from here; motion.js reads the same values.
+   fast  colour, hover, press, anything leaving
+   base  something arriving or changing in place
+   move  a project card opening
+   glide things that travel, enter things that appear, leave things that go (Material 3 curves) */
+:root{
+ --fast:150ms;--base:240ms;--move:480ms;
+ --glide:cubic-bezier(.2,0,0,1);--enter:cubic-bezier(.05,.7,.1,1);--leave:cubic-bezier(.3,0,.8,.15)
+}
+@keyframes appear{from{opacity:0}}
+
+/* Colour answers a pointer. Controls never grow, lift or tilt. */
+:is(.nav a,.nav .brand::before,.all,.btn,.maker,.try-demo,.choices button,.effects button,.steps button,.step-reset,
+ .orbit-tools button,.orbit-reset,.pm,.xd summary,.builds button){
+ transition:color var(--fast),background-color var(--fast),border-color var(--fast),opacity var(--fast)
+}
+/* Pressed: the same slight tint everywhere, which is the only feedback a phone gets. */
+:is(.ib,.builds button,.btn,.maker,.try-demo,.all,.nav ul a,.choices button,.effects button,.steps button,.step-reset,
+ .orbit-tools button):active{filter:brightness(.93)}
+
+/* Project cards */
+.pm::before,.pm::after{transition:transform var(--base) var(--glide),background-color var(--fast)}
+.ipi,.it{position:relative}
+.ib .th.leaving{display:block;position:absolute;grid-area:auto;margin:0;max-width:none;pointer-events:none}
+.ip.leaving{position:absolute;left:0;right:0;pointer-events:none}
+
+/* Experience rows */
+.xd .xb{overflow:clip}
+.xd details.closing .pm::after{transform:rotate(90deg)}
+
+/* Choose one: tabs and step numbers. See marker() in motion.js. */
+.choices,.how .steps{position:relative;isolation:isolate}
+.lit{position:absolute;inset:0;background:var(--on);color:white;pointer-events:none;clip-path:inset(50%)}
+.placed .lit{transition:clip-path .44s cubic-bezier(.32,.72,0,1)}
+.lit span{position:absolute;display:grid;place-items:center;white-space:nowrap}
+.choices button,.choices button[aria-selected=true],.how .steps button,.how .steps button[aria-pressed=true]{background-color:transparent;color:var(--ink)}
+
+/* How it works: the pictures stand side by side and the finger moves them. */
+.how .view>.hc{opacity:1;visibility:hidden}
+.how .view>.hc.on,.how .view>.hc.near{visibility:visible}
+.how .view{touch-action:pan-y}
+.how .step-reset:not([hidden]){animation:appear var(--base) var(--enter)}
+
+/* 3D viewer */
+.orbit.ready canvas{animation:appear var(--base) var(--enter)}
+.orbit:not(.ready,.stills)::after{animation:load 1.1s infinite linear,appear var(--base) .3s backwards}
+.drag-hint,:is(.render-stage,.product) .results{transition:opacity var(--base) var(--enter)}
+/* Part names: the line grows out of the part, then the name appears at its end. They leave together. */
+.part-layer path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .45s cubic-bezier(.32,.72,0,1) calc(var(--i,0)*40ms)}
+.part-layer.arriving circle{animation:name-in .15s linear calc(var(--i,0)*40ms) backwards}
+/* A name and its line arrive and leave together. --a is set by orbit.js while a name changes sides. */
+.part-layer span{opacity:var(--a,1)}
+.part-layer :is(span,svg){transition:none}
+.part-layer.arriving span{animation:name-in .2s linear calc(var(--i,0)*40ms) backwards}
+@keyframes name-in{from{opacity:0}}
+.part-layer.off path{stroke-dashoffset:1;transition:stroke-dashoffset 0s .15s}
+.part-layer.off :is(span,svg){opacity:0;transition:opacity .15s linear}
+
+.dock-status:not(:empty){animation:appear var(--fast) var(--enter)}
+.stage-flight{position:absolute;inset:0;transform-origin:0 0;pointer-events:none;
+ background:radial-gradient(71% 74% at 50% 45%,#fff 2%,var(--soft) 58%,var(--tint) 118%)}
+.orbit.in-flight-full{background:none;border-color:transparent}
+.expanded .drag-hint{display:none}
+.in-flight-full canvas{animation:none!important;transform-origin:0 0}
+/* Both products take the same cell of the stage while they pass. */
+.product .view>img{grid-area:1/1;min-width:0}
+/* Switching builds: the old one leaves the stage as the new one arrives. */
+.build-leaving{position:absolute;left:0;right:0;visibility:hidden;pointer-events:none;z-index:3}
+.build-leaving .orbit{visibility:visible;background:none;border-color:transparent}
+.build-leaving .orbit::before,.build-leaving .orbit::after{display:none!important}
+.build-leaving .orbit>:not(.orbit-surface){visibility:hidden!important}
+
+/* Enlarged photo: the picture itself travels; only the backdrop fades. */
+.lb-x{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:1;transition:visibility 0s .3s}
+.lb-x.on{transition:none}
+.lb-x::before{content:"";position:absolute;inset:0;z-index:-1;background:#100e17;opacity:0;transition:opacity .3s linear}
+.lb-x.on::before{opacity:.97}
+.lb-x :is(p,button){opacity:0;transition:opacity .15s linear}
+.lb-x.on :is(p,button){opacity:1;transition:opacity .2s .2s linear}
+.lb-x:not(.on) img{pointer-events:none}
+
+/* Press, hold, release: the picture and its label change together. Plays once when picked, and again on a tap. */
+@media(prefers-reduced-motion:no-preference){
+ .how .bp.play .w2{animation:pressed 2s both}
+ .how .bp.play .p2{animation:pressed-label 2s both}
+ .how .bp.play .p1{animation:released 2s both}
+ @keyframes pressed{0%,25%{opacity:0;animation-timing-function:var(--glide)}37%,100%{opacity:1}}
+ /* The words share one spot, so one goes before the other comes. */
+ @keyframes released{0%,25%{opacity:1}30%,100%{opacity:0}}
+ @keyframes pressed-label{0%,31%{opacity:0}37%,100%{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+}
+
+/* Turned off by name, with motion.js: cards rows steps coast view photo */
+[data-still~=cards] .ib .pm::before,[data-still~=cards] .ib .pm::after,
+[data-still~=rows] .xd .pm::before,[data-still~=rows] .xd .pm::after{transition:none}
+.orbit.exploding .drag-hint{opacity:0!important}
