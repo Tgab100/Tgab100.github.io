@@ -14,11 +14,6 @@
  .orbit-tools button,.orbit-reset,.pm,.xd summary,.builds button){
  transition:color var(--fast),background-color var(--fast),border-color var(--fast),opacity var(--fast)
 }
-/* Pictures in cards share one gentle hover. */
-:is(.ib .th,.rail .im img,.other .im img){transition:scale var(--base) var(--glide)}
-@media(hover:hover){
- :is(.ib:hover .th,.rail:not(.drag) .im:hover img,.other .im:hover img){scale:1.03}
-}
 /* Pressed: the same slight tint everywhere, which is the only feedback a phone gets. */
 :is(.ib,.builds button,.btn,.maker,.try-demo,.all,.nav ul a,.choices button,.effects button,.steps button,.step-reset,
  .orbit-tools button):active{filter:brightness(.93)}
@@ -57,8 +52,6 @@
 /* Enlarged photo */
 .lb-x{transition:opacity var(--fast) var(--leave),visibility 0s var(--fast)}
 .lb-x.on{transition:opacity var(--base) var(--enter)}
-.lb-x img{scale:.97;transition:scale var(--base) var(--enter)}
-.lb-x.on img{scale:1}
 
 /* Press, hold, release: the picture and its label change together. Plays once when picked, and again on a tap. */
 @media(prefers-reduced-motion:no-preference){
@@ -74,3 +67,8 @@
  *,*::before,*::after{animation:none!important;transition:none!important}
  html{scroll-behavior:auto}
 }
+
+/* Turned off by name, with motion.js: cards rows steps coast view photo */
+[data-still~=cards] .ib .pm::before,[data-still~=cards] .ib .pm::after,
+[data-still~=rows] .xd .pm::before,[data-still~=rows] .xd .pm::after,
+[data-still~=steps] .how .view>*,[data-still~=photo] .lb-x{transition:none}

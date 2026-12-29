@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-still="cards rows">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -179,7 +179,7 @@ p,li{text-wrap:pretty}
 <link rel="stylesheet" href="portfolio.css?v=10">
 <link rel="stylesheet" href="projects.css?v=13">
 <link rel="stylesheet" href="controls.css?v=3">
-<link rel="stylesheet" href="motion.css?v=4">
+<link rel="stylesheet" href="motion.css?v=5">
 <style>
 .story h3{margin:18px 0 4px;font-size:16px;font-weight:600;line-height:1.55;letter-spacing:0;color:var(--mut)}
 .story h3:first-child{margin-top:0}
@@ -514,7 +514,7 @@ p,li{text-wrap:pretty}
 </div></section>
 </main>
 
-<script src="motion.js?v=1"></script>
+<script src="motion.js?v=2"></script>
 <script>
 {
 const projects = [...document.querySelectorAll('#acc .it')];
@@ -618,7 +618,7 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
     if(caption.textContent!==words){
       const first=!caption.textContent;
       caption.textContent=words;
-      if(!first&&!Motion.still.matches)caption.animate([{opacity:0},{opacity:1}],{duration:Motion.base,easing:Motion.enter});
+      if(!first&&!Motion.off('steps'))caption.animate([{opacity:0},{opacity:1}],{duration:Motion.base,easing:Motion.enter});
     }
     frames.forEach((frame,i)=>{
       frame.classList.toggle('on',index===i);
@@ -639,7 +639,7 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
   function play(){
     const frame=frames[selected];
     offer(true);
-    if(Motion.still.matches){
+    if(Motion.off('steps')){
       // Reduced motion: a tap cuts from before to after, with no fade.
       const cut=(part,opacity)=>frame.querySelector(part).animate({opacity},{duration:2000,easing:'steps(1)'});
       cut('.w2',[0,1,1]);cut('.p2',[0,1,1]);cut('.p1',[1,0,0]);
@@ -650,7 +650,7 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
   }
   function select(index){
     selected=index;show(index);
-    if(pressable()&&!Motion.still.matches)play();else offer(false);
+    if(pressable()&&!Motion.off('steps'))play();else offer(false);
   }
   replay.onclick=()=>{play();buttons[selected].focus({preventScroll:true})};
   buttons.forEach((button,i)=>{
@@ -673,7 +673,7 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
     drag={id:e.pointerId,x:e.clientX,y:e.clientY};
   });
   view.addEventListener('pointermove',e=>{
-    if(drag?.id!==e.pointerId||Motion.still.matches)return;
+    if(drag?.id!==e.pointerId||Motion.off('steps'))return;
     const dx=e.clientX-drag.x;
     if(Math.abs(dx)>Math.abs(e.clientY-drag.y)){
       frames[selected].style.transform='translateX('+Math.max(-32,Math.min(32,dx*.24))+'px)';
@@ -687,7 +687,7 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
     drag=null;
     // The picture leaves from where the finger let go, or glides back to the middle.
     const release=to=>{
-      if(shift!=='none'&&!Motion.still.matches)held.animate([{transform:shift},{transform:to}],{duration:Motion.base,easing:Motion.glide});
+      if(shift!=='none'&&!Motion.off('steps'))held.animate([{transform:shift},{transform:to}],{duration:Motion.base,easing:Motion.glide});
     };
     if(e.type!=='pointerup'){release('none');return}
     if(Math.hypot(dx,dy)<8){if(pressable())play();return}
@@ -695,7 +695,7 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
     release('translateX('+(dx<0?-48:48)+'px)');
     const direction=dx<0?1:-1;
     select((selected+direction+frames.length)%frames.length);
-    if(!Motion.still.matches)frames[selected].animate([{transform:'translateX('+direction*32+'px)'},{transform:'none'}],
+    if(!Motion.off('steps'))frames[selected].animate([{transform:'translateX('+direction*32+'px)'},{transform:'none'}],
       {duration:Motion.base*1.5,easing:Motion.enter});
   }
   for(const event of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(event,end);
