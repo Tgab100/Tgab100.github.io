@@ -39,7 +39,11 @@
 @media(min-width:941px){
  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;padding-inline:0;overflow:visible}
 }
-.other strong{display:block;color:var(--ink);font-size:clamp(18px,1.55vw,22px);line-height:1.2;letter-spacing:-.025em;margin-bottom:6px}
+.others{margin-top:var(--panel-gap);scroll-margin-top:90px}
+.others h2{margin:0 0 18px;font:600 var(--section-size)/1.1 var(--sans);letter-spacing:var(--track)}
+.other strong{margin:10px 0 0;font-size:var(--caption-size);font-weight:500;letter-spacing:0;line-height:1.35}
+.other{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.other{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Every card is the same size; pictures, titles and captions share rows across the grid */
 .other{row-gap:0}
 .other figure{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
@@ -69,7 +73,6 @@
  .compare-grid button{grid-template-columns:37% 1fr;column-gap:14px;align-items:center;padding:12px}
  .compare-grid img{grid-row:1/5;margin:0}
  .compare-grid strong~span{padding-top:4px;margin-top:4px}
- .other strong{font-size:17px}
 }
 
 /* Shared controls and playback */
