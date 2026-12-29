@@ -98,8 +98,8 @@ html.viewing,html.viewing body{overscroll-behavior:none}
 .lb-x button{color:#fff}
 /* The introduction and biography share the same type pairing. */
 #about{background:white;border:0;padding-block:clamp(60px,6vw,100px) clamp(72px,8vw,112px)}
-.about{display:grid;grid-template-columns:clamp(208px,21vw,304px) 1fr;align-items:center;gap:clamp(36px,6vw,92px);margin:0}
-.me{width:100%;aspect-ratio:1;border-radius:var(--panel-radius);background:linear-gradient(150deg,#e3dcff,#9680ff)}
+.about{display:grid;grid-template-columns:clamp(180px,15vw,208px) 1fr;align-items:center;gap:clamp(36px,6vw,92px);margin:0}
+.me{width:100%;aspect-ratio:1;border-radius:var(--panel-radius);background:#eceaf1}
 .quote{font-size:clamp(21px,2vw,30px);font-weight:400;letter-spacing:-.03em;color:var(--ink);max-width:48ch;line-height:1.38;margin:24px 0 0}
 .cols{margin-top:clamp(42px,5vw,72px);grid-template-columns:1.12fr 1fr;gap:clamp(44px,7vw,110px)}
 .cols h3{font-size:var(--section-size);font-weight:600;line-height:1.2;letter-spacing:var(--track);color:var(--ink);margin:0 0 20px}
@@ -112,7 +112,7 @@ html.viewing,html.viewing body{overscroll-behavior:none}
 @media(max-width:860px){.about{grid-template-columns:180px 1fr}}
 @media(max-width:700px){
  .about{grid-template-columns:1fr;gap:22px}
- .me{width:150px}
+ .me{width:120px}
  .quote{margin-top:16px}
  .sk{gap:18px}
 }
