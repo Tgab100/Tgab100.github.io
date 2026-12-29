@@ -244,6 +244,8 @@ h2,h3{font-weight:600}
 /* Numbers */
 :is(.render-stage,.product) .results{left:0;bottom:26px;gap:44px;background:none;box-shadow:none;padding:0;border-radius:0}
 .product .results{left:auto;right:0}
+/* The button pump reaches into the right corner, so its number stands in the left one. */
+#button .product .results{left:0;right:auto}
 :is(.render-stage,.product) .results div+div{border:0;padding:0}
 .results dd{white-space:nowrap}
 :is(.render-stage,.product) .results dd{font-size:clamp(34px,4vw,64px);letter-spacing:-.05em;line-height:1;color:#fff}
