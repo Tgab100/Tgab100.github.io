@@ -25,7 +25,7 @@
 .how .bp .pl{border-color:var(--line);background:white}
 .comparison{padding:clamp(20px,3vw,42px);border-radius:var(--panel-radius)}
 .comparison p{margin-top:10px}
-.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .compare-grid button{display:grid;background:white;border:0;border-radius:18px;padding:clamp(18px,2.1vw,30px);color:var(--ink);text-align:left;font:inherit;transition:transform .25s,box-shadow .25s}
 @media(hover:hover){.compare-grid button:hover{transform:translateY(-3px);box-shadow:0 10px 25px #3822a51a}}
 .compare-grid img{width:100%;height:clamp(116px,13vw,202px);object-fit:contain;margin:8px 0}
@@ -68,7 +68,7 @@
  .how .bp .pl{font-size:clamp(12px,3.2vw,14px)}
  .how .bp .pl{padding:4px 8px}
  .comparison{padding:16px}
- .compare-grid{grid-template-columns:1fr;margin-top:14px}
+ .compare-grid{grid-template-columns:1fr}
  .compare-grid button{grid-template-columns:37% 1fr;column-gap:14px;align-items:center;padding:12px}
  .compare-grid img{grid-row:1/5;margin:0;height:96px}
  .compare-grid strong~span{padding-top:4px;margin-top:4px}
