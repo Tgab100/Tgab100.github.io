@@ -75,7 +75,7 @@ item.addEventListener('pointermove',e=>{
     if(Math.abs(dx)<8||Math.abs(dx)<=Math.abs(dy))return;
     flight?.end();
     drag.on=swiped=true;drag.x+=Math.sign(dx)*8;drag.old=picture();
-    item.setPointerCapture(e.pointerId);picker.classList.add('held');
+    item.setPointerCapture(e.pointerId);picker.classList.add('pulled');
   }
   const by=e.clientX-drag.x,way=by<0?1:-1,index=picked+way,next=files[index]&&spare(index);
   drag.trail=drag.trail.filter(p=>e.timeStamp-p.t<90);drag.trail.push({t:e.timeStamp,x:e.clientX});
@@ -90,7 +90,7 @@ function drop(e){
   if(drag?.id!==e.pointerId||e.type==='lostpointercapture'&&e.target!==item)return;
   const {on,by,trail,next,old}=drag;drag=null;
   if(!on)return;
-  picker.classList.remove('held');
+  picker.classList.remove('pulled');
   const wide=item.clientWidth,way=by<0?1:-1,first=trail[0],last=trail.at(-1);
   const speed=trail.length>1&&e.timeStamp-last.t<90?(last.x-first.x)/Math.max(8,last.t-first.t):0;
   if(e.type==='pointerup'&&next&&(Math.abs(by)>wide*.3||speed*-way>.3)){slide(picked+way,by);return}
