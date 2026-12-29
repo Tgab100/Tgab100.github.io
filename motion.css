@@ -47,13 +47,14 @@
 .drag-hint,:is(.render-stage,.product) .results{transition:opacity var(--base) var(--enter)}
 /* Part names: the line grows out of the part, then the name appears at its end. They leave together. */
 .part-layer path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .45s cubic-bezier(.32,.72,0,1) calc(var(--i,0)*40ms)}
-.part-layer circle{transition:opacity .15s linear calc(var(--i,0)*40ms)}
-.part-layer span{transition:opacity .2s linear calc(var(--i,0)*40ms + .2s)}
-.part-layer g{transition:opacity .12s linear}
+.part-layer.arriving circle{animation:name-in .15s linear calc(var(--i,0)*40ms) backwards}
+/* A name and its line arrive and leave together. --a is set by orbit.js while a name changes sides. */
+.part-layer span{opacity:var(--a,1)}
+.part-layer :is(span,svg){transition:none}
+.part-layer.arriving span{animation:name-in .2s linear calc(var(--i,0)*40ms) backwards}
+@keyframes name-in{from{opacity:0}}
 .part-layer.off path{stroke-dashoffset:1;transition:stroke-dashoffset 0s .15s}
-.part-layer.off :is(span,circle){opacity:0;transition:opacity .15s linear}
-.part-layer.off g{opacity:0;transition:opacity .15s linear}
-.part-layer .away{opacity:0;transition:opacity .12s linear}
+.part-layer.off :is(span,svg){opacity:0;transition:opacity .15s linear}
 
 .dock-status:not(:empty){animation:appear var(--fast) var(--enter)}
 .stage-flight{position:absolute;inset:0;transform-origin:0 0;pointer-events:none;

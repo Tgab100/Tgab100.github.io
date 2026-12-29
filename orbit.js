@@ -94,12 +94,12 @@ function makeCallouts(root,engine,labels,area){
     for(const path of [edge,line])path.setAttribute('pathLength',1);
     dot.setAttribute('r',2.5);
     const part=byName.get(row.part);
-    return {part,anchor:SPOTS[root.dataset.model]?.[row.text]||row.anchor||part.center,rowAnchor:SPOTS_ROWS[root.dataset.model]?.[row.text],text,group,lines:[edge,line],dot,side:0,y:null,movedAt:0};
+    return {part,anchor:SPOTS[root.dataset.model]?.[row.text]||row.anchor||part.center,rowAnchor:SPOTS_ROWS[root.dataset.model]?.[row.text],text,group,lines:[edge,line],dot,side:0,y:null,movedAt:0,alpha:1};
   });
   layer.hidden=true;
   root.append(layer);
   const AWAY=130;
-  let hiddenAt=0,last=0,fresh=true,sizes=null,measured='';
+  let arriving=0,hiddenAt=0,last=0,fresh=true,sizes=null,measured='';
   // The nearest places to where the names want to be that leave a clear gap between them.
   function spread(list,rows,lo,hi){
     const size=n=>rows?n.width+16:n.height+(layer.classList.contains('narrow')?11:18),groups=[];
@@ -142,7 +142,7 @@ function makeCallouts(root,engine,labels,area){
     const fits=k=>rows?!full(across.slice(0,k))&&!full(across.slice(k)):k>=Math.floor(count*.35)&&k<=Math.ceil(count*.65);
     let split=own;
     for(let d=0;d<=count;d++){const k=[own-d,own+d].find(k=>k>=0&&k<=count&&fits(k));if(k!==undefined){split=k;break}}
-    const ease=fresh?1:1-Math.exp(-Math.min(50,now-last)/70);
+    const ease=fresh?1:1-Math.exp(-Math.min(50,now-last)/70),step=Math.min(50,now-last)/120;
     last=now;
     let moving=false,order=0;
     for(const side of [-1,1]){
@@ -157,13 +157,18 @@ function makeCallouts(root,engine,labels,area){
         const crossed=n.side!==side||list.some((m,k)=>k!==i&&m.side===side&&(before[k]-before[i])*(k-i)<0);
         if(fresh){n.side=side;n.y=n.want;n.movedAt=0;n.shown=side}
         // A name that changes sides or trades places goes and comes back. It never slides over another.
-        else if(crossed&&!n.movedAt)n.movedAt=now;
+        else if(crossed)n.movedAt=now;
         n.side=side;
         if(n.movedAt&&now-n.movedAt>AWAY){n.movedAt=0;n.y=n.want;n.shown=side}
         const away=!!n.movedAt;
         if(!away)n.y+=(n.want-n.y)*ease;
         if(away||Math.abs(n.want-n.y)>.2)moving=true;
-        n.text.classList.toggle('away',away);n.group.classList.toggle('away',away);
+        // A name and its line are one thing: both take the same strength in the same frame. (Safari can leave
+        // the line on screen when a style rule fades it, so it is set here and taken out when it reaches zero.)
+        n.alpha=fresh?1:Math.max(0,Math.min(1,n.alpha+(away?-step:step)));
+        if(n.alpha<1)moving=true;
+        n.text.style.visibility=n.alpha?'':'hidden';n.group.setAttribute('visibility',n.alpha?'visible':'hidden');
+        n.text.style.setProperty('--a',n.alpha.toFixed(2));n.group.setAttribute('opacity',n.alpha.toFixed(2));
         if(fresh){n.text.style.setProperty('--i',order);n.group.style.setProperty('--i',order++)}
         const x=rows?n.y-n.width/2:n.shown<0?edge:w-edge-n.width,y=rows?(n.shown<0?first:end):n.y;
         n.text.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translateY(-50%)';
@@ -177,7 +182,11 @@ function makeCallouts(root,engine,labels,area){
       });
     }
     fresh=false;
-    if(show&&layer.classList.contains('off')){layer.offsetWidth;layer.classList.remove('off')}
+    if(show&&layer.classList.contains('off')){
+      layer.offsetWidth;layer.classList.remove('off');
+      // Only while they arrive: a moved element would play its entrance again.
+      layer.classList.add('arriving');clearTimeout(arriving);arriving=setTimeout(()=>layer.classList.remove('arriving'),700);
+    }
     if(moving||hiddenAt)engine.request();
   };
 }
@@ -468,10 +477,14 @@ function setup(root) {
     });
   }
   function takeOver(){stopCamera();goal=null}
-  function home(){
-    // Turn back the short way round.
+  // The starting view, turning back the short way round.
+  function homeView(){
     const turn=2*Math.PI,first=start[0]*radians;
-    flyTo({yaw:first+Math.round((yaw-first)/turn)*turn,pitch:start[1]*radians,zoom:1,panX:0,panY:0},Motion.move);
+    return {yaw:first+Math.round((yaw-first)/turn)*turn,pitch:start[1]*radians,zoom:1,panX:0,panY:0};
+  }
+  const lookFrom=view=>({yaw,pitch,zoom,panX,panY}=view);
+  function home(){
+    flyTo(homeView(),Motion.move);
     announce('View reset');
   }
   reset.addEventListener('click',home);
@@ -486,8 +499,12 @@ function setup(root) {
     from?.list.forEach(([,a])=>a.cancel());
     const box=root._marker.getBoundingClientRect(),W=root.clientWidth,H=root.clientHeight;
     const still=Motion.off('view')||!engine||!lastFrame||!inlineRoom||Math.abs(box.width-2-inlineRoom.w)>1||Math.abs(box.height-2-inlineRoom.h)>1;
-    if(still){finishTrip();return done()}
+    if(still){if(!open){takeOver();lookFrom(homeView())}finishTrip();return done()}
+    // Coming back, the model turns to its starting view on the way, so the page is as it was left.
+    const now3d={yaw,pitch,zoom,panX,panY};
+    if(!open)lookFrom(homeView());
     const small=framing({...lastFrame,w:inlineRoom.w,h:inlineRoom.h}),large=framing({...lastFrame,w:canvas.clientWidth,h:canvas.clientHeight});
+    if(!open){lookFrom(now3d);flyTo(homeView(),380)}
     const k=small.scale/large.scale;
     const x=box.left+1+inlineRoom.w/2+small.x-k*(canvas.clientWidth/2+large.x);
     const y=box.top+1+inlineRoom.h/2-small.y-k*(canvas.clientHeight/2-large.y);
@@ -562,6 +579,7 @@ function setup(root) {
     voyage(true,()=>{});
   }
   function collapse(){
+    takeOver();lookFrom(homeView());
     Motion.lock(false);
     root.classList.remove('expanded');
     document.documentElement.classList.remove('viewing');
