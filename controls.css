@@ -61,6 +61,9 @@
 }
 .all[aria-pressed=true]::before{background-size:12px 2px,0 0}
 
+.lb-x button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:white;color:var(--ink)}
+@media(hover:hover){.lb-x button:hover{background:var(--hover)}}
+
 /* Tool */
 .orbit-tools button,.orbit-reset,.how .step-reset,.effects button{
  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;padding:0;

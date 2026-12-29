@@ -91,7 +91,6 @@ html.viewing,html.viewing body{overscroll-behavior:none}
 :is(.rail,.other) .im img:focus-visible{outline:none}
 .lb-x button:focus-visible{outline-color:white}
 .lb-x p{color:#fff}
-.lb-x button{color:#fff}
 /* The introduction and biography share the same type pairing. */
 #about{background:white;border:0;padding-block:clamp(60px,6vw,100px) clamp(72px,8vw,112px)}
 .about{display:grid;grid-template-columns:clamp(180px,15vw,208px) 1fr;align-items:center;gap:clamp(36px,6vw,92px);margin:0}
@@ -148,6 +147,7 @@ body{font-size:var(--body-size)}
  .ib span{font-size:35px}
 }
 @media(max-width:860px){
+ html{scroll-padding-top:72px}
  .nav .w{height:62px}
  .nav .brand{font-size:17px}
  .ib{padding:21px 24px;gap:8px 15px;grid-template-columns:1.4fr 1fr 44px}
@@ -172,7 +172,6 @@ body{font-size:var(--body-size)}
  .orbit-tools{right:8px;top:8px;display:flex;flex-direction:row;gap:6px}
  .orbit.expanded .orbit-tools,.orbit.expanded .orbit-reset{top:max(8px,env(safe-area-inset-top))}
  .gal .hd{margin-bottom:14px}
- .lb-x button:not(:focus-visible){width:44px;height:44px;clip:auto;clip-path:none;border:1px solid #fff6}
 }
 @media(max-width:360px){
 }
