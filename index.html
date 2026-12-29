@@ -350,11 +350,10 @@ p,li{text-wrap:pretty}
  <button class="ib" aria-expanded="false" aria-controls="p-drones" data-img="img/card_drones.webp?v=2"><img class="th" src="img/card_drones.webp?v=2" alt="" loading="lazy"><span>FPV Drones</span><em>Aerial systems</em><i class="pm" aria-hidden="true"></i></button></h2>
   <div class="ip" id="p-drones" role="region" aria-label="FPV Drones" hidden>
  <div class="ipi">
-<div class="choices" role="tablist" aria-label="FPV drone builds">
- <button type="button" id="tab-compare-builds" role="tab" aria-selected="true" aria-controls="compare-builds" tabindex="0">Compare</button>
- <button type="button" id="tab-five-inch" role="tab" aria-selected="false" aria-controls="five-inch" tabindex="-1">5-inch</button>
- <button type="button" id="tab-skyhopper" role="tab" aria-selected="false" aria-controls="skyhopper" tabindex="-1">Skyhopper</button>
- <button type="button" id="tab-falcon" role="tab" aria-selected="false" aria-controls="falcon" tabindex="-1">Falcon</button>
+<div class="builds" id="compare-builds" role="tablist" aria-label="FPV drone builds">
+ <button type="button" id="tab-five-inch" role="tab" aria-selected="false" aria-controls="five-inch" tabindex="-1"><span class="pic"><img src="img/tli_fin.webp?v=3" alt="" style="--s:0.82"></span><span class="txt"><small>1st build</small><strong>5-inch</strong><span class="spec"><span><b>~8 min</b> flight</span> <span><b>1 km</b> range</span></span></span></button>
+ <button type="button" id="tab-skyhopper" role="tab" aria-selected="false" aria-controls="skyhopper" tabindex="-1"><span class="pic"><img src="img/tli_sky.webp?v=3" alt="" style="--s:0.89"></span><span class="txt"><small>2nd build</small><strong>Skyhopper</strong><span class="spec"><span><b>~15 min</b> flight</span> <span><b>2 km</b> range</span></span></span></button>
+ <button type="button" id="tab-falcon" role="tab" aria-selected="true" aria-controls="falcon" tabindex="0"><span class="pic"><img src="img/tli_fal.webp?v=2" alt="" style="--s:1"></span><span class="txt"><small>3rd build</small><strong>Falcon</strong><span class="spec"><span><b>20 min</b> flight</span> <span><b>3 km</b> range</span></span></span></button>
  </div>
  <div id="five-inch" class="chapter" role="tabpanel" aria-labelledby="tab-five-inch" hidden> <div class="render-stage">
  <div class="orbit" id="finXa" data-portrait="-1.09 -16.58 1" data-angle="38 22" data-model="five-inch" data-closed="models/five-inch-closed.webp?v=2" data-open="models/five-inch-open.webp?v=2">
@@ -369,7 +368,6 @@ p,li{text-wrap:pretty}
    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
   </button>
  </div>
- <dl class="results"><div><dt>approx. flight time</dt><dd>8 min</dd></div><div><dt>range</dt><dd>1 km</dd></div></dl>
  </div>
  <div class="brief"><p>I prototyped the two-piece carbon fiber frame in printed PET-CF, then integrated the motors, speed controllers, flight controller, receiver and GPS.</p></div> <div class="gal">
  <div class="hd">
@@ -401,7 +399,6 @@ p,li{text-wrap:pretty}
    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
   </button>
  </div>
- <dl class="results"><div><dt>approx. flight time</dt><dd>15 min</dd></div><div><dt>range</dt><dd>2 km</dd></div></dl>
  </div>
  <div class="brief"><p>I built a 7-inch frame with printed PET-CF and PETG parts and replaceable carbon fiber arms. A hinged shell gives access to the electronics without removing screws.</p></div> <div class="gal">
  <div class="hd">
@@ -420,7 +417,7 @@ p,li{text-wrap:pretty}
  <figure>
  <div class="im"><img loading="lazy" src="img/sky_sec.webp?v=3" data-full="img/full/sky_sec.webp?v=3" alt="Skyhopper section view"></div>
  <figcaption>Section view</figcaption></figure></div></div></div>
- <div id="falcon" class="chapter" role="tabpanel" aria-labelledby="tab-falcon" hidden> <div class="render-stage">
+ <div id="falcon" class="chapter" role="tabpanel" aria-labelledby="tab-falcon"> <div class="render-stage">
  <div class="orbit" id="falXa" data-angle="218 22" data-model="falcon" data-shell data-portrait="-59.98 -29.53 1.14" data-closed="models/falcon-closed.webp?v=2" data-open="models/falcon-open.webp?v=2">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Falcon. Toggle exploded view.">
    <img src="models/falcon-closed.webp?v=2" loading="lazy" draggable="false" alt="">
@@ -433,7 +430,6 @@ p,li{text-wrap:pretty}
    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
   </button>
  </div>
- <dl class="results"><div><dt>measured flight time</dt><dd>20 min</dd></div><div><dt>range</dt><dd>3 km</dd></div></dl>
  </div>
  <div class="brief"><p>I enclosed the battery and electronics in a printed PETG shell for this 7-inch drone. I used motor and propeller data to size the 6S Li-ion pack and speed controllers. The finished drone weighs 1,385 g.</p><a class="maker" href="https://makerworld.com/en/models/3228849" target="_blank" rel="noopener">Get Falcon on MakerWorld<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div> <div class="gal">
  <div class="hd">
@@ -455,12 +451,6 @@ p,li{text-wrap:pretty}
  <figure>
  <div class="im"><img loading="lazy" src="img/fal_sec.webp?v=2" data-full="img/full/fal_sec.webp?v=2" alt="Falcon internal layout"></div>
  <figcaption>Internal layout</figcaption></figure></div></div></div>
- <div id="compare-builds" class="chapter" role="tabpanel" aria-labelledby="tab-compare-builds">
- <div class="comparison">
- <div class="compare-grid">
- <button type="button" data-build="five-inch"><span class="build-order">Build 01</span><img src="img/tli_fin.webp?v=3" alt=""><strong>5-inch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></strong><span>Flight time <b>~8 min</b></span><span>Range <b>1 km</b></span></button>
- <button type="button" data-build="skyhopper"><span class="build-order">Build 02</span><img src="img/tli_sky.webp?v=3" alt=""><strong>Skyhopper <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></strong><span>Flight time <b>~15 min</b></span><span>Range <b>2 km</b></span></button>
- <button type="button" data-build="falcon"><span class="build-order">Build 03</span><img src="img/tli_fal.webp?v=2" alt=""><strong>Falcon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></strong><span>Flight time <b>20 min</b></span><span>Range <b>3 km</b></span></button></div></div></div>
   </div></div>
  </div>
  <section class="others" id="other-projects" aria-labelledby="others-title"><h2 id="others-title">Other work</h2>
@@ -578,10 +568,10 @@ function selectTab(tab, updateLink = true, animate = true) {
   if (animate && tab !== previous) {
     Motion.panels(...[previous, tab].map(button => document.getElementById(button.getAttribute('aria-controls'))));
   }
-  markers.get(tab.parentElement)();
+  markers.get(tab.parentElement)?.();
 }
 const markers = new Map([...document.querySelectorAll('.choices')].map(list => [list, Motion.marker(list)]));
-document.querySelectorAll('.choices').forEach(list => {
+document.querySelectorAll('[role=tablist]').forEach(list => {
   const tabs = [...list.children];
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectTab(tab));
@@ -593,14 +583,6 @@ document.querySelectorAll('.choices').forEach(list => {
       target.focus({preventScroll: true});
       selectTab(target);
     });
-  });
-});
-document.querySelectorAll('[data-build]').forEach(card => {
-  card.addEventListener('click', () => {
-    const tab = document.getElementById('tab-' + card.dataset.build);
-    selectTab(tab);
-    tab.focus({preventScroll: true});
-    tab.parentElement.scrollIntoView({block: 'nearest'});
   });
 });
 function openHash() {

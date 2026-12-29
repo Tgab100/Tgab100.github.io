@@ -10,7 +10,7 @@
 .chapter[hidden],.inside[hidden]{display:none}
 .brief{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,5vw,76px);margin-block:26px}
 .ipi>.brief:last-child{margin-bottom:0}
-.brief p,.comparison p{margin:0;font-size:var(--body-size);line-height:1.5;color:var(--ink);max-width:64ch}
+.brief p{margin:0;font-size:var(--body-size);line-height:1.5;color:var(--ink);max-width:64ch}
 .brief a{white-space:nowrap;color:var(--blue);text-underline-offset:.18em}
 .results{display:flex;margin:0;gap:clamp(20px,3.2vw,54px);flex:none}
 .results div{display:flex;flex-direction:column-reverse;gap:4px;border-left:2px solid var(--tint);padding-left:clamp(14px,1.5vw,22px)}
@@ -19,19 +19,6 @@
 
 /* Product overview and annotated diagrams share the same frame. */
 .how .bp .pl{border-color:var(--line);background:white}
-.comparison{padding:clamp(20px,3vw,42px);border-radius:var(--panel-radius)}
-.comparison p{margin-top:10px}
-.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
-.compare-grid button{display:grid;background:white;border:0;border-radius:var(--inner-radius);padding:clamp(18px,2.1vw,30px);color:var(--ink);text-align:left;font:inherit}
-/* The three drones share one scale. Widths follow the motor spacing in the models:
-   the 5-inch picture is 82% and the Skyhopper picture 89% of the Falcon's width. */
-.compare-grid img{width:100%;height:auto;aspect-ratio:1735/1281;object-fit:contain;margin:4px 0 8px}
-.compare-grid [data-build=five-inch] img{padding-inline:8.9%}
-.compare-grid [data-build=skyhopper] img{padding-inline:5.35%}
-.compare-grid strong{font-size:clamp(20px,2.1vw,30px);letter-spacing:var(--track);color:var(--ink);font-weight:600}
-.compare-grid span{color:var(--mut)}
-.compare-grid strong~span{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
-.compare-grid b{font-weight:600;color:var(--ink)}
 
 /* Software walkthrough, followed by the gallery. */
 .gal{margin-top:var(--panel-gap)}
@@ -57,31 +44,22 @@
  .brief{align-items:start;flex-direction:column;gap:18px}
  .brief p{max-width:100%}
  .results{gap:clamp(18px,8vw,70px)}
- .compare-grid button{font-size:15px}
 }
 @media(max-width:700px){
  .ipi{padding-block:16px 46px}
  .ipi>.brief:last-child{padding-top:18px;border-top:1px solid var(--line);margin-top:12px}
  .brief{margin-block:20px}
- .brief p,.comparison p{font-size:16px}
+ .brief p{font-size:16px}
  .results dt{font-size:14px;line-height:1.25}
  .results div{justify-content:flex-end;padding-left:12px}
  .how .bp .pl{font-size:clamp(12px,3.2vw,14px)}
  .how .bp .pl{padding:4px 8px}
- .comparison{padding:16px}
- .compare-grid{grid-template-columns:1fr}
- .compare-grid button{grid-template-columns:37% 1fr;column-gap:14px;align-items:center;padding:12px}
- .compare-grid img{grid-row:1/5;margin:0}
- .compare-grid strong~span{padding-top:4px;margin-top:4px}
 }
 
 /* Shared controls and playback */
 [hidden]{display:none!important}
 .how .bp .pl{font-weight:600;color:var(--ink)}
 .how .bp .pl{padding:3px 8px}
-.compare-grid .build-order{color:var(--blue);font:var(--label);letter-spacing:.08em;text-transform:uppercase}
-.compare-grid b,.results dd{color:var(--ink)}
-.comparison{padding:clamp(18px,2.6vw,34px)}
 /* Assembly overlays stay in the viewer when it expands. */
 .orbit button[hidden]{display:none}
 /* On touch, up and down scrolls the page and sideways turns the model. Full screen turns freely. */
@@ -104,11 +82,9 @@
  .orbit .effects{left:8px;top:8px}
 }
 @media(max-width:700px){
- .compare-grid span{font-size:14px}
  .other figcaption{font-size:15px}
 }
 @media(max-width:380px){
- .compare-grid button{padding:10px;column-gap:9px;grid-template-columns:34% 1fr}
 }
 @media(max-height:500px) and (orientation:landscape){
  .orbit:not(.expanded){height:75svh}
@@ -116,7 +92,6 @@
 
 
 @media(max-width:520px){
- .compare-grid .build-order{letter-spacing:.05em}
 }
 .choices,.choices button,.effects button,.maker{touch-action:manipulation}
 .choices button:focus-visible,.steps button:focus-visible{outline-offset:1px}

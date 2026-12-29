@@ -73,7 +73,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ipi{padding-block:24px 80px}
 .ip h3,.gal h3{font-size:var(--section-size);font-weight:600;letter-spacing:var(--track)}
 /* One studio background, centered on the model rather than the card. */
-.ib,.orbit,.other .im,.rail .im,.rail .im.lt,.how .view,.comparison,.app-demo{
+.ib,.orbit,.other .im,.rail .im,.rail .im.lt,.how .view,.app-demo{
  background:radial-gradient(71% 74% at var(--model-center,50% 45%),#fff 2%,var(--soft,#eef5ff) 58%,var(--tint,#d8e8ff) 118%)
 }
 .other .im,.rail .im,.how .view,.orbit{border-radius:var(--panel-radius)}

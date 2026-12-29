@@ -11,16 +11,16 @@
 
 /* Colour answers a pointer. Controls never grow, lift or tilt. */
 :is(.nav a,.nav .brand::before,.all,.btn,.maker,.try-demo,.choices button,.effects button,.steps button,.step-reset,
- .orbit-tools button,.orbit-reset,.pm,.xd summary,.compare-grid strong){
+ .orbit-tools button,.orbit-reset,.pm,.xd summary,.builds button){
  transition:color var(--fast),background-color var(--fast),border-color var(--fast),opacity var(--fast)
 }
 /* Pictures in cards share one gentle hover. */
-:is(.ib .th,.rail .im img,.other .im img,.compare-grid img){transition:scale var(--base) var(--glide)}
+:is(.ib .th,.rail .im img,.other .im img){transition:scale var(--base) var(--glide)}
 @media(hover:hover){
- :is(.ib:hover .th,.rail:not(.drag) .im:hover img,.other .im:hover img,.compare-grid button:hover img){scale:1.03}
+ :is(.ib:hover .th,.rail:not(.drag) .im:hover img,.other .im:hover img){scale:1.03}
 }
 /* Pressed: the same slight tint everywhere, which is the only feedback a phone gets. */
-:is(.ib,.compare-grid button,.btn,.maker,.try-demo,.all,.nav ul a,.choices button,.effects button,.steps button,.step-reset,
+:is(.ib,.builds button,.btn,.maker,.try-demo,.all,.nav ul a,.choices button,.effects button,.steps button,.step-reset,
  .orbit-tools button):active{filter:brightness(.93)}
 
 /* Project cards */
@@ -41,7 +41,7 @@
 }
 .choices.placed::before{transition:transform var(--base) var(--glide),width var(--base) var(--glide)}
 .choices button,.choices button[aria-selected=true]{background-color:transparent}
-.chapter.entering :is(.how>h3,.view>.on,.steps,.results,.step-caption,.comparison>*,.brief,.story,.gal){animation:appear var(--base) var(--enter)}
+.chapter.entering :is(.how>h3,.view>.on,.steps,.results,.step-caption,.brief,.story,.gal){animation:appear var(--base) var(--enter)}
 
 /* How it works: the old picture clears before the new one arrives, so two mechanisms never overlap. */
 .how .view>*{transition:opacity calc(var(--fast)*.8) var(--leave)}
