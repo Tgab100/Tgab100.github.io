@@ -112,7 +112,7 @@ h2,h3{font-weight:600}
 @media(hover:hover){.picker button:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}}
 .words .picker{pointer-events:none}
 /* A sideways swipe picks the next drone; up and down still scrolls the page */
-.it[data-p=drones]:not(.sheet)>.ih .ib,.picker,.builds{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.it[data-p=drones]:not(.sheet)>.ih .ib,.picker,.builds{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
 .it[data-p=drones] .th,.picker img,.builds img{-webkit-user-drag:none}
 .it[data-p=drones]:not(.sheet)>.ih .th{will-change:transform}      /* keeps its own layer, or Safari drops the picture for a frame when a swipe catches the last one */
 .picker.pulled::after{transition:none}
