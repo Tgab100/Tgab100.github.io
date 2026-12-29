@@ -54,9 +54,11 @@ function cameraTrack(path,parts,homePitch){
   return track;
 }
 
-// Part names stand in two columns beside the model, each joined to its part by a thin line, the way a
-// drawing calls out parts. Names never overlap, whichever way the model is turned.
-// area() gives the space they may use: {top,bottom,reach}, reach being how far the model extends from the middle.
+// Part names stand around the model, each joined to its part by a thin line, the way a drawing calls
+// out parts. Beside it in two columns, or above and below it in two rows when the model fills the width.
+// Names never overlap each other, and at the starting tilt they stay off the model all the way round.
+// area(w,h) gives {rows, edge, first, last, lo, hi}: the outer edges for columns, the two heights for
+// rows, and how far along they may go.
 function makeCallouts(root,engine,labels,area){
   const layer=document.createElement('div');
   layer.className='part-layer off';
@@ -65,12 +67,10 @@ function makeCallouts(root,engine,labels,area){
   const svg=document.createElementNS(ns,'svg');
   svg.setAttribute('aria-hidden','true');
   layer.append(svg);
-  // On a phone only these names fit. Full screen shows them all.
-  const main=root.dataset.names?.split(', ')||labels.map(row=>row.text);
   const byName=new Map(engine.parts.map(p=>[p.n,p]));
   const names=labels.map(row=>{
-    const kind=main.includes(row.text)?'':'extra',text=document.createElement('span'),group=make('g',svg);
-    text.textContent=row.text;text.className=kind;group.setAttribute('class',kind);
+    const text=document.createElement('span'),group=make('g',svg);
+    text.textContent=row.text;
     layer.append(text);
     const edge=make('path',group),line=make('path',group),dot=make('circle',group);
     edge.setAttribute('class','edge');
@@ -81,20 +81,22 @@ function makeCallouts(root,engine,labels,area){
   });
   layer.hidden=true;
   root.append(layer);
-  const GAP=24,AWAY=130;
+  const AWAY=130;
   let hiddenAt=0,last=0,fresh=true,sizes=null,measured='';
-  // The nearest places to where the names want to be that leave a full line between them.
-  function spread(list,top,bottom){
-    const groups=[];
+  // The nearest places to where the names want to be that leave a clear gap between them.
+  function spread(list,rows,lo,hi){
+    const size=n=>rows?n.width+16:n.height+5,groups=[];
+    let along=0;
+    const at=list.map((n,i)=>along+=i?(size(list[i-1])+size(n))/2:0);
     list.forEach((n,i)=>{
-      groups.push({sum:n.ay-i*GAP,count:1});
+      groups.push({sum:(rows?n.ax:n.ay)-at[i],count:1});
       while(groups.length>1&&groups.at(-2).sum/groups.at(-2).count>groups.at(-1).sum/groups.at(-1).count){
         const g=groups.pop();groups.at(-1).sum+=g.sum;groups.at(-1).count+=g.count;
       }
     });
-    const lowest=bottom-(list.length-1)*GAP;let i=0;
+    const least=lo+(rows?list[0].width/2:0),most=hi-at.at(-1)-(rows?list.at(-1).width/2:0);let i=0;
     for(const g of groups)for(let k=0;k<g.count;k++,i++)
-      list[i].want=Math.max(top,Math.min(lowest,g.sum/g.count))+i*GAP;
+      list[i].want=Math.max(least,Math.min(most,g.sum/g.count))+at[i];
   }
   return function(show){
     const now=performance.now();
@@ -108,28 +110,32 @@ function makeCallouts(root,engine,labels,area){
       layer.classList.add('off');
       if(now-hiddenAt>Motion.fast){layer.hidden=true;return}
     }
-    const [w,h]=engine.size,{top,bottom,reach}=area(w,h);
+    const [w,h]=engine.size,{rows,edge,first,last:end,lo,hi}=area(w,h);
     // Measuring text is slow, so only when the stage changes.
     const key=w+' '+h+root.classList.contains('expanded');
-    if(measured!==key){measured=key;sizes=names.map(n=>n.text.offsetWidth);fresh=true}
-    const on=names.filter((n,i)=>(n.width=sizes[i])>0);
+    if(measured!==key){measured=key;layer.classList.toggle('narrow',w<700&&!rows);sizes=names.map(n=>[n.text.offsetWidth,n.text.offsetHeight]);fresh=true}
+    const on=names.filter((n,i)=>([n.width,n.height]=sizes[i])[0]>0);
     if(!on.length)return;
     for(const n of on)[n.ax,n.ay]=engine.project(n.part,n.anchor);
-    // Left or right by where the part is, keeping its side until the part has clearly crossed the
-    // middle, and never everything on one side.
-    const lean=n=>n.ax-w/2+(fresh?0:n.side*26);
-    const across=[...on].sort((a,b)=>lean(a)-lean(b)),count=on.length;
-    const left=Math.max(Math.floor(count*.35),Math.min(Math.ceil(count*.65),across.filter(n=>lean(n)<0).length));
-    const wide=Math.max(...on.map(n=>n.width)),edge=Math.max(12,w/2-reach-wide-20);
+    // The nearer side, keeping it until the part has clearly crossed the middle, and never everything
+    // on one side, or more in a row than fits.
+    const lean=n=>(rows?n.ay-(first+end)/2:n.ax-w/2)+(fresh?0:n.side*(rows?14:26));
+    const across=[...on].sort((a,b)=>lean(a)-lean(b)),count=on.length,own=across.filter(n=>lean(n)<0).length;
+    const full=list=>list.reduce((sum,n)=>sum+n.width+16,-16)>hi-lo;
+    const fits=k=>rows?!full(across.slice(0,k))&&!full(across.slice(k)):k>=Math.floor(count*.35)&&k<=Math.ceil(count*.65);
+    let split=own;
+    for(let d=0;d<=count;d++){const k=[own-d,own+d].find(k=>k>=0&&k<=count&&fits(k));if(k!==undefined){split=k;break}}
     const ease=fresh?1:1-Math.exp(-Math.min(50,now-last)/70);
     last=now;
     let moving=false,order=0;
     for(const side of [-1,1]){
-      const list=side<0?across.slice(0,left):across.slice(left);
+      const list=side<0?across.slice(0,split):across.slice(split);
+      if(!list.length)continue;
+      const here=rows?'ax':'ay';
       // Neighbors only trade places once one is clearly past the other.
-      list.sort((a,b)=>a.ay-b.ay+(!fresh&&a.side===side&&b.side===side?Math.sign((a.want??0)-(b.want??0))*9:0));
+      list.sort((a,b)=>a[here]-b[here]+(!fresh&&a.side===side&&b.side===side?Math.sign((a.want??0)-(b.want??0))*9:0));
       const before=list.map(n=>n.want);
-      spread(list,top,bottom);
+      spread(list,rows,lo,hi);
       list.forEach((n,i)=>{
         const crossed=n.side!==side||list.some((m,k)=>k!==i&&m.side===side&&(before[k]-before[i])*(k-i)<0);
         if(fresh){n.side=side;n.y=n.want;n.movedAt=0;n.shown=side}
@@ -142,11 +148,13 @@ function makeCallouts(root,engine,labels,area){
         if(away||Math.abs(n.want-n.y)>.2)moving=true;
         n.text.classList.toggle('away',away);n.group.classList.toggle('away',away);
         if(fresh){n.text.style.setProperty('--i',order);n.group.style.setProperty('--i',order++)}
-        const x=n.shown<0?edge:w-edge-n.width,y=n.y,tip=n.shown<0?x+n.width+6:x-6;
+        const x=rows?n.y-n.width/2:n.shown<0?edge:w-edge-n.width,y=rows?(n.shown<0?first:end):n.y;
         n.text.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translateY(-50%)';
-        // A short level piece beside the name, then straight to the part.
-        const level=tip-n.shown*Math.min(12,Math.max(0,(tip-n.ax)*n.shown));
-        const d='M'+n.ax.toFixed(1)+' '+n.ay.toFixed(1)+' L'+level.toFixed(1)+' '+y.toFixed(1)+' L'+tip.toFixed(1)+' '+y.toFixed(1);
+        // A short square piece at the name, then straight to the part.
+        const from=rows?[n.y,y-n.shown*(n.height/2+1)]:[n.shown<0?x+n.width+6:x-6,y];
+        const bend=rows?[from[0],from[1]-n.shown*Math.min(8,Math.max(0,(from[1]-n.ay)*n.shown))]
+          :[from[0]-n.shown*Math.min(12,Math.max(0,(from[0]-n.ax)*n.shown)),y];
+        const d='M'+[[n.ax,n.ay],bend,from].map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
         for(const path of n.lines)path.setAttribute('d',d);
         n.dot.setAttribute('cx',n.ax.toFixed(1));n.dot.setAttribute('cy',n.ay.toFixed(1));
       });
@@ -273,6 +281,14 @@ function setup(root) {
     const scale=.5*fit*Math.min(w/halfWidth,h*view/halfHeight);
     return {x:w/2-wide*scale/2,y:h/2+(top-bottom)/2-(up+tall/2)*scale,w:wide*scale,h:tall*scale};
   };
+  // How far the exploded model reaches from its center on a full turn, in mm: sideways, and up or down.
+  const reach=root.dataset.reach.split(' ').map(Number);
+  // The exploded view: as large as it can be with its names around it.
+  function plan(w,h){
+    const {top,bottom}=room(w,h),phone=w<700,rows=phone&&reach[1]<reach[0]*1.3,edge=phone?8:24;
+    const beside=rows?8:phone?92:170,above=rows?26:4;
+    return {rows,top,bottom,edge,scale:Math.min((w/2-beside)/reach[0],((h-top-bottom)/2-above)/reach[1])};
+  }
   // Reserve space for controls using only the viewport and assembly progress.
   // Dragging the part never changes zoom, even if the projected bounds change.
   function framing(view3d){
@@ -280,13 +296,15 @@ function setup(root) {
     lastFrame=view3d;
     track??=cameraTrack(path,parts,start[1]*radians);
     const i=Math.min(Math.floor(progress),path.steps.length-1),t=progress-i;
-    const [x,y,z,halfWidth,halfHeight]=track[i].map((v,j)=>v+(track[i+1][j]-v)*t);
+    const [x,y,z]=track[i].map((v,j)=>v+(track[i+1][j]-v)*t);
     const {top,bottom,view}=room(w,h);
     // Fade the small home offset as the model turns or opens. Keep orbit scale fixed.
     const nearHome=Math.max(0,1-progress);
     const blend=nearHome*nearHome*(3-2*nearHome);
     const focus=blend*Math.max(0,Math.cos(yaw-start[0]*radians)*Math.cos(pitch-start[1]*radians))**8;
-    const scale=.5*zoom*(1+(fit-1)*blend)*Math.min(w/halfWidth,h*view/halfHeight)*(w<700?1-.09*(1-blend):1);
+    // From the closed size to the open size in even steps, so the pull back never pumps.
+    const closed=.5*fit*Math.min(w/track[0][3],h*view/track[0][4]),part=progress/path.steps.length;
+    const scale=zoom*closed*Math.pow(plan(w,h).scale/closed,part);
     return {center:[x,y,z],scale,x:panX*w-photoX*scale*focus,
       y:-((top-bottom)/(2*h)+panY)*h-photoY*scale*focus};
   }
@@ -314,10 +332,12 @@ function setup(root) {
     // Four assemblies share this page, so each keeps a modest drawing buffer.
     engine=Model3D.createEngine(canvas,data,buffer,()=>{},()=>{},options);
     callouts=makeCallouts(root,engine,data.labels,(w,h)=>{
-      const {top,bottom}=room(w,h),end=track.at(-1);
-      // Over the buttons at the top of a wide stage, clear of the dock at the bottom of a phone's.
-      return {top:controls.offsetHeight?22:72,bottom:h-bottom-(controls.offsetHeight?2:0),
-        reach:end[3]*.5*zoom*Math.min(w/end[3],h*room(w,h).view/end[4])*(w<700?.91:1)};
+      const {rows,scale,top,bottom,edge}=plan(w,h),middle=h/2+(top-bottom)/2;
+      if(!rows)return {rows,edge:Math.max(edge,w/2-reach[0]*scale*zoom-170),lo:controls.offsetHeight?26:76,hi:h-bottom-4};
+      // Tipped toward the eye, a flat model stands taller.
+      const tall=reach[1]+Math.max(0,reach[0]-reach[1])*Math.abs(Math.sin(pitch-start[1]*radians));
+      const off=tall*scale*zoom+16;
+      return {rows,first:Math.max(top-8,middle-off),last:Math.min(h-bottom-2,middle+off),lo:12,hi:w-12};
     });
     // First paint, Reset and the generated fallback use the same camera.
     engine.st.az=yaw/radians;engine.st.el=pitch/radians;
@@ -483,6 +503,15 @@ function setup(root) {
   // Redraw in this very frame: a resized canvas is empty until it is drawn again.
   function redraw(){visible=true;engine?.active(true);request()}
   root.redraw=redraw;
+  // Come apart without being asked, once the page has settled. See directions.js.
+  root.comeApart=()=>{if(engine&&!target&&!Motion.still.matches)toggle()};
+  // Back to how it was first shown, for the next visit.
+  root.rest=()=>{
+    takeOver();yaw=start[0]*radians;pitch=start[1]*radians;zoom=1;panX=panY=0;target=0;
+    for(const b of [explode,surface])b.setAttribute('aria-pressed','false');
+    engine?.toStep(0,{instant:true});
+    root.classList.remove('exploding','moved','zoomed','panned');
+  };
   function setExpanded(open){
     expand.setAttribute('aria-label',open?'Close expanded view':'Expand view');
     expand.setAttribute('aria-expanded',String(open));

@@ -96,3 +96,4 @@
 /* Turned off by name, with motion.js: cards rows steps coast view photo */
 [data-still~=cards] .ib .pm::before,[data-still~=cards] .ib .pm::after,
 [data-still~=rows] .xd .pm::before,[data-still~=rows] .xd .pm::after{transition:none}
+.orbit.exploding .drag-hint{opacity:0!important}

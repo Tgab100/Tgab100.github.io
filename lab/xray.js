@@ -1,7 +1,8 @@
 // See-through lens: the shell turns clear wherever the lens is.
 //   <div class="xray" data-solid="…" data-clear="…" data-path="x,y x,y …"><canvas></canvas></div>
 // Both pictures come from the same 3D camera, so they line up exactly. data-path is the
-// lens's own route over the product (0 to 1), used until a pointer takes over.
+// lens's route over the product (0 to 1). The scroll carries it along, and a pointer or finger leads it.
+// Nothing moves by itself: when the page is still, so is the lens.
 (()=>{
 'use strict';
 const still=matchMedia('(prefers-reduced-motion:reduce)');
@@ -13,7 +14,7 @@ for(const root of document.querySelectorAll('.xray')){
   const path=root.dataset.path.split(' ').map(p=>p.split(',').map(Number));
   const edge=getComputedStyle(root).getPropertyValue('--lens-edge')||'#4f2ee8';
   const TAIL=9,tail=Array.from({length:TAIL},()=>({x:0,y:0}));
-  let solid,clear,W=0,H=0,k=1,frame=0,seen=false,held=false,then=0,born=0,size=0,at={x:0,y:0},goal={x:0,y:0},away=0;
+  let solid,clear,W=0,H=0,k=1,frame=0,seen=false,held=false,then=0,size=1,at={x:0,y:0},goal={x:0,y:0},away=0;
   // A smooth closed route through the points.
   const route=t=>{
     const n=path.length,f=((t%1)+1)%1*n,i=Math.floor(f),u=f-i,p=j=>path[(i+j+n)%n];
@@ -54,31 +55,27 @@ for(const root of document.querySelectorAll('.xray')){
   function tick(now){
     frame=0;
     const dt=Math.min(40,now-(then||now));then=now;
-    born+=dt;
     const pull=(ms)=>1-Math.exp(-dt/ms);
-    if(!held){
-      // One confident pass along the shell, then a slow drift. Scrolling carries it along too.
-      const t=born/14000,first=1-Math.exp(-born/900);
-      goal=route(t+first*.5+away);
-    }
-    size+=((born>150?1:0)-size)*pull(220);
-    at.x+=(goal.x-at.x)*pull(held?55:160);at.y+=(goal.y-at.y)*pull(held?55:160);
+    if(!held)goal=route(away);
+    size+=(1-size)*pull(120);
+    at.x+=(goal.x-at.x)*pull(held?55:90);at.y+=(goal.y-at.y)*pull(held?55:90);
     let lead=at;
     for(const p of tail){p.x+=(lead.x-p.x)*pull(38);p.y+=(lead.y-p.y)*pull(38);lead=p}
     draw();
-    if(seen)frame=requestAnimationFrame(tick);
+    const end=tail[TAIL-1],off=Math.abs(goal.x-at.x)+Math.abs(goal.y-at.y)+Math.abs(end.x-at.x)+Math.abs(end.y-at.y);
+    if(seen&&(off>.5||size<.995))frame=requestAnimationFrame(tick);
   }
   const wake=()=>{if(seen&&solid&&!frame&&!still.matches){then=0;frame=requestAnimationFrame(tick)}};
   const place=e=>{const r=root.getBoundingClientRect();goal={x:(e.clientX-r.left)*k,y:(e.clientY-r.top)*k}};
-  root.addEventListener('pointermove',e=>{held=true;place(e)});
-  root.addEventListener('pointerdown',e=>{held=true;place(e)});
-  for(const n of ['pointerleave','pointercancel','pointerup'])root.addEventListener(n,e=>{if(n!=='pointerup'||e.pointerType!=='mouse')held=false});
-  addEventListener('scroll',()=>{const r=root.getBoundingClientRect();away=-.45*Math.min(0,(r.top-root.dataset.top)/innerHeight)},{passive:true});
+  root.addEventListener('pointermove',e=>{held=true;place(e);wake()});
+  root.addEventListener('pointerdown',e=>{held=true;place(e);wake()});
+  for(const n of ['pointerleave','pointercancel','pointerup'])root.addEventListener(n,e=>{if(n!=='pointerup'||e.pointerType!=='mouse'){held=false;wake()}});
+  addEventListener('scroll',()=>{const r=root.getBoundingClientRect();away=-.6*Math.min(0,(r.top-root.dataset.top)/innerHeight);wake()},{passive:true});
   Promise.all([load(root.dataset.solid),load(root.dataset.clear)]).then(([a,b])=>{
     solid=a;clear=b;root.dataset.top=root.getBoundingClientRect().top+scrollY;fit();
-    const s=still.matches?route(.5):route(0);
+    const s=route(0);
     at={...s};for(const p of tail)Object.assign(p,s);
-    if(still.matches){size=1;draw()}
+    draw();
     root.classList.add('ready');
     new ResizeObserver(fit).observe(root);
     new IntersectionObserver(([e])=>{seen=e.isIntersecting;wake()}).observe(root);

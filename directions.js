@@ -57,8 +57,9 @@ function landing(item){
   const orbit=shown(chapter,'.orbit');
   if(orbit){
     // Only a model at its home view matches the picture. Turned, zoomed or exploded, it fades instead.
-    if(!orbit.homeBox||orbit.matches('.moved,.exploding,.stills'))return {stage:orbit};
-    return {stage:orbit,orbit,box:()=>{const r=rect(orbit),b=orbit.homeBox();return {x:r.x+orbit.clientLeft+b.x,y:r.y+orbit.clientTop+b.y,w:b.w,h:b.h}}};
+    if(!orbit.homeBox)return {stage:orbit};
+    const box=()=>{const r=rect(orbit),b=orbit.homeBox();return {x:r.x+orbit.clientLeft+b.x,y:r.y+orbit.clientTop+b.y,w:b.w,h:b.h}};
+    return orbit.matches('.moved,.exploding,.stills')?{stage:orbit,rest:box}:{stage:orbit,orbit,box};
   }
   const picture=shown(chapter,'.product .view img');
   // The card shows the lever pump, so nothing travels to the button pump.
@@ -155,6 +156,20 @@ function closePage(quick){
   if(quick||M.still.matches){finishClose(page);return}
   page.closing=true;travel(false);
 }
+// The one movement nobody asks for: once per visit, after the page has landed and the model is drawn,
+// it comes apart to show how it is built. Any touch, key or scroll before then calls it off.
+function unveil(p,orbit){
+  if(M.still.matches)return;
+  const off=new AbortController(),stop=()=>{off.abort();clearInterval(watch)};
+  for(const type of ['pointerdown','touchstart','keydown','wheel','scroll'])document.addEventListener(type,stop,{capture:true,passive:true,signal:off.signal});
+  let calm=0,left=80;
+  const watch=setInterval(()=>{
+    if(page!==p||p.flight||!left--)return stop();
+    if(!orbit.matches('.ready')||orbit.querySelector('.held'))return;
+    if(++calm<5)return;
+    stop();orbit.comeApart();
+  },100);
+}
 function finishClose(p){
   const {item,slot,real,copy,extras=[]}=p;
   extras.forEach(el=>el.remove());
@@ -163,6 +178,7 @@ function finishClose(p){
   item.style.clipPath='';
   item.querySelectorAll('.in-flight,.clear,.lift').forEach(el=>el.classList.remove('in-flight','clear','lift'));
   item.querySelectorAll('.held,.next').forEach(el=>el.remove());
+  item.querySelectorAll('.orbit').forEach(el=>el.rest?.());
   state(item,false);
   copy.replaceWith(real);
   slot.remove();
@@ -205,11 +221,13 @@ function travel(open){
   bg.append(text);fade(text,1,0,0,.24);
   const pic=actor(thumb,item);extras.push(pic.el);
   const a=start?start.product:product(thumb);
-  const b=target.box?target.box():{x:stage.x+stage.w/2-a.w/2,y:stage.y+stage.h/2-a.h/2,w:a.w,h:a.h};
-  if(target.box)b.y+=shift;
+  const at=target.box||target.rest,b=at?at():{x:stage.x+stage.w/2-a.w/2,y:stage.y+stage.h/2-a.h/2,w:a.w,h:a.h};
+  if(at)b.y+=shift;
   const fly=pic.fly(a,b),glow=getComputedStyle(button).getPropertyValue('--model-center').match(/[\d.]+/g).map(Number);
   if(pic.shadow&&target.box)fade(pic.shadow,1,0,.35,.9);
-  if(!target.box){fade(pic.el,1,0,.1,.4);fade(bg,1,0,.6,.95)}
+  // An open or turned model turns into its closed picture as it sets off, so the product is never missing.
+  if(!target.box){const [from,to]=target.rest?[.72,.98]:[.1,.4];fade(pic.el,1,0,from,to);fade(bg,1,0,target.rest?.72:.6,target.rest?.98:.95);
+    if(target.rest)for(const el of target.stage.querySelectorAll('canvas,.part-layer'))fade(el,0,1,.8,1)}
   else{target.stage.classList.add('clear');lift.classList.add('lift');hide(target,true)}
   // Labels and buttons on the stage come with the page around them, and go before the product leaves.
   if(lift)for(const el of lift.querySelectorAll('.results,.orbit-controls,.orbit:not(.interacted) .drag-hint'))
@@ -240,6 +258,7 @@ function travel(open){
     mine.flight=null;
     if(mine.under){finishClose(mine.under);mine.under=null}
     if(mine.leaving)closePage();
+    else if(target.orbit)unveil(mine,target.orbit);
   }).catch(()=>{});
 }
 

@@ -79,7 +79,7 @@
 .part-layer path{stroke:#29263b;stroke-width:1;stroke-opacity:.6;fill:none;stroke-linejoin:round}
 .part-layer .edge{stroke:white;stroke-width:3;stroke-opacity:.55}
 .part-layer circle{fill:#29263b;stroke:white;stroke-width:1.25}
-@media(max-width:700px){.orbit:not(.expanded) .part-layer .extra{display:none}.part-layer span{font-size:13px}}
+@media(max-width:700px){.part-layer.narrow span{white-space:normal;width:max-content;max-width:76px;line-height:1.1}.part-layer span{font-size:13px}}
 @media(max-width:940px){
  .orbit .effects{left:8px;top:8px}
 }
