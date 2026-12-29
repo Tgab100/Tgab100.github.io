@@ -1,7 +1,7 @@
 // Portfolio controls around the shared 3D engine in model3d.js.
 (() => {
 'use strict';
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const reduced = Motion.still;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const radians = Math.PI / 180;
 
@@ -16,6 +16,8 @@ async function loadModel(name,cache='default'){
   if(!entry)throw Error('Unknown model '+name);
   const response=await fetch('models/'+entry.model,{cache});
   if(!response.ok)throw Error('Model unavailable');
+  // Unpacking a model is heavy, so let any card or tab movement finish first.
+  await Motion.idle();
   return Model3D.readPublicModel(response);
 }
 
@@ -71,11 +73,19 @@ function makeCallouts(root,engine,labels){
     const part=byName.get(row.part),anchor=row.anchor||part.center;
     return {part,anchor,point:anchor.map((v,k)=>v+row.offset[k]),text,line};
   });
+  layer.className+=' off';
   layer.hidden=true;
   root.append(layer);
+  let hiddenAt=0;
   return function(show){
-    layer.hidden=!show;
-    if(!show)return;
+    if(show){layer.hidden=false;layer.classList.remove('off');hiddenAt=0}
+    else{
+      // Keep the labels on their parts while they fade.
+      if(layer.hidden)return;
+      hiddenAt||=performance.now();
+      layer.classList.add('off');
+      if(performance.now()-hiddenAt>Motion.fast){layer.hidden=true;return}
+    }
     const [w,h]=engine.size;
     // Measure before writing transforms so a render only needs one layout pass.
     const widths=annotations.map(a=>a.text.offsetWidth);
@@ -123,7 +133,7 @@ function setup(root) {
   const enabled=b=>b?.getAttribute('aria-pressed')==='true';
   for(const b of effects.querySelectorAll('[aria-pressed]'))b.addEventListener('click',()=>{
     b.setAttribute('aria-pressed',!enabled(b));
-    if(b===glass)applyGlass();
+    if(b===glass)applyGlass(true);
     request();
   });
   explode.onclick=toggle;
@@ -196,10 +206,20 @@ function setup(root) {
       engine.request();
     });
   }
-  function applyGlass(){
+  // The shell fades between solid and clear. The engine reads options.fade on every redraw.
+  const options={controls:false,shadow:null,fade:1,frame:framing,onRender:drawn,
+    pixelRatio:w=>Math.min(devicePixelRatio||1,2,1600/Math.max(1,w))};
+  let stopGlass=()=>{};
+  function applyGlass(animate){
     if(!engine)return;
-    for(const p of engine.parts)if(p.shell)p.fade=enabled(glass);
-    engine.request(true);
+    stopGlass();
+    const mine=engine,from=options.fade,to=enabled(glass)?.24:1;
+    stopGlass=Motion.tween(animate&&from!==to?Motion.base:0,t=>{
+      if(engine!==mine)return;
+      options.fade=from+(to-from)*t;
+      for(const p of engine.parts)if(p.shell)p.fade=options.fade<.995;
+      engine.request(true);
+    });
   }
   // Reserve space for controls using only the viewport and assembly progress.
   // Dragging the part never changes zoom, even if the projected bounds change.
@@ -241,10 +261,7 @@ function setup(root) {
     track=null;
     const {model:data,buffer}=model;
     // Four assemblies share this page, so each keeps a modest drawing buffer.
-    engine=Model3D.createEngine(canvas,data,buffer,()=>{},()=>{},{
-      controls:false,shadow:null,fade:.24,frame:framing,onRender:drawn,
-      pixelRatio:w=>Math.min(devicePixelRatio||1,2,1600/Math.max(1,w)),
-    });
+    engine=Model3D.createEngine(canvas,data,buffer,()=>{},()=>{},options);
     callouts=makeCallouts(root,engine,data.labels);
     // First paint, Reset and the generated fallback use the same camera.
     engine.st.az=yaw/radians;engine.st.el=pitch/radians;
@@ -309,11 +326,31 @@ function setup(root) {
     dismissHint();
     request();
   }
+  // Camera moves from a button or key glide. A finger on the model takes over at once.
+  let stopCamera=()=>{},goal=null;
+  function flyTo(next,ms){
+    stopCamera();
+    const from={yaw,pitch,zoom,panX,panY};
+    goal={...(goal||from),...next};
+    goal.pitch=clamp(goal.pitch,-Math.PI/2,Math.PI/2);
+    goal.zoom=clamp(goal.zoom,.5,3);
+    goal.panX=clamp(goal.panX,-.46,.46);
+    goal.panY=clamp(goal.panY,-.44,.44);
+    const to=goal,mix=(k,t)=>from[k]+(to[k]-from[k])*t;
+    stopCamera=Motion.tween(ms,t=>{
+      yaw=mix('yaw',t);pitch=mix('pitch',t);zoom=mix('zoom',t);
+      panX=mix('panX',t);panY=mix('panY',t);
+      if(t===1)goal=null;
+      request();
+    });
+  }
+  function takeOver(){stopCamera();goal=null}
   function home(){
-    translate(0,0);showGuide(false);
-    yaw=start[0]*radians; pitch=start[1]*radians; zoom=1;
+    showGuide(false);
+    // Turn back the short way round.
+    const turn=2*Math.PI,first=start[0]*radians;
+    flyTo({yaw:first+Math.round((yaw-first)/turn)*turn,pitch:start[1]*radians,zoom:1,panX:0,panY:0},Motion.move);
     announce('View reset');
-    request();
   }
   reset.addEventListener('click',home);
   const expand=root.querySelector('.expand-view');
@@ -323,6 +360,7 @@ function setup(root) {
       returnY=window.scrollY;
       document.documentElement.style.overflowAnchor='none';
     }
+    Motion.lock(open);
     root.classList.toggle('expanded',open);
     document.documentElement.classList.toggle('viewing',open);
     expand.setAttribute('aria-label',open?'Close expanded view':'Expand view');
@@ -351,7 +389,7 @@ function setup(root) {
       // Restore layout and scroll together, before the next frame is painted.
       window.scrollTo({top:returnY,behavior:'instant'});
       document.documentElement.style.overflowAnchor='';
-      if(!reduced.matches)root.animate([{opacity:.65},{opacity:1}],{duration:175,easing:'ease-out'});
+      if(!reduced.matches)root.animate([{opacity:0},{opacity:1}],{duration:Motion.base,easing:Motion.enter});
       expand.focus({preventScroll:true});
     }
     request();
@@ -364,6 +402,7 @@ function setup(root) {
     if(!event.ctrlKey || fallback || !event.cancelable)return;
     event.preventDefault();
     const amount=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?root.clientHeight:1);
+    takeOver();
     zoom=clamp(zoom*Math.exp(-amount*.0025),.5,3);changed();
   },{passive:false});
   // Pointer capture keeps a drag distinct from a tap, even outside the canvas.
@@ -374,9 +413,12 @@ function setup(root) {
   function begin(drag,move){
     const p=pointers.size===2?pair():pointers.values().next().value;
     gesture={...p,yaw,pitch,zoom,panX,panY,drag,move};
+    trail=[];
   }
+  let trail=[];
   surface.addEventListener('pointerdown',e=>{
     if(e.button!==0||pointers.size>=2)return;
+    takeOver();
     surface.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     begin(pointers.size===2,e.ctrlKey);
@@ -407,6 +449,9 @@ function setup(root) {
       const speed=Math.PI/Math.max(170,w*.58);
       yaw=gesture.yaw-x*speed;
       pitch=clamp(gesture.pitch+y*speed,-Math.PI/2,Math.PI/2);
+      const now=performance.now();
+      trail=trail.filter(p=>now-p.t<80);
+      trail.push({t:now,yaw,pitch});
     }
     changed();
   });
@@ -416,6 +461,13 @@ function setup(root) {
       begin(true,e.ctrlKey);
     }else if(!gesture.drag&&e.type==='pointerup'&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)<=9){
       toggle();
+    }else if(e.type==='pointerup'&&trail.length>1&&performance.now()-trail.at(-1).t<50){
+      // Let go while turning and the model coasts to a stop.
+      const a=trail[0],b=trail.at(-1),dt=Math.max(8,b.t-a.t),most=.009;
+      stopCamera=Motion.coast([clamp((b.yaw-a.yaw)/dt,-most,most)*100,clamp((b.pitch-a.pitch)/dt,-most,most)*100],([x,y])=>{
+        yaw+=x/100;pitch=clamp(pitch+y/100,-Math.PI/2,Math.PI/2);request();
+      });
+      trail=[];
     }
   }
 
@@ -426,21 +478,25 @@ function setup(root) {
     if(fallback)return;
     if(e.ctrlKey && e.key.startsWith('Arrow')){
       e.preventDefault();
-      translate(panX+((e.key==='ArrowRight')-(e.key==='ArrowLeft'))*.05,
-                panY+((e.key==='ArrowDown')-(e.key==='ArrowUp'))*.05);
-      changed();return;
+      const at=goal||{panX,panY};
+      dismissHint();
+      flyTo({panX:at.panX+((e.key==='ArrowRight')-(e.key==='ArrowLeft'))*.05,
+             panY:at.panY+((e.key==='ArrowDown')-(e.key==='ArrowUp'))*.05},Motion.base);
+      return;
     }
+    const at=goal||{yaw,pitch,zoom};
+    let next;
     switch(e.key){
-      case 'ArrowLeft': yaw+=.16; break;
-      case 'ArrowRight': yaw-=.16; break;
-      case 'ArrowUp': pitch=Math.max(-Math.PI/2,pitch-.16); break;
-      case 'ArrowDown': pitch=Math.min(Math.PI/2,pitch+.16); break;
-      case '+': case '=': zoom=Math.min(3,zoom*1.15); break;
-      case '-': zoom=Math.max(.5,zoom/1.15); break;
+      case 'ArrowLeft': next={yaw:at.yaw+.16}; break;
+      case 'ArrowRight': next={yaw:at.yaw-.16}; break;
+      case 'ArrowUp': next={pitch:at.pitch-.16}; break;
+      case 'ArrowDown': next={pitch:at.pitch+.16}; break;
+      case '+': case '=': next={zoom:at.zoom*1.15}; break;
+      case '-': next={zoom:at.zoom/1.15}; break;
       case 'Home': e.preventDefault(); home(); return;
       default:return;
     }
-    e.preventDefault();changed();
+    e.preventDefault();dismissHint();flyTo(next,Motion.base);
   });
 }
 document.querySelectorAll('.orbit').forEach(setup);

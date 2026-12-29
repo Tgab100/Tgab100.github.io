@@ -7,7 +7,7 @@
 .ip h3{line-height:1.1}
 .ip button{font-family:inherit;cursor:pointer}
 .choices{display:flex;gap:5px;align-items:stretch;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:18px}
-.choices button{background:white;border:0;color:var(--ink);font-size:var(--caption-size);font-weight:600;padding:8px 22px;min-height:var(--tap-size);border-radius:99px;transition:background .18s,color .18s}
+.choices button{background:white;border:0;color:var(--ink);font-size:var(--caption-size);font-weight:600;padding:8px 22px;min-height:var(--tap-size);border-radius:99px}
 .choices button:focus-visible{position:relative;z-index:1;outline-offset:1px}
 @media(hover:hover){.choices button:hover{background:var(--soft,#eeeaff)}}
 .choices button[aria-selected=true]{color:white;background:var(--blue)}
@@ -26,8 +26,7 @@
 .comparison{padding:clamp(20px,3vw,42px);border-radius:var(--panel-radius)}
 .comparison p{margin-top:10px}
 .compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.compare-grid button{display:grid;background:white;border:0;border-radius:18px;padding:clamp(18px,2.1vw,30px);color:var(--ink);text-align:left;font:inherit;transition:transform .25s,box-shadow .25s}
-@media(hover:hover){.compare-grid button:hover{transform:translateY(-3px);box-shadow:0 10px 25px #3822a51a}}
+.compare-grid button{display:grid;background:white;border:0;border-radius:18px;padding:clamp(18px,2.1vw,30px);color:var(--ink);text-align:left;font:inherit}
 .compare-grid img{width:100%;height:clamp(116px,13vw,202px);object-fit:contain;margin:8px 0}
 .compare-grid strong{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.04em;color:var(--ink);font-weight:600}
 .compare-grid span{color:var(--mut)}
@@ -46,8 +45,6 @@
 .other .im img{position:absolute;inset:12%;width:76%;height:76%;max-width:none;max-height:none;object-fit:contain}
 .other .im.wide img{inset:6%;width:88%;height:88%}
 @media(max-width:860px){.other figure{padding-bottom:24px}}
-.other img{transition:transform .5s}
-@media(hover:hover){.other .im:hover img{transform:scale(1.06)}}
 
 @media(max-width:940px){
  .brief{align-items:start;flex-direction:column;gap:18px}
@@ -75,13 +72,6 @@
  .other{column-gap:12px}
  .other strong{font-size:17px}
 }
-@media(prefers-reduced-motion:no-preference){
- .chapter:not([hidden]){animation:panel-in .24s ease-out}
- @keyframes panel-in{from{opacity:.35}to{opacity:1}}
-}
-@media(prefers-reduced-motion:reduce){
- .other img,.compare-grid button,.steps button,.choices button{transition:none}
-}
 
 /* Shared controls and playback */
 [hidden]{display:none!important}
@@ -100,7 +90,7 @@
 /* Assembly overlays stay in the viewer when it expands. */
 .orbit button[hidden]{display:none}
 .orbit .orbit-surface{touch-action:none}
-:is(.render-stage,.diagram-stage) .results{position:absolute;bottom:18px;left:18px;gap:18px;background:#fffffff5;padding:13px 17px;border-radius:17px;box-shadow:0 2px 12px #201d2610;pointer-events:none;transition:opacity .24s}
+:is(.render-stage,.diagram-stage) .results{position:absolute;bottom:18px;left:18px;gap:18px;background:#fffffff5;padding:13px 17px;border-radius:17px;box-shadow:0 2px 12px #201d2610;pointer-events:none}
 :is(.render-stage,.diagram-stage) .results div{border:0;gap:1px;padding:0}
 :is(.render-stage,.diagram-stage) .results div+div{border-left:1px solid var(--line);padding-left:17px}
 :is(.render-stage,.diagram-stage) .results dd{font-size:clamp(22px,1.8vw,28px)}
@@ -112,7 +102,6 @@
 .part-layer path{stroke:#29263b;stroke-width:1;stroke-opacity:.62;fill:none;stroke-linecap:round}
 /* A light edge keeps the Smart Pot's label lines visible across its dark parts. */
 #p-smart-planter .part-layer svg{filter:drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff)}
-@starting-style{.part-layer:not([hidden]){opacity:0}}
 @media(max-width:700px){.part-layer span{font-size:13px}.part-layer path{stroke-width:.85}}
 @media(max-width:940px){
  .orbit .effects{left:8px;top:8px}
@@ -137,7 +126,7 @@
 @media(max-width:1380px){
  .jump-top{width:40px;height:40px;inset:17px auto auto calc(5vw - 3px);box-shadow:none;border:0}
  .jump-top svg{width:20px;height:20px}
- body:has(.jump-top:not([hidden])) .nav .brand:before{visibility:hidden}
+ body:has(.jump-top:not(.off)) .nav .brand:before{opacity:0}
 }
 @media(max-width:860px){.jump-top{top:11px}}
 @media(max-width:700px){.jump-top{left:16px}}
@@ -158,7 +147,6 @@
  .render-stage+.brief{margin-top:16px}
 }
 
-.part-layer{transition:opacity .15s ease-out}
 
 /* Render statistics use one treatment across diagrams and interactive views. */
 .render-stage,.diagram-stage{position:relative}
@@ -173,7 +161,7 @@
 .drag-hint{
  position:absolute;right:24px;bottom:23px;pointer-events:none;
  color:var(--ink);font:500 15px/1.4 var(--sans);
- opacity:0;transition:opacity .3s;
+ opacity:0;
 }
 .orbit.ready:not(.interacted) .drag-hint{opacity:.8}
 .view-guide{
@@ -246,7 +234,6 @@
   .orbit-controls .expand-view{position:absolute;top:var(--tool-top);right:calc(var(--dock-right) + 50px);box-shadow:var(--tool-shadow)}
  }
 }
-@media(prefers-reduced-motion:reduce){.drag-hint{transition:none}}
 
 
 
@@ -339,19 +326,9 @@
  }
 }
 @media(prefers-reduced-motion:no-preference){
- .effects button,.try-demo,.brief .maker,.how .steps button,.step-reset{transition:background-color .18s,color .18s}
- .step-reset:not([hidden]){animation:reveal-reset .2s ease-out}
- @keyframes reveal-reset{from{opacity:0;transform:scale(.9)}}
-
  /* Identically framed close-ups dissolve in place, leaving the section view fixed. */
  .how .bp{--press-ratio:1.78;grid-template-columns:76fr 32fr 440fr;grid-template-rows:44fr 189fr 58fr}
  .how .bp .w2{grid-row:2;z-index:1}
  .how .bp .p2{grid-row:3}
  .how .bp .w2,.how .bp .p2{opacity:0}
- .how .bp.on .w2,.how .bp.on .pl{animation:press-cycle 2.2s ease-in-out infinite}
- .how .bp.on .p1{animation-name:press-before}
- .how .bp.on .p2{animation-name:press-after}
- @keyframes press-cycle{0%,30%,100%{opacity:0}50%,80%{opacity:1}}
- @keyframes press-before{0%,32%,98%,100%{opacity:1}40%,90%{opacity:0}}
- @keyframes press-after{0%,40%,90%,100%{opacity:0}48%,82%{opacity:1}}
 }

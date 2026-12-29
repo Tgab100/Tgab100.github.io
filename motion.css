@@ -1,0 +1,83 @@
+/* One motion system. Every time and curve on the site comes from here; motion.js reads the same values.
+   fast  colour, hover, press, anything leaving
+   base  something arriving or changing in place
+   move  a project card opening
+   glide things that travel, enter things that appear, leave things that go (Material 3 curves) */
+:root{
+ --fast:150ms;--base:240ms;--move:480ms;
+ --glide:cubic-bezier(.2,0,0,1);--enter:cubic-bezier(.05,.7,.1,1);--leave:cubic-bezier(.3,0,.8,.15)
+}
+@keyframes appear{from{opacity:0}}
+
+/* Colour answers a pointer. Controls never grow, lift or tilt. */
+:is(.nav a,.nav .brand::before,.all,.btn,.maker,.try-demo,.choices button,.effects button,.steps button,.step-reset,
+ .gallery-controls button,.orbit-tools button,.orbit-reset,.jump-top,.pm,.xd summary,.compare-grid strong){
+ transition:color var(--fast),background-color var(--fast),border-color var(--fast),opacity var(--fast)
+}
+/* Pictures in cards share one gentle hover. */
+:is(.ib .th,.rail .im img,.other .im img,.compare-grid img){transition:scale var(--base) var(--glide)}
+@media(hover:hover){
+ :is(.ib:hover .th,.rail:not(.drag) .im:hover img,.other .im:hover img,.compare-grid button:hover img){scale:1.03}
+}
+/* Pressed: the same slight tint everywhere, which is the only feedback a phone gets. */
+:is(.ib,.compare-grid button,.btn,.maker,.try-demo,.all,.nav ul a,.choices button,.effects button,.steps button,.step-reset,
+ .gallery-controls button:not([aria-disabled=true]),.orbit-tools button,.jump-top):active{filter:brightness(.93)}
+
+/* Project cards */
+.pm::before,.pm::after{transition:transform var(--base) var(--glide),background-color var(--fast)}
+.ipi,.it{position:relative}
+.ib .th.leaving{display:block;position:absolute;grid-area:auto;margin:0;max-width:none;pointer-events:none}
+.ip.leaving{position:absolute;left:0;right:0;pointer-events:none}
+
+/* Experience rows */
+.xd .xb{overflow:clip}
+.xd details.closing .pm::after{transform:rotate(90deg)}
+
+/* Tabs */
+.choices{position:relative;isolation:isolate}
+.choices::before{
+ content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:0;width:var(--w,0);
+ transform:translateX(var(--x,0));background:var(--blue);border-radius:99px
+}
+.choices.placed::before{transition:transform var(--base) var(--glide),width var(--base) var(--glide)}
+.choices button,.choices button[aria-selected=true]{background-color:transparent}
+.chapter.entering :is(.how>h3,.view>.on,.steps,.results,.step-caption,.comparison>*,.brief,.story,.gal){animation:appear var(--base) var(--enter)}
+
+/* How it works: the old picture clears before the new one arrives, so two mechanisms never overlap. */
+.how .view>*{transition:opacity calc(var(--fast)*.8) var(--leave)}
+.how .view>.on{transition:opacity var(--base) var(--enter) calc(var(--fast)*.6)}
+.how .step-reset:not([hidden]),.how .results:not([hidden]){animation:appear var(--base) var(--enter)}
+
+/* 3D viewer */
+.orbit.ready canvas{animation:appear var(--base) var(--enter)}
+.orbit:not(.ready,.stills)::after{animation:load 1.1s infinite linear,appear var(--base) .3s backwards}
+.drag-hint,.part-layer,:is(.render-stage,.diagram-stage) .results{transition:opacity var(--base) var(--enter)}
+.part-layer.off{opacity:0;transition:opacity var(--fast) var(--leave)}
+.view-guide:not([hidden]),.dock-status:not(:empty){animation:appear var(--fast) var(--enter)}
+.orbit.expanded{animation:appear var(--base) var(--enter)}
+/* The label keeps its width, so the control beside it stays still. */
+.effects .explode{min-width:104px}
+
+/* Enlarged photo */
+.lb-x{transition:opacity var(--fast) var(--leave),visibility 0s var(--fast)}
+.lb-x.on{transition:opacity var(--base) var(--enter)}
+.lb-x img{scale:.97;transition:scale var(--base) var(--enter)}
+.lb-x.on img{scale:1}
+
+/* Back to top takes the logo's place on small screens, so the two cross-fade. */
+.jump-top.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--fast),visibility 0s var(--fast)}
+
+/* Press, hold, release: the picture and its label change together. Plays twice, then rests on the pressed view. */
+@media(prefers-reduced-motion:no-preference){
+ .how .bp.on .w2{animation:pressed 2.4s 2 both}
+ .how .bp.on .p2{animation:pressed-label 2.4s 2 both}
+ .how .bp.on .p1{animation:released 2.4s 2 both}
+ @keyframes pressed{0%,25%{opacity:0;animation-timing-function:var(--glide)}37%,100%{opacity:1}}
+ /* The words share one spot, so one goes before the other comes. */
+ @keyframes released{0%,25%{opacity:1}30%,100%{opacity:0}}
+ @keyframes pressed-label{0%,31%{opacity:0}37%,100%{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+}
