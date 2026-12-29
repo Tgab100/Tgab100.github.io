@@ -1,16 +1,10 @@
-// Two ways to open a project card, to try side by side.
-//   grow   the card becomes the project's own page, and the product travels with it
-//   slide  its page slides in from the right, over the list
+// Opening a project: the card opens into the project's own page and its product travels to its place there.
+// Opening an experience entry: the rows below move down and uncover its text.
 window.Directions=(()=>{
 'use strict';
 const root=document.documentElement,M=Motion;
 const OPEN=460,CLOSE=380;
 const TRAVEL='cubic-bezier(.36,0,.1,1)';      // the product: eases out of its card and into its place
-const PUSH='cubic-bezier(.32,.72,0,1)';     // a whole page: the iPhone's own page curve
-let mode='grow';
-try{mode=localStorage.getItem('opening')||mode}catch{}
-if(!['grow','slide'].includes(mode))mode='grow';
-root.dataset.open=mode;
 const rect=el=>{const r=el.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}};
 const run=(el,frames,o)=>el.animate(frames,{easing:M.glide,fill:'both',...o});
 
@@ -193,61 +187,47 @@ function travel(open){
   const flight=page.flight=[],extras=page.extras=[];
   const go=(el,a,b,o={})=>{const an=run(el,open?[a,b]:[b,a],{duration:ms,...o});flight.push(an);return an};
   const add=(className,parent=document.body)=>{const el=document.createElement('div');el.className=className;parent.append(el);extras.push(el);return el};
-  let done=()=>{};
-  if(open)page.slides=mode==='slide';
-  if(page.slides){
-    // Arrive with the product already on its stage, not a loading ring.
-    const target=open&&landing(item);
-    if(target?.orbit&&!target.orbit.classList.contains('ready')){
-      const pic=actor(page.real,item),b=target.box();
-      target.orbit.classList.add('landed');pic.fly(b,b)(0);pic.hold(target.orbit);
-    }
-    go(item,{transform:'translateX(100%)'},{transform:'none'},{easing:PUSH});
-    for(const el of under?[under.item]:others(item))go(el,{transform:'none'},{transform:'translateX(-24vw)'},{easing:PUSH});
-    go(add('dim'),{opacity:0},{opacity:.32});
-  }else{
-    // The card itself opens into the page. Its edges move out over the list, uncovering the finished page,
-    // while the product travels to its place. Nothing is ever empty, and old and new words never overlap.
-    const start=open?page.start:null,thumb=page.real,target=landing(item),button=slot.querySelector('.ib');
-    const card=start?start.card:rect(button),full={x:0,y:0,w:innerWidth,h:innerHeight},round=parseFloat(getComputedStyle(button).borderRadius)||20;
-    const stage=target.stage?rect(target.stage):{...card,y:-card.h},lift=target.stage&&(target.stage.closest('.product,.render-stage')||target.stage);
-    // A stage that has been scrolled away waits just above the screen.
-    const shift=Math.max(0,-stage.h-stage.y);stage.y+=shift;
-    item.classList.add('flying');
-    item.classList.toggle('scrolled',item.scrollTop>4);
-    if(open)target.orbit?.classList.add('landed');
-    // Shares of the journey, counted from the card: when each part goes and comes.
-    const fade=(el,from,to,at,end)=>{const an=run(el,open?[{opacity:from},{opacity:to}]:[{opacity:to},{opacity:from}],
-      {duration:ms*(end-at),delay:ms*(open?at:1-end),easing:'linear'});flight.push(an)};
-    go(add('dim'),{opacity:0},{opacity:.32},{easing:'linear'});
-    const bg=add('actor-stage',item),text=start?start.words:words(button);
-    bg.append(text);fade(text,1,0,0,.24);
-    const pic=actor(thumb,item);extras.push(pic.el);
-    const a=start?start.product:product(thumb);
-    const b=target.box?target.box():{x:stage.x+stage.w/2-a.w/2,y:stage.y+stage.h/2-a.h/2,w:a.w,h:a.h};
-    if(target.box)b.y+=shift;
-    const fly=pic.fly(a,b),glow=getComputedStyle(button).getPropertyValue('--model-center').match(/[\d.]+/g).map(Number);
-    if(pic.shadow&&target.box)fade(pic.shadow,1,0,.35,.9);
-    if(!target.box){fade(pic.el,1,0,.1,.4);fade(bg,1,0,.6,.95)}
-    else{target.stage.classList.add('clear');lift.classList.add('lift');hide(target,true)}
-    // Labels and buttons on the stage come with the page around them, and go before the product leaves.
-    if(lift)for(const el of lift.querySelectorAll('.results,.orbit-controls,.orbit:not(.interacted) .drag-hint'))
-      fade(el,0,el.matches('.drag-hint')?.8:1,open?.35:.75,open?.75:1);
-    flight.push(drive(bg,ms,at=>{
-      const t=open?at:1-at,q=mix(card,stage,t),c=mix(card,full,t);
-      for(const [k,name] of [['x','left'],['y','top'],['w','width'],['h','height']])bg.style[name]=q[k]+'px';
-      bg.style.setProperty('--model-center',glow[0]+(50-glow[0])*t+'% '+(glow[1]+(45-glow[1])*t)+'%');
-      item.style.clipPath='inset('+c.y+'px '+(innerWidth-c.x-c.w)+'px '+(innerHeight-c.y-c.h)+'px '+c.x+'px round '+round*(1-t)+'px)';
-      fly(t);
-    }));
-    // The picture underneath is decoded by the time the travelling one lets go.
-    if(open&&target.picture?.decode)flight.push({finished:target.picture.decode().catch(()=>{}),cancel(){},reverse(){},finish(){}});
-    done=()=>{
-      item.style.clipPath='';
-      target.stage?.classList.remove('clear');lift?.classList.remove('lift');hide(target,false);
-      if(target.orbit){extras.splice(extras.indexOf(pic.el),1);pic.hold(target.orbit)}
-    };
-  }
+  // The card itself opens into the page. Its edges move out over the list, uncovering the finished page,
+  // while the product travels to its place. Nothing is ever empty, and old and new words never overlap.
+  const start=open?page.start:null,thumb=page.real,target=landing(item),button=slot.querySelector('.ib');
+  const card=start?start.card:rect(button),full={x:0,y:0,w:innerWidth,h:innerHeight},round=parseFloat(getComputedStyle(button).borderRadius)||20;
+  const stage=target.stage?rect(target.stage):{...card,y:-card.h},lift=target.stage&&(target.stage.closest('.product,.render-stage')||target.stage);
+  // A stage that has been scrolled away waits just above the screen.
+  const shift=Math.max(0,-stage.h-stage.y);stage.y+=shift;
+  item.classList.add('flying');
+  item.classList.toggle('scrolled',item.scrollTop>4);
+  if(open)target.orbit?.classList.add('landed');
+  // Shares of the journey, counted from the card: when each part goes and comes.
+  const fade=(el,from,to,at,end)=>{const an=run(el,open?[{opacity:from},{opacity:to}]:[{opacity:to},{opacity:from}],
+    {duration:ms*(end-at),delay:ms*(open?at:1-end),easing:'linear'});flight.push(an)};
+  go(add('dim'),{opacity:0},{opacity:.32},{easing:'linear'});
+  const bg=add('actor-stage',item),text=start?start.words:words(button);
+  bg.append(text);fade(text,1,0,0,.24);
+  const pic=actor(thumb,item);extras.push(pic.el);
+  const a=start?start.product:product(thumb);
+  const b=target.box?target.box():{x:stage.x+stage.w/2-a.w/2,y:stage.y+stage.h/2-a.h/2,w:a.w,h:a.h};
+  if(target.box)b.y+=shift;
+  const fly=pic.fly(a,b),glow=getComputedStyle(button).getPropertyValue('--model-center').match(/[\d.]+/g).map(Number);
+  if(pic.shadow&&target.box)fade(pic.shadow,1,0,.35,.9);
+  if(!target.box){fade(pic.el,1,0,.1,.4);fade(bg,1,0,.6,.95)}
+  else{target.stage.classList.add('clear');lift.classList.add('lift');hide(target,true)}
+  // Labels and buttons on the stage come with the page around them, and go before the product leaves.
+  if(lift)for(const el of lift.querySelectorAll('.results,.orbit-controls,.orbit:not(.interacted) .drag-hint'))
+    fade(el,0,el.matches('.drag-hint')?.8:1,open?.35:.75,open?.75:1);
+  flight.push(drive(bg,ms,at=>{
+    const t=open?at:1-at,q=mix(card,stage,t),c=mix(card,full,t);
+    for(const [k,name] of [['x','left'],['y','top'],['w','width'],['h','height']])bg.style[name]=q[k]+'px';
+    bg.style.setProperty('--model-center',glow[0]+(50-glow[0])*t+'% '+(glow[1]+(45-glow[1])*t)+'%');
+    item.style.clipPath='inset('+c.y+'px '+(innerWidth-c.x-c.w)+'px '+(innerHeight-c.y-c.h)+'px '+c.x+'px round '+round*(1-t)+'px)';
+    fly(t);
+  }));
+  // The picture underneath is decoded by the time the travelling one lets go.
+  if(open&&target.picture?.decode)flight.push({finished:target.picture.decode().catch(()=>{}),cancel(){},reverse(){},finish(){}});
+  const done=()=>{
+    item.style.clipPath='';
+    target.stage?.classList.remove('clear');lift?.classList.remove('lift');hide(target,false);
+    if(target.orbit){extras.splice(extras.indexOf(pic.el),1);pic.hold(target.orbit)}
+  };
   M.busy(ms);
   const mine=page;
   Promise.all(flight.map(a=>a.finished)).then(()=>{
@@ -344,24 +324,6 @@ addEventListener('keydown',e=>{
 
 addEventListener('DOMContentLoaded',()=>{
   for(const img of document.querySelectorAll('.ib .th'))img.complete&&img.naturalWidth?sprite(img):img.addEventListener('load',()=>sprite(img),{once:true});
-  const bar=document.createElement('div');
-  bar.className='switch';bar.setAttribute('role','group');bar.setAttribute('aria-label','Opening animation');
-  for(const [key,name] of [['grow','1 Grow'],['slide','2 Slide']]){
-    const b=document.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-pressed',key===mode);
-    b.onclick=()=>{
-      if(key===mode)return;
-      if(page)closePage(true);
-      M.land();rowFlight?.end();
-      document.querySelectorAll('.it').forEach(item=>state(item,false));
-      document.querySelectorAll('.xd details').forEach(d=>d.open=false);
-      const all=document.getElementById('all');all.textContent='Expand all';all.setAttribute('aria-pressed','false');
-      mode=key;root.dataset.open=key;
-      try{localStorage.setItem('opening',key)}catch{}
-      for(const x of bar.children)x.setAttribute('aria-pressed',x===b);
-    };
-    bar.append(b);
-  }
-  document.body.append(bar);
 });
 return {project,row,link};
 })();
