@@ -252,7 +252,9 @@ function travel(open){
   if(tucked)fade(menu,1,0,0,.3);
   go(add('dim'),{opacity:0},{opacity:.32},{easing:'linear'});
   // Both sides of the moving edge dissolve into white, so it never cuts a line of text.
-  const outer=[add('edge-out top'),add('edge-out bottom')],inner=[add('edge-in top',item),add('edge-in bottom',item)];
+  // On a wide screen its sides and corners are soft too; on a phone they start at the screen's edge.
+  const sides=Math.max(card.x,innerWidth-card.x-card.w)>48,at4=sides?['top','bottom','left','right']:['top','bottom'];
+  const outer=at4.map(k=>add('edge-out '+k)),inner=at4.map(k=>add('edge-in '+k,item)),corners=sides?[0,1,2,3].map(()=>add('edge-out corner')):[];
   if(item.classList.contains('scrolled'))fade(item.querySelector('.ih'),0,1,away?.6:.75,1);
   const bg=add('actor-stage',item),text=start?start.words:words(button);
   bg.append(text);fade(text,1,0,0,.24);
@@ -279,10 +281,14 @@ function travel(open){
     bg.style.setProperty('--model-center',glow[0]+(50-glow[0])*t+'% '+(glow[1]+(45-glow[1])*t)+'%');
     item.style.clipPath='inset('+c.y+'px '+(innerWidth-c.x-c.w)+'px '+(innerHeight-c.y-c.h)+'px '+c.x+'px round '+round*(1-t)+'px)';
     // The soft edge is absent while the card is a card, and gone again once the page fills the screen.
-    const soft=Math.max(0,Math.min(1,t*7,(1-t)*6)),wide=c.w/innerWidth;
-    outer.forEach((el,k)=>{el.style.opacity=soft;el.style.transform='translate('+c.x+'px,'+(k?c.y+c.h-EDGE/3:c.y-EDGE*2/3)+'px) scaleX('+wide+')'});
+    const soft=Math.max(0,Math.min(1,t*7,(1-t)*6)),out=EDGE*2/3,cut=sides?EDGE/3:0;
+    const place=(el,o,x,y,sx=1,sy=1)=>{el.style.opacity=o;el.style.transform='translate('+x+'px,'+y+'px) scale('+sx+','+sy+')'};
+    outer.forEach((el,k)=>k<2?place(el,soft,c.x+cut,k?c.y+c.h-EDGE/3:c.y-out,(c.w-2*cut)/innerWidth)
+      :place(el,soft,k<3?c.x-out:c.x+c.w-EDGE/3,c.y+cut,1,(c.h-2*cut)/innerHeight));
+    corners.forEach((el,k)=>place(el,soft,k%2?c.x+c.w+out:c.x-out,k>1?c.y+c.h+out:c.y-out,k%2?-1:1,k>1?-1:1));
     // Inside, it stays until the card has closed, so no sliver of the page shows beside the panel.
-    inner.forEach((el,k)=>{el.style.opacity=Math.min(1,(1-t)*6);el.style.transform='translateY('+(k?c.y+c.h-EDGE:c.y)+'px)'});
+    const stay=Math.min(1,(1-t)*6);
+    inner.forEach((el,k)=>k<2?place(el,stay,0,k?c.y+c.h-EDGE:c.y):place(el,stay,k<3?c.x:c.x+c.w-EDGE,0));
     fly(t);
   }));
   // The picture underneath is decoded by the time the travelling one lets go.
