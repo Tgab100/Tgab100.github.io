@@ -3,6 +3,7 @@
    Colour:  each project owns one light. Pink opens, closes or starts something. White marks the picked choice and tools.
    Layers:  light, shade, product, words, controls. */
 :root{
+ --sheet:11 10 16;
  color-scheme:dark;
  --bg:#0b0a10;--bg2:#0b0a10;--night:#0b0a10;--ink:#fff;--mut:#bdbac9;--line:#ffffff2b;
  --pink:#ff3db0;--on-pink:#1a0511;--yellow:#f6ff45;--paper:#efedf4;--dark:#0b0a10;
@@ -169,11 +170,8 @@ h2,h3{font-weight:600}
 
 /* Opened project */
 .it.sheet{background:var(--bg);padding:0 var(--pad) 0;z-index:40}
-.it.sheet>.ih{margin-inline:calc(-1*var(--pad));z-index:7;padding-bottom:10px}
-.it.sheet:is(:not(.flying),.scrolled)>.ih{background:var(--bg)}
-/* Clear space under the name first, then the page fades out beneath it */
-.it.sheet:is(:not(.flying),.scrolled)>.ih::after{content:"";position:absolute;inset:100% 0 auto;height:28px;background:linear-gradient(var(--bg),#0b0a1000);pointer-events:none}
-.it.sheet .ib[aria-expanded=true]{padding:14px var(--pad);min-height:76px;align-items:center;color:#fff}
+.it.sheet>.ih{margin-inline:calc(-1*var(--pad));z-index:7}
+.it.sheet .ib[aria-expanded=true]{padding:14px var(--pad) 22px;min-height:84px;align-items:center;color:#fff}
 .it.sheet .ib[aria-expanded=true] em{display:none}
 .it.sheet .ib[aria-expanded=true] span{grid-area:1/1/3;align-self:center;font-size:clamp(25px,3vw,44px);letter-spacing:-.045em;line-height:1}
 .it.sheet .ib[aria-expanded=true] .pm{width:48px;height:48px;background:#fff;border:0}
@@ -248,6 +246,8 @@ h2,h3{font-weight:600}
 .next{margin:clamp(72px,8vw,128px) calc(-1*var(--pad)) 0}
 .next p{margin:0 var(--pad) 20px;font-size:var(--head);letter-spacing:-.05em;line-height:.95}
 .it.sheet .next .ih{margin:0}
+.acc .next.back .pm,.next.back .pm{transform:none}
+.acc .next.back .ib[aria-expanded=false] .pm::after{transform:rotate(-90deg)}
 .it.sheet .next .ib{overflow:hidden}
 
 @media(max-width:940px){
@@ -313,7 +313,7 @@ h2,h3{font-weight:600}
  .contact .btn{flex:1;height:66px;font-size:18px;padding:0 16px}
  .contact .btn.main{flex:1 0 100%;height:76px;font-size:clamp(17px,5.1vw,21px);padding:0 9px 0 22px;gap:8px;justify-content:space-between}
  .go{width:58px;height:58px}
- .it.sheet .ib[aria-expanded=true]{min-height:68px;padding-block:10px}
+ .it.sheet .ib[aria-expanded=true]{min-height:76px;padding-block:10px 18px}
  .it.sheet .ib[aria-expanded=true] span{font-size:clamp(23px,6.6vw,27px)}
  .choices button,.choices button[aria-selected=true]{padding:0 6px}
  .sheet .orbit:not(.expanded),#drones .orbit:not(.expanded){height:clamp(430px,61svh,560px)}

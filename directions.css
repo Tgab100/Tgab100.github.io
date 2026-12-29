@@ -13,10 +13,13 @@
 /* The model takes over from its picture in one frame. */
 .orbit.landed canvas{animation:none!important}
 
+/* The color of an opened page, which its soft edges fade into. A dark design changes only this. */
+:root{--sheet:255 255 255}
+
 /* Project as its own page */
 .all{visibility:hidden}
 .it.sheet{
- position:fixed;inset:0;z-index:40;margin:0;overflow-y:auto;overscroll-behavior:contain;background:white;
+ position:fixed;inset:0;z-index:40;margin:0;overflow-y:auto;overscroll-behavior:contain;background:rgb(var(--sheet));
  padding:0 max(clamp(24px,5vw,76px),calc((100vw - 1392px)/2 + 76px)) calc(120px + env(safe-area-inset-bottom))
 }
 @media(max-width:700px){.it.sheet{padding-inline:19px}}
@@ -25,13 +28,25 @@
 .lift{position:relative;z-index:2}
 .clear{background:none!important;border-color:transparent!important}
 .flying .orbit::after{display:none!important}
+.flying :is(.drag-hint,.results){transition:none!important}
 .words{position:absolute;left:0;top:0}
 .words .ib{width:100%;height:100%;background:none!important}
 .it.sheet.under{z-index:38}
 .it.sheet .ib{overflow:visible}
-.it.sheet:is(:not(.flying),.scrolled)>.ih{background:linear-gradient(white 82%,#fff0)}
+/* The heading keeps clear space under it, then the page fades out softly. */
+.it.sheet:is(:not(.flying),.scrolled)>.ih{background:rgb(var(--sheet))}
+.it.sheet>.ih::after{content:"";position:absolute;left:0;right:0;top:100%;height:44px;pointer-events:none;opacity:var(--under,0);
+ background:linear-gradient(rgb(var(--sheet)),rgb(var(--sheet)/.85) 22%,rgb(var(--sheet)/.55) 50%,rgb(var(--sheet)/.2) 78%,rgb(var(--sheet)/0))}
+.it.sheet .next .ih::after{content:none}
+/* The moving edge of a page that opens or closes. */
+.edge-out,.edge-in{position:fixed;left:0;top:0;width:100%;height:96px;pointer-events:none;opacity:0;transform-origin:0 0}
+.edge-out{z-index:39}.edge-in{z-index:1}
+.edge-out.top{background:linear-gradient(rgb(var(--sheet)/0),rgb(var(--sheet)/.35) 25%,rgb(var(--sheet)/.82) 50%,rgb(var(--sheet)) 67%)}
+.edge-out.bottom{background:linear-gradient(rgb(var(--sheet)) 33%,rgb(var(--sheet)/.82) 50%,rgb(var(--sheet)/.35) 75%,rgb(var(--sheet)/0))}
+.edge-in.top{background:linear-gradient(rgb(var(--sheet)) 12%,rgb(var(--sheet)/.75) 42%,rgb(var(--sheet)/.25) 74%,rgb(var(--sheet)/0))}
+.edge-in.bottom{background:linear-gradient(rgb(var(--sheet)/0),rgb(var(--sheet)/.25) 26%,rgb(var(--sheet)/.75) 58%,rgb(var(--sheet)) 88%)}
 .it.sheet>.ih{position:sticky;top:0;z-index:7;margin-inline:-19px}
-.it.sheet .ib[aria-expanded=true]{background:none;border-radius:0;padding:14px 19px 16px;filter:none}
+.it.sheet .ib[aria-expanded=true]{background:none;border-radius:0;padding:14px 19px 22px;filter:none}
 .it.sheet .ib[aria-expanded=true] .pm{width:44px;height:44px;background:white;border:1px solid var(--control-border)}
 .it.sheet .ib[aria-expanded=true] .pm::before,.it.sheet .ib[aria-expanded=true] .pm::after{background:var(--ink)}
 .it.sheet .ib[aria-expanded=true] .pm::before{transform:rotate(45deg)}
@@ -39,12 +54,16 @@
 .it.sheet .ipi{padding-top:6px}
 .dim{position:fixed;inset:0;z-index:39;background:#1c1924}
 .slot{pointer-events:none}
+.nav.over{z-index:41}
 
 /* More specific than the open look, because it sits inside an open project. */
 .next{margin-top:clamp(28px,4vw,56px)}
 .next p{margin:0 0 14px;font-weight:600;font-size:var(--section-size);letter-spacing:-.04em}
 .it.sheet .next .ih{position:static;margin:0}
 .it.sheet .ipi{padding-bottom:0}
+
+/* From the last project the way leads back up the list. */
+.next.back .pm{transform:rotate(-90deg)}
 
 /* A closed card shows an arrow, because it opens a page. */
 .acc .ib[aria-expanded=false] .pm::before{width:18px;height:2px;margin:-1px 0 0 -9px;transform:none}
