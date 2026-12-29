@@ -137,6 +137,7 @@ function openPage(item,start,centered){
   slot.removeAttribute('id');slot.className='it slot';slot.inert=true;slot.style.cssText='--tint:'+getComputedStyle(item).getPropertyValue('--tint')+';--soft:'+getComputedStyle(item).getPropertyValue('--soft');
   head.querySelector('.ib').removeAttribute('aria-controls');
   slot.append(head);
+  const extra=item.querySelector(':scope>.picker');if(extra)slot.append(extra.cloneNode(true));
   // The list keeps the picture that is already on screen, and the page takes the copy.
   const copy=head.querySelector('.th');real.replaceWith(copy);head.querySelector('.ib').prepend(real);
   item.before(slot);
@@ -219,10 +220,10 @@ function words(card){
   const copy=card.closest('.ih').cloneNode(true),box=document.createElement('div'),r=rect(card);
   copy.style.cssText='position:static;margin:0;height:100%';
   copy.querySelector('.th').style.visibility='hidden';
-  box.className='words';box.style.width=r.w+'px';box.style.height=r.h+'px';box.inert=true;
+  box.className=card.closest('.next.back')?'words back':'words';box.style.width=r.w+'px';box.style.height=r.h+'px';box.inert=true;
   box.append(copy);
   // Buttons that stand on the card but outside its own button go with the words.
-  const extra=card.closest('.it')?.querySelector(':scope>.picker');if(extra)box.append(extra.cloneNode(true));
+  const extra=!card.closest('.next')&&card.closest('.it')?.querySelector(':scope>.picker');if(extra)box.append(extra.cloneNode(true));
   return box;
 }
 function travel(open){
