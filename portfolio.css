@@ -134,18 +134,16 @@ html.viewing,html.viewing body{overscroll-behavior:none}
 /* Shared reading and display scale */
 body{font-size:var(--body-size)}
 .xp li,.sk ul,.xp .xb li{font-size:var(--body-size)}
-.xp li small,.xp li span,.addr{font-size:var(--caption-size)}
+.xp li small,.xp li span{font-size:var(--caption-size)}
 .xp .lgi>div,.xd summary div{font-weight:600}
 .xp .lgi small{font-weight:400}
 .sk ul,.xp .xb li{color:var(--ink)}
-.contact{padding:0;border:0;background:var(--blue);color:white}
+.contact{padding:0;border-top:1px solid var(--line)}
 .contact .w{padding-block:clamp(52px,6vw,90px)}
-.contact h2,.contact p,.addr{color:white}
-.contact h2 em{color:inherit}
-.contact p{font-size:var(--body-size)}
-.contact :focus-visible{outline-color:white}
-.addr{margin-top:8px}
-.addr a{display:inline-flex;align-items:center;min-height:44px;color:white;text-decoration-color:#dcd4ff;text-underline-offset:4px}
+/* Preview switch: today's violet band. */
+.keep-band .contact{border:0;background:var(--blue);color:white}
+.keep-band .contact h2{color:white}
+.keep-band .contact :focus-visible{outline-color:white}
 @media(max-width:480px){
  .ib{overflow-wrap:anywhere}
 }
@@ -180,7 +178,6 @@ body{font-size:var(--body-size)}
  .orbit-tools{right:8px;top:8px;display:flex;flex-direction:row;gap:6px}
  .orbit.expanded .orbit-tools,.orbit.expanded .orbit-reset{top:max(8px,env(safe-area-inset-top))}
  .gal .hd{margin-bottom:14px}
- .addr{display:flex;flex-direction:column;gap:4px}
  .lb-x button:not(:focus-visible){width:44px;height:44px;clip:auto;clip-path:none;border:1px solid #fff6}
 }
 @media(max-width:360px){
