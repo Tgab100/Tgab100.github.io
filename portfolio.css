@@ -40,6 +40,9 @@ button,a{-webkit-tap-highlight-color:transparent}
 .orbit-reset[hidden]{display:none}
 .proj h2 span{color:var(--blue)}
 .ihd{padding:0 0 22px;align-items:center}
+/* Read out, not shown: the projects speak for themselves. */
+.ihd{justify-content:flex-end}
+.ihd .lab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ihd .lab{font-size:var(--section-size);letter-spacing:var(--track);color:var(--ink);font-weight:600}
 .proj h2{font-size:clamp(46px,5.5vw,78px);letter-spacing:-.055em;font-weight:600;line-height:1}
 .acc,.it{border:0}
