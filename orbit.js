@@ -450,7 +450,8 @@ function setup(root) {
     }else{
       const speed=Math.PI/Math.max(170,w*.58);
       yaw=gesture.yaw-x*speed;
-      pitch=clamp(gesture.pitch+y*speed,-Math.PI/2,Math.PI/2);
+      const sideways=e.pointerType==='touch'&&!root.classList.contains('expanded');
+      if(!sideways)pitch=clamp(gesture.pitch+y*speed,-Math.PI/2,Math.PI/2);
       const now=performance.now();
       trail=trail.filter(p=>now-p.t<80);
       trail.push({t:now,yaw,pitch});
