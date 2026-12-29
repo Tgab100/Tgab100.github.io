@@ -50,19 +50,15 @@ h2,h3{font-weight:600}
 @media(hover:hover){.nav ul a:hover{background:#ffffff26;color:#fff}.nav ul li:last-child a:hover{background:var(--hover);color:var(--dark)}}
 
 /* Opening scene */
-.hero.grid-head{position:relative;display:block;height:min(900px,100svh);min-height:640px;margin:0;overflow:hidden;background:linear-gradient(165deg,#4a2bf5 0,#9a62ff 34%,#ff8fca 66%,#ffc09a 100%)}
+.hero.grid-head{position:relative;display:block;height:auto;padding:112px 0 clamp(64px,7vw,104px);margin:0;overflow:hidden;background:linear-gradient(165deg,#4a2bf5 0,#9a62ff 34%,#ff8fca 66%,#ffc09a 100%)}
 .beam{position:absolute;display:block;transform:rotate(32deg)}
 .b1{width:900px;height:900px;left:-240px;top:-330px;background:linear-gradient(140deg,#2b17c9,#7f5bff00 70%)}
 .b2{width:760px;height:1100px;left:23vw;top:250px;background:linear-gradient(200deg,#ff7a3dd0,#ff5fc000 72%)}
 .b3{width:420px;height:1300px;right:120px;top:-300px;background:linear-gradient(20deg,#ffffff00,#fff8)}
-.slab{position:absolute;right:0;top:19%;width:46%;min-height:50%;background:var(--night);padding:clamp(28px,3vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:34px;z-index:1}
+.slab{position:relative;width:min(72%,1240px);box-sizing:border-box;background:var(--night);padding:clamp(36px,4vw,64px) var(--pad);display:flex;flex-direction:column;gap:clamp(28px,3vw,44px);z-index:1}
 .grid-head.hero h1{margin:0;font:600 var(--display)/.9 var(--sans);letter-spacing:-.06em;white-space:normal;word-spacing:0}
 .slab p{margin:0;font-size:clamp(20px,1.8vw,27px);line-height:1.28;letter-spacing:-.025em;color:#fff}
 .grid-head .slab b{display:inline;font:inherit;font-weight:600;letter-spacing:inherit}
-/* A picture and nothing more: touches and the mouse go straight through it to the page */
-.xray{position:absolute;z-index:2;left:-7%;bottom:4%;width:min(64%,1060px);aspect-ratio:1600/706;pointer-events:none;-webkit-user-select:none;user-select:none;transition:opacity .35s}
-.xray::before{content:"";position:absolute;inset:52% 12% -14%;background:radial-gradient(closest-side,#2b075066,#2b075000)}
-.xray img{position:absolute;inset:0;width:100%;height:100%}
 /* A picture that arrives late fades in, instead of appearing all at once */
 .late{opacity:0!important}
 
@@ -126,7 +122,7 @@ h2,h3{font-weight:600}
 /* About */
 #about{background:none;padding-block:clamp(80px,9vw,144px)}
 .about{grid-template-columns:minmax(0,1fr) clamp(260px,27vw,400px);gap:clamp(40px,7vw,120px);align-items:end}
-.about .me{order:2;aspect-ratio:1/1.24;border-radius:28px;background:linear-gradient(165deg,#5a3bff,#ff8fca 70%,#ffc3a0)}
+.about .me{order:2;aspect-ratio:1/1.24;border-radius:28px;background:linear-gradient(165deg,#0c62b4,#17a3b3 52%,#4fe3b4)}
 .about .me img{width:128%;max-width:none}
 .quote{margin:0;max-width:21em;font-size:var(--lead);font-weight:500;line-height:1.04;letter-spacing:-.045em;color:#fff}
 .quote i{font-style:normal}
@@ -267,7 +263,7 @@ h2,h3{font-weight:600}
 
 @media(max-width:940px){
  :root{--button-size:50px}
- .slab{width:62%}
+ .slab{width:84%}
  .cols{grid-template-columns:1fr 1fr}
  :is(.render-stage,.product) .results{padding:22px 0 0;border:0;gap:16px;display:grid;grid-template-columns:repeat(2,auto) 1fr;justify-content:start}
  .orbit+.results div,.product .results div{text-align:left}
@@ -283,11 +279,10 @@ h2,h3{font-weight:600}
  .nav .brand::before{width:36px;height:36px}
  .nav ul a{height:46px;padding:0 11px;font-size:16px}
  .nav ul li:last-child a,.nav ul li:last-child a.on{padding:0 17px}
- .hero.grid-head{height:min(760px,100svh);min-height:640px}
+ .hero.grid-head{padding:88px 0 52px}
  .b1{left:-520px}.b2{left:120px;top:330px}.b3{right:-60px}
- .slab{left:0;right:22px;top:88px;width:auto;min-height:0;padding:22px 20px 24px;gap:22px}
+ .slab{width:auto;margin-right:22px;padding:22px 20px 24px;gap:22px}
  .slab p{font-size:19px}
- .xray{width:128vw;left:-16vw;bottom:6%}
  .acc{grid-template-columns:1fr}
  .ib[aria-expanded=false],.ib[aria-expanded=false][data-p]{height:530px;grid-template:1fr auto auto auto/minmax(0,1fr) auto;padding:20px;--model-center:56% 32%}
  .ib[aria-expanded=false] em{grid-area:2/1/3/-1;margin-bottom:8px}

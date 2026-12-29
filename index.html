@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://tgab100.github.io/img/share-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Taylor Gabaldon, MedTech Design Engineer, beside the Falcon drone with a see-through circle over its shell">
+<meta property="og:image:alt" content="Taylor Gabaldon, MedTech Design Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico?v=5" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon-16.png?v=5" sizes="16x16" type="image/png">
@@ -23,7 +23,6 @@
 <link rel="manifest" href="site.webmanifest?v=5">
 <meta name="theme-color" content="#0b0a10">
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/falcon_solid.webp" as="image" fetchpriority="high">
 
 <style>
 :root{color-scheme:light;--bg:#fff;--bg2:#f4f7fd;--ink:#102144;--mut:#526180;--line:#dbe3ef;--acc:#204ce1;--stage:#d8eaff}
@@ -187,7 +186,7 @@ p,li{text-wrap:pretty}
 @media(min-width:941px){.brief:has(.story){align-items:start}}
 </style>
 <link rel="stylesheet" href="directions.css?v=9">
-<link rel="stylesheet" href="studio.css?v=10">
+<link rel="stylesheet" href="studio.css?v=11">
 </head>
 <body id="top">
 <nav class="nav" aria-label="Sections"><div class="w">
@@ -199,8 +198,6 @@ p,li{text-wrap:pretty}
  <i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i>
  <div class="slab"><h1>Taylor Gabaldon</h1>
   <p><b>MedTech Design Engineer</b><br>7+ years of mechanical and electrical design experience.</p></div>
- <div class="xray"><img src="img/falcon_solid.webp" width="1600" height="706" fetchpriority="high" draggable="false" alt="Falcon, a 7-inch FPV drone"></div>
- <script>{const x=document.querySelector('.xray'),i=x.firstChild,on=()=>x.classList.remove('late');if(!i.complete){x.classList.add('late');i.onload=i.onerror=on}}</script>
 </header>
 <section id="work" aria-label="Projects">
  <div class="ihd"><h2 class="lab">Selected work</h2><button class="all" id="all" aria-pressed="false">Expand all</button></div>
@@ -473,7 +470,7 @@ p,li{text-wrap:pretty}
 <!-- About -->
 <section class="proj" id="about"><div class="w">
  <div class="about">
-  <div class="me"><img loading="lazy" src="img/headshot_cut.webp" alt="Taylor Gabaldon"></div>
+  <div class="me"><img loading="lazy" src="img/headshot_color.webp" alt="Taylor Gabaldon"></div>
   <div class="bio">
    <h2>About me</h2>
    <p class="quote"><i style="--n:0">I</i> <i style="--n:1">am</i> <i style="--n:2">passionate</i> <i style="--n:3">about</i> <i style="--n:4">delivering</i> <i style="--n:5">robust</i> <i style="--n:6">technical</i> <i style="--n:7">solutions</i> <i style="--n:8">that</i> <i style="--n:9">do</i> <i style="--n:10">not</i> <i style="--n:11">compromise</i> <i style="--n:12">on</i> <i style="--n:13">end-user</i> <i style="--n:14">experience</i> <i style="--n:15">or</i> <i style="--n:16">visual</i> <i style="--n:17">refinement.</i></p>
@@ -831,8 +828,8 @@ let tick=false;
 function syncNav(){
  tick=false;
  // Pulling an iPhone past the top gives a negative scrollY, which still counts as the top.
- nav.classList.toggle('past',scrollY>innerHeight*.8);
- document.documentElement.classList.toggle('at-top',scrollY<innerHeight/2);
+ nav.classList.toggle('past',scrollY>document.querySelector('.hero').offsetHeight-70);
+ document.documentElement.classList.toggle('at-top',scrollY<document.querySelector('.hero').offsetHeight/2);
  const atBottom=scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-2;
  const current=atBottom?secs.length-1:secs.findLastIndex(s=>s && s.getBoundingClientRect().top<innerHeight*.4);
  links.forEach((a,i)=>{
