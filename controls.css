@@ -62,16 +62,16 @@
 .all[aria-pressed=true]::before{background-size:12px 2px,0 0}
 
 /* Tool */
-.gallery-controls button,.orbit-tools button,.orbit-reset,.how .step-reset,.effects button{
+.orbit-tools button,.orbit-reset,.how .step-reset,.effects button{
  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;padding:0;
  background:white;color:var(--ink);border:1px solid var(--control-border);border-radius:99px;box-shadow:none;
  font:600 var(--control-size)/1 var(--sans);cursor:pointer;touch-action:manipulation
 }
 .effects button{width:auto;gap:7px;padding:0 16px 0 13px}
 .orbit-controls .effects svg{display:block;width:20px;height:20px}
-:is(.gallery-controls,.orbit-tools,.how) button svg{width:20px;height:20px}
+:is(.orbit-tools,.how) button svg{width:20px;height:20px}
 @media(hover:hover){
- :is(.gallery-controls button:not([aria-disabled=true]),.orbit-tools button,.orbit-reset,.how .step-reset,.effects button):hover{
+ :is(.orbit-tools button,.orbit-reset,.how .step-reset,.effects button):hover{
   background:var(--hover);color:var(--ink);border-color:var(--control-border)
  }
 }

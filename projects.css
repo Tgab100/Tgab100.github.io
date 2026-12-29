@@ -35,6 +35,10 @@
 
 /* Software walkthrough, followed by the gallery. */
 .gal{margin-top:var(--panel-gap)}
+/* On a computer every picture shows at once, so there is nothing to scroll. */
+@media(min-width:941px){
+ .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;padding-inline:0;overflow:visible}
+}
 .other strong{display:block;color:var(--ink);font-size:clamp(18px,1.55vw,22px);line-height:1.2;letter-spacing:-.025em;margin-bottom:6px}
 /* Every card is the same size; pictures, titles and captions share rows across the grid */
 .other{row-gap:0}
