@@ -123,7 +123,8 @@ h2,h3{font-weight:600}
 #about{background:none;padding-block:clamp(80px,9vw,144px)}
 .about{grid-template-columns:minmax(0,1fr) clamp(260px,27vw,400px);gap:clamp(40px,7vw,120px);align-items:end}
 .about .me{order:2;aspect-ratio:1/1.24;border-radius:28px;background:linear-gradient(165deg,#0c62b4,#17a3b3 52%,#4fe3b4)}
-.about .me img{width:128%;max-width:none}
+.about .me{position:relative;overflow:hidden}
+.about .me img{position:absolute;left:50%;bottom:0;width:122%;max-width:none;height:auto;margin:0;transform:translateX(-50%)}
 .quote{margin:0;max-width:21em;font-size:var(--lead);font-weight:500;line-height:1.04;letter-spacing:-.045em;color:#fff}
 .quote i{font-style:normal}
 
@@ -300,7 +301,7 @@ h2,h3{font-weight:600}
  .other strong{font-size:17px}
  .about{grid-template-columns:1fr;gap:32px}
  .about .me{order:0;width:100%;max-width:none;aspect-ratio:1/1.02}
- .about .me img{width:112%}
+ .about .me img{width:108%}
  .cols{grid-template-columns:1fr}
  .xd summary,.xd summary:hover{grid-template-columns:minmax(0,1fr) 48px;gap:4px 14px;padding:15px 0}
  .xd summary>div{grid-template-columns:1fr;grid-area:1/1}
