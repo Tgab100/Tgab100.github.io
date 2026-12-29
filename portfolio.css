@@ -34,9 +34,10 @@ button,a{-webkit-tap-highlight-color:transparent}
  font-size:clamp(14px,1.1vw,16px);font-weight:500;color:var(--mut);line-height:1.45
 }
 .key-skills li{display:flex;align-items:center;white-space:nowrap}
-.key-skills li:not(:first-child,:nth-child(4))::before{
+.key-skills li:not(:first-child)::before{
  content:"";width:4px;height:4px;margin-inline:.55em;background:var(--blue);border-radius:50%
 }
+@media(max-width:700px){.key-skills{max-width:21em}.key-skills li:nth-child(4)::before{display:none}}
 .orbit-reset[hidden]{display:none}
 .proj h2 span{color:var(--blue)}
 .ihd{padding:0 0 22px;align-items:center}
@@ -76,10 +77,10 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ipi{padding-block:24px 80px}
 .ip h3,.gal h3{font-size:var(--section-size);font-weight:600;letter-spacing:var(--track)}
 /* One studio background, centered on the model rather than the card. */
-.ib,.orbit,.other .im,.rail .im,.rail .im.lt,.how .view,.app-demo{
+.ib,.orbit,.other .im,.rail .im,.rail .im.lt,.how .view,.product .view,.app-demo{
  background:radial-gradient(71% 74% at var(--model-center,50% 45%),#fff 2%,var(--soft,#eef5ff) 58%,var(--tint,#d8e8ff) 118%)
 }
-.other .im,.rail .im,.how .view,.orbit{border-radius:var(--panel-radius)}
+.other .im,.rail .im,.how .view,.product .view,.orbit{border-radius:var(--panel-radius)}
 .other{gap:var(--gap)}
 .xp .xb li{color:var(--mut)}
 .orbit{height:clamp(420px,63svh,760px);max-height:none;aspect-ratio:auto;isolation:isolate;border:1px solid #193a8110}

@@ -176,10 +176,10 @@ p,li{text-wrap:pretty}
 .btn.q{border:1px solid var(--line)}
 .btn.q:hover{border-color:var(--mut)}
 </style>
-<link rel="stylesheet" href="portfolio.css?v=8">
-<link rel="stylesheet" href="projects.css?v=11">
-<link rel="stylesheet" href="controls.css?v=1">
-<link rel="stylesheet" href="motion.css?v=2">
+<link rel="stylesheet" href="portfolio.css?v=9">
+<link rel="stylesheet" href="projects.css?v=12">
+<link rel="stylesheet" href="controls.css?v=2">
+<link rel="stylesheet" href="motion.css?v=3">
 <style>
 .story h3{margin:18px 0 4px;font-size:16px;font-weight:600;line-height:1.55;letter-spacing:0;color:var(--mut)}
 .story h3:first-child{margin-top:0}
@@ -217,31 +217,54 @@ p,li{text-wrap:pretty}
  <button type="button" id="tab-lever" role="tab" aria-selected="true" aria-controls="lever" tabindex="0">Lever concept</button>
  <button type="button" id="tab-button" role="tab" aria-selected="false" aria-controls="button" tabindex="-1">Button concept</button></div>
  <div id="lever" class="chapter" role="tabpanel" aria-labelledby="tab-lever">
- <div class="how" data-step="lever">
- <div class="diagram-stage">
-  <div class="diagram-art">
-   <div class="view"><img class="on overview" src="img/lever_p.webp" alt="Lever-operated pump">
- <div class="hc lvr" style="--r:3.6993;--px:.30" role="img" aria-label="Lever squeezed, engaging a tooth on the ratchet wheel"><img src="img/lv2_t_k.webp" alt=""><svg id="s-l1" viewBox="0 0 934 252" aria-hidden="true"><defs><marker id="l1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="18.7" markerHeight="18.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M293,237 Q258,185 263,117" marker-end="url(#l1)"/></svg></div>
- <div class="hc lvr" style="--r:3.0465;--px:1" role="img" aria-label="Ratchet wheel turning and pushing the rack forward"><img src="img/lv1_t_k.webp" alt=""><svg id="s-l2" viewBox="0 0 934 307" aria-hidden="true"><defs><marker id="l2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="19.1" markerHeight="19.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M425,151 Q433,96 483,89" marker-end="url(#l2)"/><path class="ar" d="M588,126 L912,126" marker-end="url(#l2)"/></svg></div>
- <div class="hc lvr" style="--r:3.1589;--px:.5" role="img" aria-label="Lid open, releasing the pawl"><img src="img/lv3_t_k.webp" alt=""><svg id="s-l3" viewBox="0 0 934 296" aria-hidden="true"><defs><marker id="l3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="18.7" markerHeight="18.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M767,98 L655,98" marker-end="url(#l3)"/><path class="ar" d="M407,151 A56,56 0 0,1 373,111" marker-end="url(#l3)"/></svg></div></div>
+ <div class="product">
+ <div class="view"><img src="img/lever_p.webp" alt="Lever-operated pump"></div>
+ <dl class="results"><div><dt>per actuation</dt><dd>100 µL</dd></div></dl>
+</div></div>
+ <div id="button" class="chapter" role="tabpanel" aria-labelledby="tab-button" hidden>
+ <div class="product">
+ <div class="view"><img src="img/button_p.webp" alt="Button-operated pump"></div>
+ <dl class="results"><div><dt>per actuation</dt><dd>100 µL</dd></div></dl>
+</div></div>
+ <div class="brief"><div class="story"><h3>The problem</h3><p>Many infusion devices are hard to dose accurately and can’t be reused.</p></div><div class="story"><h3>What I did</h3><p>I designed two fully reusable concepts for injection molding, one with a lever and one with a button. I used nonlinear FEA to refine the PC-ABS ratchet and pawl.</p></div>
+ </div>
+<div class="chapter" data-part-of="lever">
+<div class="how" data-step="lever">
+ <div class="hd"><h3>How the lever works</h3>
    <ol class="steps" aria-label="Lever mechanism steps">
     <li><button type="button" data-caption="Squeeze the lever to engage a ratchet tooth."><span>1</span></button></li>
     <li><button type="button" data-caption="The wheel turns and advances the rack one tooth."><span>2</span></button></li>
     <li><button type="button" data-caption="Open the lid to release the pawl and reset."><span>3</span></button></li>
    </ol>
-   <button type="button" class="step-reset" hidden aria-label="Reset to overview" title="Reset to overview">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
-   </button>
-  </div>
-  <dl class="results"><div><dt>per actuation</dt><dd>100 µL</dd></div></dl>
  </div>
- <p class="step-caption" aria-live="polite"></p>
-</div></div>
- <div id="button" class="chapter" role="tabpanel" aria-labelledby="tab-button" hidden>
- <div class="how" data-step="button">
  <div class="diagram-stage">
   <div class="diagram-art">
-   <div class="view"><img class="on overview" src="img/button_p.webp" alt="Button-operated pump">
+   <div class="view">
+ <div class="hc lvr" style="--r:3.6993;--px:.30" role="img" aria-label="Lever squeezed, engaging a tooth on the ratchet wheel"><img src="img/lv2_t_k.webp" alt=""><svg id="s-l1" viewBox="0 0 934 252" aria-hidden="true"><defs><marker id="l1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="18.7" markerHeight="18.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M293,237 Q258,185 263,117" marker-end="url(#l1)"/></svg></div>
+ <div class="hc lvr" style="--r:3.0465;--px:1" role="img" aria-label="Ratchet wheel turning and pushing the rack forward"><img src="img/lv1_t_k.webp" alt=""><svg id="s-l2" viewBox="0 0 934 307" aria-hidden="true"><defs><marker id="l2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="19.1" markerHeight="19.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M425,151 Q433,96 483,89" marker-end="url(#l2)"/><path class="ar" d="M588,126 L912,126" marker-end="url(#l2)"/></svg></div>
+ <div class="hc lvr" style="--r:3.1589;--px:.5" role="img" aria-label="Lid open, releasing the pawl"><img src="img/lv3_t_k.webp" alt=""><svg id="s-l3" viewBox="0 0 934 296" aria-hidden="true"><defs><marker id="l3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="18.7" markerHeight="18.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M767,98 L655,98" marker-end="url(#l3)"/><path class="ar" d="M407,151 A56,56 0 0,1 373,111" marker-end="url(#l3)"/></svg></div></div>
+   <button type="button" class="step-reset" hidden aria-label="Play">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path class="again" d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/><path class="play" d="M8 5l11 7-11 7z"/></svg>
+   </button>
+  </div>
+ </div>
+ <p class="step-caption" aria-live="polite"></p>
+</div>
+</div>
+<div class="chapter" data-part-of="button" hidden>
+<div class="how" data-step="button">
+ <div class="hd"><h3>How the button works</h3>
+   <ol class="steps" aria-label="Button mechanism steps">
+    <li><button type="button" data-caption="Press to advance the plate one tooth and lock it in place."><span>1</span></button></li>
+    <li><button type="button" data-caption="The pump delivers the dose."><span>2</span></button></li>
+    <li><button type="button" data-caption="Rotate to unlock the plate."><span>3</span></button></li>
+    <li><button type="button" data-caption="Return the plate to its starting position."><span>4</span></button></li>
+    <li><button type="button" data-caption="Rotate again to prepare the next dose."><span>5</span></button></li>
+   </ol>
+ </div>
+ <div class="diagram-stage">
+  <div class="diagram-art">
+   <div class="view">
  <div class="hc bp" style="--r:var(--press-ratio,1.1197)" role="img" aria-label="Ratchet and pawl before and after a press">
  <div class="sec"><img src="img/bt_sec_k.webp" alt=""><svg id="s-b3" viewBox="0 0 185 853" aria-hidden="true"><defs><marker id="b3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="27.4" markerHeight="27.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="b3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="27.4" markerHeight="27.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M118,4 L118,82" marker-end="url(#b3)"/></svg></div>
  <div class="win w1"><img src="img/bt_c1.webp" alt=""></div><span class="pl p1">Before a press</span>
@@ -250,23 +273,14 @@ p,li{text-wrap:pretty}
  <div class="hc bfr" style="--r:0.5545" role="img" aria-label="Rotate to unlock"><img src="img/bt_f2_k.webp" alt=""><svg id="s-f2" viewBox="0 0 402 725" aria-hidden="true"><defs><marker id="f2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.3" markerHeight="23.3" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M142.7,115.0 L139.8,113.5 L137.3,111.9 L135.3,110.2 L133.7,108.6 L132.7,106.9 L132.1,105.2 L132.0,103.4 L132.4,101.7 L133.3,100.0 L134.7,98.3 L136.6,96.7 L138.9,95.1 L141.7,93.5 L144.9,92.0 L148.5,90.6 L152.5,89.3 L156.9,88.0 L161.7,86.9 L166.7,85.9 L172.0,84.9 L177.6,84.1 L183.3,83.5 L189.3,82.9 L195.4,82.5 L201.6,82.2 L207.8,82.0 L214.1,82.0 L220.4,82.1 L226.6,82.4 L232.7,82.7 L238.7,83.3 L244.5,83.9 L250.2,84.7 L255.6,85.5 L260.7,86.5 L265.5,87.7 L270.0,88.9 L274.2,90.2 L277.9,91.5 L281.3,93.0" marker-end="url(#f2)"/></svg></div>
  <div class="hc bfr" style="--r:0.5085" role="img" aria-label="Reset plate to initial position"><img src="img/bt_f3_k.webp" alt=""><svg id="s-f3" viewBox="0 0 361 710" aria-hidden="true"><defs><marker id="f3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="22.8" markerHeight="22.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M195,694 L195,602" marker-end="url(#f3)"/></svg></div>
  <div class="hc bfr" style="--r:0.5208" role="img" aria-label="Rotate to continue second dose"><img src="img/bt_f4_k.webp" alt=""><svg id="s-f4" viewBox="0 0 375 720" aria-hidden="true"><defs><marker id="f4" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.1" markerHeight="23.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f4p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M263.3,123.0 L266.2,121.5 L268.7,119.9 L270.7,118.2 L272.3,116.6 L273.3,114.9 L273.9,113.2 L274.0,111.4 L273.6,109.7 L272.7,108.0 L271.3,106.3 L269.4,104.7 L267.1,103.1 L264.3,101.5 L261.1,100.0 L257.5,98.6 L253.5,97.3 L249.1,96.0 L244.3,94.9 L239.3,93.9 L234.0,92.9 L228.4,92.1 L222.7,91.5 L216.7,90.9 L210.6,90.5 L204.4,90.2 L198.2,90.0 L191.9,90.0 L185.6,90.1 L179.4,90.4 L173.3,90.7 L167.3,91.3 L161.5,91.9 L155.8,92.7 L150.4,93.5 L145.3,94.5 L140.5,95.7 L136.0,96.9 L131.8,98.2 L128.1,99.5 L124.7,101.0" marker-end="url(#f4)"/></svg></div></div>
-   <ol class="steps" aria-label="Button mechanism steps">
-    <li><button type="button" data-caption="Press to advance the plate one tooth and lock it in place."><span>1</span></button></li>
-    <li><button type="button" data-caption="The pump delivers the dose."><span>2</span></button></li>
-    <li><button type="button" data-caption="Rotate to unlock the plate."><span>3</span></button></li>
-    <li><button type="button" data-caption="Return the plate to its starting position."><span>4</span></button></li>
-    <li><button type="button" data-caption="Rotate again to prepare the next dose."><span>5</span></button></li>
-   </ol>
-   <button type="button" class="step-reset" hidden aria-label="Reset to overview" title="Reset to overview">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+   <button type="button" class="step-reset" hidden aria-label="Play">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path class="again" d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/><path class="play" d="M8 5l11 7-11 7z"/></svg>
    </button>
   </div>
-  <dl class="results"><div><dt>per actuation</dt><dd>100 µL</dd></div></dl>
  </div>
  <p class="step-caption" aria-live="polite"></p>
-</div></div>
- <div class="brief"><div class="story"><h3>The problem</h3><p>Many infusion devices are hard to dose accurately and can’t be reused.</p></div><div class="story"><h3>What I did</h3><p>I designed two fully reusable concepts for injection molding, one with a lever and one with a button. I used nonlinear FEA to refine the PC-ABS ratchet and pawl.</p></div>
- </div>
+</div>
+</div>
   </div></div>
  </div>
  <div class="it" id="assembly-fixture">
@@ -274,28 +288,33 @@ p,li{text-wrap:pretty}
  <button class="ib" aria-expanded="false" aria-controls="p-assembly-fixture" data-img="img/card_fixture.webp"><img class="th" src="img/card_fixture.webp" alt="" loading="lazy"><span>Cleanroom Assembly Fixture</span><em>Manufacturing</em><i class="pm" aria-hidden="true"></i></button></h2>
   <div class="ip" id="p-assembly-fixture" role="region" aria-label="Cleanroom Assembly Fixture" hidden>
  <div class="ipi">
+<div class="product">
+ <div class="view"><img src="img/fixture_c.webp" alt="Cleanroom assembly fixture"></div>
+ <dl class="results"><div><dt>molded parts per cycle</dt><dd>4</dd></div><div><dt>measured cycle time</dt><dd>&lt;10 s</dd></div></dl>
+</div>
+ <div class="brief"><div class="story"><h3>The problem</h3><p>A four-part intradermal drug delivery device had to be assembled in a cleanroom without electronics, to keep equipment qualification (IQ/OQ) simple.</p></div><div class="story"><h3>What I did</h3><p>I designed a semi-automatic fixture that needs no electricity. One handle stroke moves both carriages through a Watt’s linkage, then pneumatic switches sequence the last step.</p></div>
+ </div>
 <div class="how" data-step="fixture">
- <div class="diagram-stage">
-  <div class="diagram-art">
-   <div class="view"><img class="on overview" src="img/fixture_c.webp" alt="Cleanroom assembly fixture">
- <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Handle turning the Watt&#39;s linkage"><img src="img/fh1_r.webp" alt=""><svg id="s-m1" viewBox="0 0 1040 364" aria-hidden="true"><defs><marker id="m1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20.8" markerHeight="20.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="42" markerHeight="42" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M50,175 L250,175" marker-end="url(#m1)"/><path class="ar" d="M995,128 L800,128" marker-end="url(#m1)"/><path class="ar" d="M262,232 A225,225 0 0,0 390,345" marker-end="url(#m1)"/></svg></div>
- <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Center piston extending"><img src="img/fh2_r.webp" alt=""><svg id="s-m2" viewBox="0 0 1040 364" aria-hidden="true"><defs><marker id="m2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20.8" markerHeight="20.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="42" markerHeight="42" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M585,215 L585,62" marker-end="url(#m2)"/></svg></div>
- <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Backboard carriage moving down"><img src="img/fh3_r.webp" alt=""><svg id="s-m3" viewBox="0 0 560 196" aria-hidden="true"><defs><marker id="m3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="11.2" markerHeight="11.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23" markerHeight="23" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M225,6 L225,92" marker-end="url(#m3)"/></svg></div></div>
+ <div class="hd"><h3>How it works</h3>
    <ol class="steps" aria-label="Assembly sequence steps">
     <li><button type="button" data-caption="The handle turns a Watt’s linkage. Slots guide both carriages as they move together."><span>1</span></button></li>
     <li><button type="button" data-caption="At the end of the stroke, the center piston extends."><span>2</span></button></li>
     <li><button type="button" data-caption="The backboard carriage moves down to finish assembly."><span>3</span></button></li>
    </ol>
-   <button type="button" class="step-reset" hidden aria-label="Reset to overview" title="Reset to overview">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+ </div>
+ <div class="diagram-stage">
+  <div class="diagram-art">
+   <div class="view">
+ <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Handle turning the Watt&#39;s linkage"><img src="img/fh1_r.webp" alt=""><svg id="s-m1" viewBox="0 0 1040 364" aria-hidden="true"><defs><marker id="m1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20.8" markerHeight="20.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="42" markerHeight="42" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M50,175 L250,175" marker-end="url(#m1)"/><path class="ar" d="M995,128 L800,128" marker-end="url(#m1)"/><path class="ar" d="M262,232 A225,225 0 0,0 390,345" marker-end="url(#m1)"/></svg></div>
+ <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Center piston extending"><img src="img/fh2_r.webp" alt=""><svg id="s-m2" viewBox="0 0 1040 364" aria-hidden="true"><defs><marker id="m2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20.8" markerHeight="20.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="42" markerHeight="42" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M585,215 L585,62" marker-end="url(#m2)"/></svg></div>
+ <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Backboard carriage moving down"><img src="img/fh3_r.webp" alt=""><svg id="s-m3" viewBox="0 0 560 196" aria-hidden="true"><defs><marker id="m3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="11.2" markerHeight="11.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23" markerHeight="23" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M225,6 L225,92" marker-end="url(#m3)"/></svg></div></div>
+   <button type="button" class="step-reset" hidden aria-label="Play">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path class="again" d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/><path class="play" d="M8 5l11 7-11 7z"/></svg>
    </button>
   </div>
-  <dl class="results"><div><dt>molded parts per cycle</dt><dd>4</dd></div><div><dt>measured cycle time</dt><dd>&lt;10 s</dd></div></dl>
  </div>
  <p class="step-caption" aria-live="polite"></p>
 </div>
- <div class="brief"><div class="story"><h3>The problem</h3><p>A four-part intradermal drug delivery device had to be assembled in a cleanroom without electronics, to keep equipment qualification (IQ/OQ) simple.</p></div><div class="story"><h3>What I did</h3><p>I designed a semi-automatic fixture that needs no electricity. One handle stroke moves both carriages through a Watt’s linkage, then pneumatic switches sequence the last step.</p></div>
- </div>
   </div></div>
  </div>
  <div class="it" id="smart-planter">
@@ -552,6 +571,8 @@ allButton.addEventListener('click', () => {
 });
 
 // Keep each selector independent, including when opening a bookmarked project.
+// A pump has two parts, the product above the text and the way it works below it.
+const partsOf = panel => [panel, ...document.querySelectorAll('[data-part-of="' + panel.id + '"]')];
 function selectTab(tab, updateLink = true, animate = true) {
   const previous = tab.parentElement.querySelector('[aria-selected=true]');
   const linked = document.getElementById(location.hash.slice(1));
@@ -560,13 +581,14 @@ function selectTab(tab, updateLink = true, animate = true) {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
     button.setAttribute('aria-selected', selected);
     button.tabIndex = selected ? 0 : -1;
-    if (!animate) panel.hidden = !selected;
+    if (!animate) for (const part of partsOf(panel)) part.hidden = !selected;
     if (!selected && updateLink && panel.contains(linked)) {
       history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
     }
   }
   if (animate && tab !== previous) {
-    Motion.panels(...[previous, tab].map(button => document.getElementById(button.getAttribute('aria-controls'))));
+    const [from, to] = [previous, tab].map(button => partsOf(document.getElementById(button.getAttribute('aria-controls'))));
+    from.forEach((part, i) => Motion.panels(part, to[i]));
   }
   markers.get(tab.parentElement)?.();
 }
@@ -599,55 +621,68 @@ function openHash() {
 addEventListener('hashchange', openHash);
 if (location.hash) requestAnimationFrame(openHash);
 
-// Frame zero is the assembled product. Only actions get numbered buttons.
+// The first step shows from the start, so the diagram is never empty and needs no reset.
 document.querySelectorAll('[data-step]').forEach(demo=>{
   const art=demo.querySelector('.diagram-art');
   const view=art.querySelector('.view');
-  const frames=[...view.children];
-  const buttons=[...art.querySelectorAll('.steps button')];
-  const reset=art.querySelector('.step-reset');
-  const stats=demo.querySelector('.results');
+  const frames=[...view.children].filter(frame=>frame.matches('.hc'));
+  const buttons=[...demo.querySelectorAll('.steps button')];
+  const replay=art.querySelector('.step-reset');
   const caption=demo.querySelector('.step-caption');
-  let selected=0,drag=null;
+  let selected=0,drag=null,ending=0;
   function show(index){
-    demo.classList.toggle('show-step',index!==0);
-    reset.hidden=!selected;
-    stats.hidden=!!index;
-    const words=index?buttons[index-1].dataset.caption:'';
+    const words=buttons[index].dataset.caption;
     if(caption.textContent!==words){
+      const first=!caption.textContent;
       caption.textContent=words;
-      if(!Motion.still.matches)caption.animate([{opacity:0},{opacity:1}],{duration:Motion.base,easing:Motion.enter});
+      if(!first&&!Motion.still.matches)caption.animate([{opacity:0},{opacity:1}],{duration:Motion.base,easing:Motion.enter});
     }
     frames.forEach((frame,i)=>{
       frame.classList.toggle('on',index===i);
       frame.setAttribute('aria-hidden',i!==index);
     });
     buttons.forEach((button,i)=>{
-      button.setAttribute('aria-pressed',selected===i+1);
-      button.classList.toggle('preview',index===i+1);
+      button.setAttribute('aria-pressed',selected===i);
+      button.classList.toggle('preview',index===i);
     });
   }
-  function select(index){selected=index;show(index)}
-  function home(){
-    if(document.activeElement===reset)buttons[selected-1]?.focus({preventScroll:true});
-    select(0);
+  // The press rests on a still with a play sign until the visitor picks the step or taps it.
+  const pressable=()=>frames[selected].matches('.bp');
+  function offer(playing){
+    clearTimeout(ending);
+    replay.hidden=playing||!pressable();
+    if(playing)ending=setTimeout(()=>offer(false),2000);
   }
-  reset.onclick=home;
+  function play(){
+    const frame=frames[selected];
+    offer(true);
+    if(Motion.still.matches){
+      // Reduced motion: a tap cuts from before to after, with no fade.
+      const cut=(part,opacity)=>frame.querySelector(part).animate({opacity},{duration:2000,easing:'steps(1)'});
+      cut('.w2',[0,1,1]);cut('.p2',[0,1,1]);cut('.p1',[1,0,0]);
+      return;
+    }
+    frame.classList.remove('play');frame.offsetWidth;frame.classList.add('play');
+    replay.classList.add('played');replay.setAttribute('aria-label','Replay');
+  }
+  function select(index){
+    selected=index;show(index);
+    if(pressable()&&!Motion.still.matches)play();else offer(false);
+  }
+  replay.onclick=()=>{play();buttons[selected].focus({preventScroll:true})};
   buttons.forEach((button,i)=>{
-    const index=i+1;
-    button.setAttribute('aria-label','Step '+index+'. '+button.dataset.caption);
-    button.onpointerenter=e=>{if(e.pointerType==='mouse'&&!drag)show(index)};
+    button.setAttribute('aria-label','Step '+(i+1)+'. '+button.dataset.caption);
+    button.onpointerenter=e=>{if(e.pointerType==='mouse'&&!drag)show(i)};
     button.onpointerleave=e=>{if(e.pointerType==='mouse')show(selected)};
-    button.onclick=()=>select(selected===index?0:index);
+    button.onclick=()=>select(i);
   });
   demo.addEventListener('keydown',e=>{
-    if(e.key==='Escape')home();
-    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-    e.preventDefault();
     const i=buttons.indexOf(e.target);
+    if(i<0||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
     const next=(i+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length;
     buttons[next].focus({preventScroll:true});
-    select(next+1);
+    select(next);
   });
   view.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button!==0)return;
@@ -672,7 +707,7 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
       if(shift!=='none'&&!Motion.still.matches)held.animate([{transform:shift},{transform:to}],{duration:Motion.base,easing:Motion.glide});
     };
     if(e.type!=='pointerup'){release('none');return}
-    if(Math.hypot(dx,dy)<8){home();return}
+    if(Math.hypot(dx,dy)<8){if(pressable())play();return}
     if(Math.abs(dx)<32||Math.abs(dx)<=Math.abs(dy)*1.15){release('none');return}
     release('translateX('+(dx<0?-48:48)+'px)');
     const direction=dx<0?1:-1;
@@ -681,7 +716,7 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
       {duration:Motion.base*1.5,easing:Motion.enter});
   }
   for(const event of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(event,end);
-  show(0);
+  show(0);offer(false);
 });
 
 // rails: swipe on touch; with a mouse, drag freely and glide to a stop (no snapping, so nothing springs back)
@@ -752,7 +787,7 @@ syncNav();
 }
 </script>
 <script src="model3d.js?v=2"></script>
-<script src="orbit.js?v=13"></script>
+<script src="orbit.js?v=14"></script>
 <script src="portfolio.js?v=3"></script>
 
 </body>

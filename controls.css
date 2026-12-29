@@ -16,7 +16,7 @@
 :is(.btn,.maker,.try-demo) svg{width:18px;height:18px;flex:none;margin-right:-4px}
 .contact .btn.q{background:white;color:var(--action);box-shadow:inset 0 0 0 1.5px var(--action)}
 /* The address can be selected and copied, not only tapped. */
-.contact .btn.main{user-select:text;-webkit-user-select:text}
+.contact .btn.main{user-select:text;-webkit-user-select:text;-webkit-user-drag:none}
 .keep-band .contact .btn.main{background:white;color:var(--action)}
 .keep-band .contact .btn.q{background:transparent;color:white;box-shadow:inset 0 0 0 1.5px #ffffffb3}
 @media(hover:hover){
@@ -36,7 +36,6 @@
  font:600 var(--control-size)/1 var(--sans);white-space:nowrap;cursor:pointer;touch-action:manipulation
 }
 .how .steps button{width:44px;padding:0;font-size:16px;font-variant-numeric:tabular-nums}
-.how .steps{box-shadow:var(--float)}
 @media(hover:hover){:is(.nav ul a,.choices button,.how .steps button):hover{background:var(--hover);color:var(--ink)}}
 .nav ul li a.on,.how .steps button.preview{background:var(--on);color:white}
 .choices button[aria-selected=true]{background:transparent;color:white}
@@ -111,7 +110,7 @@
 }
 
 /* Words that only label are not violet, so violet text or fill always means "tap". */
-.xp .xb li::before,.key-skills li:not(:first-child,:nth-child(4))::before{background:#a5a0b3}
+.xp .xb li::before,.key-skills li:not(:first-child)::before{background:#a5a0b3}
 
 @media(max-width:940px){.ib .pm,.ib[aria-expanded=true] .pm{width:44px;height:44px}}
 @media(max-width:700px){

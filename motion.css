@@ -41,17 +41,17 @@
 }
 .choices.placed::before{transition:transform var(--base) var(--glide),width var(--base) var(--glide)}
 .choices button,.choices button[aria-selected=true]{background-color:transparent}
-.chapter.entering :is(.how>h3,.view>.on,.steps,.results,.step-caption,.brief,.story,.gal){animation:appear var(--base) var(--enter)}
+.chapter.entering :is(.how>.hd,.view>*,.results,.step-caption,.brief,.story,.gal){animation:appear var(--base) var(--enter)}
 
 /* How it works: the old picture clears before the new one arrives, so two mechanisms never overlap. */
 .how .view>*{transition:opacity calc(var(--fast)*.8) var(--leave)}
 .how .view>.on{transition:opacity var(--base) var(--enter) calc(var(--fast)*.6)}
-.how .step-reset:not([hidden]),.how .results:not([hidden]){animation:appear var(--base) var(--enter)}
+.how .step-reset:not([hidden]){animation:appear var(--base) var(--enter)}
 
 /* 3D viewer */
 .orbit.ready canvas{animation:appear var(--base) var(--enter)}
 .orbit:not(.ready,.stills)::after{animation:load 1.1s infinite linear,appear var(--base) .3s backwards}
-.drag-hint,.part-layer,:is(.render-stage,.diagram-stage) .results{transition:opacity var(--base) var(--enter)}
+.drag-hint,.part-layer,:is(.render-stage,.product) .results{transition:opacity var(--base) var(--enter)}
 .part-layer.off{opacity:0;transition:opacity var(--fast) var(--leave)}
 .view-guide:not([hidden]),.dock-status:not(:empty){animation:appear var(--fast) var(--enter)}
 .orbit.expanded{animation:appear var(--base) var(--enter)}
@@ -62,11 +62,11 @@
 .lb-x img{scale:.97;transition:scale var(--base) var(--enter)}
 .lb-x.on img{scale:1}
 
-/* Press, hold, release: the picture and its label change together. Plays twice, then rests on the pressed view. */
+/* Press, hold, release: the picture and its label change together. Plays once when picked, and again on a tap. */
 @media(prefers-reduced-motion:no-preference){
- .how .bp.on .w2{animation:pressed 2.4s 2 both}
- .how .bp.on .p2{animation:pressed-label 2.4s 2 both}
- .how .bp.on .p1{animation:released 2.4s 2 both}
+ .how .bp.play .w2{animation:pressed 2s both}
+ .how .bp.play .p2{animation:pressed-label 2s both}
+ .how .bp.play .p1{animation:released 2s both}
  @keyframes pressed{0%,25%{opacity:0;animation-timing-function:var(--glide)}37%,100%{opacity:1}}
  /* The words share one spot, so one goes before the other comes. */
  @keyframes released{0%,25%{opacity:1}30%,100%{opacity:0}}

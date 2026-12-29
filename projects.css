@@ -14,7 +14,7 @@
 .brief a{white-space:nowrap;color:var(--blue);text-underline-offset:.18em}
 .results{display:flex;margin:0;gap:clamp(20px,3.2vw,54px);flex:none}
 .results div{display:flex;flex-direction:column-reverse;gap:4px;border-left:2px solid var(--tint);padding-left:clamp(14px,1.5vw,22px)}
-.results dd{margin:0;font-weight:600;letter-spacing:-.02em;word-spacing:.06em;line-height:1.15;font-size:clamp(27px,3vw,44px);color:var(--blue)}
+.results dd{margin:0;font-weight:600;letter-spacing:-.02em;word-spacing:.06em;line-height:1.15;font-size:clamp(27px,3vw,44px);color:var(--ink)}
 .results dt{font-size:15px;color:var(--mut)}
 
 /* Product overview and annotated diagrams share the same frame. */
@@ -61,14 +61,16 @@
 .how .bp .pl{padding:3px 8px}
 /* Assembly overlays stay in the viewer when it expands. */
 .orbit button[hidden]{display:none}
+/* The whole model fits under the picker on a computer screen. */
+@media(min-width:941px){#drones .orbit:not(.expanded){height:clamp(380px,100svh - 375px,640px)}}
 /* On touch, up and down scrolls the page and sideways turns the model. Full screen turns freely. */
 .orbit .orbit-surface{touch-action:pan-y}
 .orbit.expanded .orbit-surface{touch-action:none}
-:is(.render-stage,.diagram-stage) .results{position:absolute;bottom:18px;left:18px;gap:18px;background:#fffffff5;padding:13px 17px;border-radius:var(--inner-radius);box-shadow:0 2px 12px #201d2610;pointer-events:none}
-:is(.render-stage,.diagram-stage) .results div{border:0;gap:1px;padding:0}
-:is(.render-stage,.diagram-stage) .results div+div{border-left:1px solid var(--line);padding-left:17px}
-:is(.render-stage,.diagram-stage) .results dd{font-size:clamp(22px,1.8vw,28px)}
-:is(.render-stage,.diagram-stage) .results dt{font-size:14px;letter-spacing:0}
+:is(.render-stage,.product) .results{position:absolute;bottom:18px;left:18px;gap:18px;background:#fffffff5;padding:13px 17px;border-radius:var(--inner-radius);box-shadow:0 2px 12px #201d2610;pointer-events:none}
+:is(.render-stage,.product) .results div{border:0;gap:1px;padding:0}
+:is(.render-stage,.product) .results div+div{border-left:1px solid var(--line);padding-left:17px}
+:is(.render-stage,.product) .results dd{font-size:clamp(22px,1.8vw,28px)}
+:is(.render-stage,.product) .results dt{font-size:14px;letter-spacing:0}
 @media(min-width:941px){.orbit:is(.zoomed,.exploding,.placeholder,.panned)+.results{opacity:0}}
 .orbit .effects{display:flex;gap:6px;position:absolute;top:14px;left:14px;z-index:4}
 .part-layer,.part-layer svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -96,11 +98,11 @@
 .choices button:focus-visible,.steps button:focus-visible{outline-offset:1px}
 
 @media(max-width:940px){
- :is(.render-stage,.diagram-stage) .results{position:static;background:none;border-radius:0;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:15px 0;border-bottom:1px solid var(--line)}
- .orbit+.results div,.diagram-stage .results div{padding:0;border:0;text-align:center;gap:2px}
- .orbit+.results div+div,.diagram-stage .results div+div{border-left:1px solid var(--line)}
- .orbit+.results dd,.diagram-stage .results dd{font-size:clamp(21px,5vw,25px)}
- .orbit+.results dt,.diagram-stage .results dt{font-size:14px;color:var(--mut)}
+ :is(.render-stage,.product) .results{position:static;background:none;border-radius:0;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:15px 0;border-bottom:1px solid var(--line)}
+ .orbit+.results div,.product .results div{padding:0;border:0;text-align:center;gap:2px}
+ .orbit+.results div+div,.product .results div+div{border-left:1px solid var(--line)}
+ .orbit+.results dd,.product .results dd{font-size:clamp(21px,5vw,25px)}
+ .orbit+.results dt,.product .results dt{font-size:14px;color:var(--mut)}
  .render-stage+.brief{margin-top:16px}
 }
 
@@ -213,55 +215,43 @@
 
 /* The assembled view and numbered frames share the same image space. */
 .how{display:block;margin:0;container:diagram / inline-size}
-.how h3{text-align:center;font-size:var(--section-size);margin:0 auto 16px}
+.how h3{margin:0}
 .diagram-art{position:relative;user-select:none;-webkit-user-select:none}
 .diagram-art .view{touch-action:pan-y pinch-zoom;width:100%;height:clamp(380px,57svh,580px);aspect-ratio:auto}
 .diagram-art .view img{-webkit-user-drag:none;pointer-events:none}
-.show-step .view{cursor:pointer}
-.diagram-art .overview{padding:30px 8% 94px}
-.diagram-art .hc{top:calc(50% - 32px);width:min(91cqw,calc((100cqh - 116px)*var(--r)));pointer-events:none}
-.how .steps{
- position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px)
-}
+.product{position:relative}
+.product .view{height:clamp(320px,46svh,460px);display:grid}
+.product .view img{width:100%;height:100%;min-height:0;object-fit:contain;box-sizing:border-box;padding:32px 8%}
+.product+.brief,.product+.chapter{margin-top:26px}
+.chapter[data-part-of],.product~.how{margin-top:var(--panel-gap)}
+.how .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.diagram-art .hc{top:50%;width:min(91cqw,calc((100cqh - 48px)*var(--r)));pointer-events:none}
 .how .step-reset{position:absolute;right:14px;top:14px}
-/* Leave room for the centered step controls when both metrics are overlaid. */
-@media(min-width:941px) and (max-width:1100px){
- .how[data-step="fixture"] .results{gap:10px;padding:12px;max-width:calc(50% - 165px)}
- .how[data-step="fixture"] .results div+div{padding-left:10px}
-}
+.how .step-reset path{display:none}
+.how .step-reset:not(.played) .play,.how .step-reset.played .again{display:inline}
 .how .step-caption{
  text-align:center;font-size:clamp(16px,2cqw,20px);font-weight:500;line-height:1.4;
  margin:0 auto;padding:0 8px;min-height:64px;display:grid;place-items:center
 }
-.how:not(.show-step) .step-caption{font-size:15px;color:var(--mut);font-weight:400}
-.how .steps::before{content:"How it works";padding:0 8px 0 16px;font-size:15px;font-weight:600;white-space:nowrap}
 @container diagram (min-width:741px){
  /* Keep the wide fixture pictures clear of the reset button. */
- .diagram-art .fxr{width:min(100cqw - 144px,calc((100cqh - 116px)*var(--r)))}
+ .diagram-art .fxr{width:min(100cqw - 144px,calc((100cqh - 48px)*var(--r)))}
 }
 @container diagram (max-width:740px){
  .diagram-art .view{height:auto;aspect-ratio:1.15}
  .how[data-step="button"] .view{aspect-ratio:.94}
- .diagram-art .overview{padding:6% 6% 74px}
- .diagram-art .hc{top:calc(50% - 30px);width:min(93cqw,calc((100cqh - 86px)*var(--r)))}
+ .diagram-art .hc{top:50%;width:min(93cqw,calc((100cqh - 28px)*var(--r)))}
  .how .step-reset{right:10px;top:10px}
- .how .steps{bottom:11px}
- /* The label doesn't fit beside five steps on a phone, so it sits under the picture. */
- .how .steps::before{content:none}
- .how:not(.show-step) .step-caption:before{content:"Tap a number to see how it works."}
 }
 @media(max-width:940px){
- /* Reserve the same space for the overview metrics and the step description. */
- .how .diagram-stage .results{padding:0;min-height:64px;align-items:center}
- .how:not(.show-step) .step-caption{min-height:34px}
- .how.show-step .step-caption{min-height:98px;padding:4px 0}
- .diagram-stage .results div:only-child{grid-column:1/-1}
- .how .diagram-stage .results{border-bottom:0}
+ .product .results{padding:0;min-height:64px;align-items:center}
+ .how .step-caption{min-height:76px;padding:4px 0}
+ .product .results div:only-child{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){
  @container diagram (max-width:740px){
   .how[data-step="button"] .view{aspect-ratio:.8}
-  .diagram-art .bp{top:calc(50% - 10px);width:min(93cqw,calc((100cqh - 140px)*var(--r)))}
+  .diagram-art .bp{top:50%;width:min(93cqw,calc((100cqh - 28px)*var(--r)))}
  }
 }
 @media(prefers-reduced-motion:no-preference){
