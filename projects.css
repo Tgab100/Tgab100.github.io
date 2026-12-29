@@ -75,11 +75,11 @@
 @media(min-width:941px){.orbit:is(.zoomed,.exploding,.placeholder,.panned)+.results{opacity:0}}
 .orbit .effects{display:flex;gap:6px;position:absolute;top:14px;left:14px;z-index:4}
 .part-layer,.part-layer svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
- .part-layer span{position:absolute;left:0;top:0;font:500 15px/1.25 var(--sans);color:var(--ink);white-space:nowrap;text-shadow:0 0 4px white,0 0 2px white}
-.part-layer path{stroke:#29263b;stroke-width:1;stroke-opacity:.62;fill:none;stroke-linecap:round}
-/* A light edge keeps the Smart Pot's label lines visible across its dark parts. */
-#p-smart-planter .part-layer svg{filter:drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff)}
-@media(max-width:700px){.orbit:not(.expanded) .part-layer .extra{display:none}.part-layer span{font-size:13px}.part-layer path{stroke-width:.85}}
+ .part-layer span{position:absolute;left:0;top:0;font:500 15px/1.25 var(--sans);color:var(--ink);white-space:nowrap;text-shadow:0 0 4px white,0 0 2px white,0 0 2px white}
+.part-layer path{stroke:#29263b;stroke-width:1;stroke-opacity:.6;fill:none;stroke-linejoin:round}
+.part-layer .edge{stroke:white;stroke-width:3;stroke-opacity:.55}
+.part-layer circle{fill:#29263b;stroke:white;stroke-width:1.25}
+@media(max-width:700px){.part-layer.narrow span{white-space:normal;width:max-content;max-width:76px;line-height:1.1}.part-layer span{font-size:13px}}
 @media(max-width:940px){
  .orbit .effects{left:8px;top:8px}
 }
@@ -117,14 +117,14 @@
 .orbit .effects{flex-wrap:wrap;max-width:calc(100% - 196px)}
 /* The reset sits at the outer end, so nothing beside it shifts when it appears. */
 .orbit:not(.moved) .orbit-reset,
-.orbit:not(.ready) :is(.orbit-reset,.glass),
-.orbit:not(.ready,.stills) .effects{display:none}
+.orbit:not(.ready,.landed) :is(.orbit-reset,.glass),
+.orbit:not(.ready,.stills,.landed) .effects{display:none}
 .drag-hint{
  position:absolute;right:24px;bottom:23px;pointer-events:none;
  color:var(--ink);font:500 15px/1.4 var(--sans);
  opacity:0;
 }
-.orbit.ready:not(.interacted) .drag-hint{opacity:.8}
+.orbit:is(.ready,.landed):not(.interacted) .drag-hint{opacity:.8}
 @media(max-width:940px){
  .orbit .effects,.orbit .orbit-tools{top:max(10px,env(safe-area-inset-top))}
  .orbit .orbit-tools{right:8px}

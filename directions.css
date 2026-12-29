@@ -1,0 +1,60 @@
+/* Opening a project: see directions.js */
+.actor{position:fixed;left:0;top:0;pointer-events:none;transform-origin:0 0;max-width:none}
+.actor{z-index:1}
+.actor img,.held img{position:absolute;inset:0;width:100%;height:100%;max-width:none;transition:none;visibility:visible!important}
+.actor-stage{position:fixed;z-index:1;overflow:hidden;pointer-events:none;border-radius:var(--panel-radius);
+ background:radial-gradient(71% 74% at var(--model-center,50% 45%),#fff 2%,var(--soft) 58%,var(--tint) 118%)}
+.orbit .held{position:absolute;inset:auto;pointer-events:none;z-index:1}
+.orbit .held img{opacity:1!important}
+.orbit .held img:first-child:not(:only-child){opacity:0!important}
+.orbit:has(.held)::after{display:none}
+/* Hidden without touching opacity, because the pictures fade whenever their opacity changes. */
+.in-flight{visibility:hidden!important}
+/* The model takes over from its picture in one frame. */
+.orbit.landed canvas{animation:none!important}
+
+/* Project as its own page */
+.all{visibility:hidden}
+.it.sheet{
+ position:fixed;inset:0;z-index:40;margin:0;overflow-y:auto;overscroll-behavior:contain;background:white;
+ padding:0 max(clamp(24px,5vw,76px),calc((100vw - 1392px)/2 + 76px)) calc(120px + env(safe-area-inset-bottom))
+}
+@media(max-width:700px){.it.sheet{padding-inline:19px}}
+/* While the page opens, the panel and product pass over the page's words, and under the stage's own labels. */
+.it.sheet.flying:not(.scrolled)>.ih{z-index:0}
+.lift{position:relative;z-index:2}
+.clear{background:none!important;border-color:transparent!important}
+.flying .orbit::after{display:none!important}
+.words{position:absolute;left:0;top:0}
+.words .ib{width:100%;height:100%;background:none!important}
+.it.sheet.under{z-index:38}
+.it.sheet .ib{overflow:visible}
+.it.sheet:is(:not(.flying),.scrolled)>.ih{background:linear-gradient(white 82%,#fff0)}
+.it.sheet>.ih{position:sticky;top:0;z-index:7;margin-inline:-19px}
+.it.sheet .ib[aria-expanded=true]{background:none;border-radius:0;padding:14px 19px 16px;filter:none}
+.it.sheet .ib[aria-expanded=true] .pm{width:44px;height:44px;background:white;border:1px solid var(--control-border)}
+.it.sheet .ib[aria-expanded=true] .pm::before,.it.sheet .ib[aria-expanded=true] .pm::after{background:var(--ink)}
+.it.sheet .ib[aria-expanded=true] .pm::before{transform:rotate(45deg)}
+.it.sheet .ib[aria-expanded=true] .pm::after{transform:rotate(-45deg)}
+.it.sheet .ipi{padding-top:6px}
+.dim{position:fixed;inset:0;z-index:39;background:#1c1924}
+.slot{pointer-events:none}
+
+/* More specific than the open look, because it sits inside an open project. */
+.next{margin-top:clamp(28px,4vw,56px)}
+.next p{margin:0 0 14px;font-weight:600;font-size:var(--section-size);letter-spacing:-.04em}
+.it.sheet .next .ih{position:static;margin:0}
+.it.sheet .ipi{padding-bottom:0}
+
+/* A closed card shows an arrow, because it opens a page. */
+.acc .ib[aria-expanded=false] .pm::before{width:18px;height:2px;margin:-1px 0 0 -9px;transform:none}
+.acc .ib[aria-expanded=false] .pm::after{
+ width:9px;height:9px;margin:-4.5px 0 0 -1px;background:none;border:solid var(--ink);border-width:2px 2px 0 0;border-radius:1px;transform:rotate(45deg)}
+
+.acc .ib .pm::before,.acc .ib .pm::after{transition:none}
+
+/* An experience entry opening */
+.xp li.xd{position:relative}
+.row-cover{position:absolute;left:0;right:0;background:white;pointer-events:none}
+.row-cover::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:12px;background:linear-gradient(#fff0,#fff)}
+.xd details .pm::before,.xd details .pm::after{transition:transform var(--row,.3s) var(--row-ease,ease)}
