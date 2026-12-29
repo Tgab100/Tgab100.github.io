@@ -168,7 +168,7 @@ function makeCallouts(root,engine,labels,area){
         // the line on screen when a style rule fades it, so it is set here and taken out when it reaches zero.)
         n.alpha=fresh?1:Math.max(0,Math.min(1,n.alpha+(away?-step:step)));
         if(n.alpha<1)moving=true;
-        n.text.style.visibility=n.alpha?'':'hidden';n.group.setAttribute('visibility',n.alpha?'visible':'hidden');
+        n.text.style.visibility=n.alpha?'':'hidden';n.group.setAttribute('visibility',n.alpha?'inherit':'hidden');
         n.text.style.setProperty('--a',n.alpha.toFixed(2));n.group.setAttribute('opacity',n.alpha.toFixed(2));
         if(fresh){n.text.style.setProperty('--i',order);n.group.style.setProperty('--i',order++)}
         const x=rows?n.y-n.width/2:n.shown<0?edge:w-edge-n.width,y=rows?(n.shown<0?first:end):n.y;
@@ -433,7 +433,7 @@ function setup(root) {
   root.standIn=standIn;
   const observer=new IntersectionObserver(entries=>{
     // A deep link can reveal and scroll to a hidden panel in one frame.
-    visible=entries[entries.length-1].isIntersecting;
+    visible=entries[entries.length-1].isIntersecting&&!root.closest('[hidden]');
     if(visible)init();
     engine?.active(visible);
     request();
@@ -508,6 +508,40 @@ function setup(root) {
   let returnY=0,trip=null;
   // Full screen: the colored stage grows out of its place in the page while the model, drawn at full
   // size from the first frame, travels from where it was. Closing is the same way back.
+  // On a wide screen the project's numbers stand on the stage. A copy fades out over the growing stage and
+  // back in over the shrinking one, so they don't blink away and arrive late.
+  function numbers(open){
+    const real=root._marker?.nextElementSibling;
+    if(!real?.matches('.results')||getComputedStyle(real).position!=='absolute'||root.matches('.exploding,.zoomed,.panned'))return;
+    let copy=root.querySelector('.numbers-flight');
+    if(!copy){
+      const at=real.getBoundingClientRect();
+      copy=document.createElement('div');copy.className='render-stage numbers-flight';copy.setAttribute('aria-hidden','true');
+      copy.style.cssText='position:fixed;margin:0;padding:0;border:0;z-index:3;pointer-events:none;left:'+at.left+'px;top:'+at.top+'px;width:'+at.width+'px;height:'+at.height+'px;opacity:'+(open?1:0);
+      copy.append(real.cloneNode(true));copy.firstChild.style.cssText='position:absolute;inset:0;opacity:1;transition:none';
+      root.append(copy);
+    }
+    const now=getComputedStyle(copy).opacity;
+    copy.getAnimations().forEach(a=>a.cancel());
+    const fade=copy.animate([{opacity:now},{opacity:open?0:1}],{duration:open?150:200,delay:open?0:180,easing:'linear',fill:'both'});
+    if(open)fade.finished.then(()=>copy.remove(),()=>{});
+  }
+  // The part names are set out anew for the other size, so the old set fades as it leaves and the new set
+  // fades in as the model arrives.
+  let nameFade=null,oldNames=null;
+  function names(open,x,y,k,box){
+    const layer=root.querySelector('.part-layer');
+    if(!layer)return;
+    const now=getComputedStyle(layer).opacity;
+    nameFade?.cancel();
+    nameFade=layer.animate([{opacity:open&&oldNames?0:now},{opacity:open?1:0}],{duration:open?200:120,delay:open?200:0,easing:'linear',fill:'both'});
+    const old=oldNames;oldNames=null;
+    if(!open||!old)return;
+    old.style.cssText='position:absolute;right:auto;bottom:auto;left:0;top:0;width:'+inlineRoom.w+'px;height:'+inlineRoom.h+'px;transform-origin:0 0;pointer-events:none';
+    root.append(old);
+    old.animate([{transform:'translate('+(box.left+1)+'px,'+(box.top+1)+'px)'},{transform:'translate('+(box.left+1-x)/k+'px,'+(box.top+1-y)/k+'px) scale('+1/k+')'}],{duration:460,easing:Motion.SLIDE,fill:'both'});
+    old.animate([{opacity:1},{opacity:0}],{duration:140,easing:'linear',fill:'both'}).finished.then(()=>old.remove(),()=>old.remove());
+  }
   function voyage(open,done){
     const from=trip;
     const read=el=>{const s=getComputedStyle(el);return {transform:s.transform,...(el===from?.stage?{borderRadius:s.borderRadius}:{})}};
@@ -515,7 +549,7 @@ function setup(root) {
     from?.list.forEach(([,a])=>a.cancel());
     const box=root._marker.getBoundingClientRect(),W=root.clientWidth,H=root.clientHeight;
     const still=Motion.off('view')||!engine||!lastFrame||!inlineRoom||Math.abs(box.width-2-inlineRoom.w)>1||Math.abs(box.height-2-inlineRoom.h)>1;
-    if(still){if(!open){takeOver();lookFrom(homeView());handled=false}finishTrip();return done()}
+    if(still){oldNames=null;if(!open){takeOver();lookFrom(homeView());handled=false}finishTrip();return done()}
     // Coming back, the model turns to its starting view on the way, so the page is as it was left.
     const now3d={yaw,pitch,zoom,panX,panY};
     if(!open)lookFrom(homeView());
@@ -539,6 +573,7 @@ function setup(root) {
       if(r.width)pieces.push([el,{transform:'translate('+(box.left+at.x-r.left)+'px,'+(box.top+at.y-r.top)+'px)'},{transform:'none'}]);
     }
     const ms=open?460:380;
+    numbers(open);names(open,x,y,k,box);
     Motion.busy(ms);
     const list=pieces.map(([el,a,b])=>[el,el.animate([now?.get(el)||(open?a:b),open?b:a],{duration:ms,easing:Motion.SLIDE,fill:'both'})]);
     const mine=trip={stage,list};
@@ -570,6 +605,7 @@ function setup(root) {
     returnY=window.scrollY;
     document.documentElement.style.overflowAnchor='none';
     const at=root.getBoundingClientRect();
+    oldNames=root.querySelector('.part-layer:not([hidden],.off)')?.cloneNode(true);oldNames?.classList.remove('arriving');
     inlineRoom=null;
     inlineRoom=room(canvas.clientWidth,canvas.clientHeight);
     root._places=(getComputedStyle(controls).display==='contents'?[...tools.children,...effects.children]:[controls]).map(el=>{const r=el.getBoundingClientRect();return [el,{x:r.left-at.left,y:r.top-at.top}]});
@@ -605,6 +641,8 @@ function setup(root) {
     root.removeAttribute('role');
     root.removeAttribute('aria-modal');
     root.removeAttribute('aria-label');
+    const copy=root.querySelector('.numbers-flight'),real=root._marker.nextElementSibling;
+    if(copy){real.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{real.style.transition=''}));copy.remove()}
     root._marker.replaceWith(root);
     root._marker=null;inlineRoom=null;
     root.style.removeProperty('--tint');root.style.removeProperty('--soft');
@@ -613,6 +651,10 @@ function setup(root) {
     document.documentElement.style.overflowAnchor='';
     expand.focus({preventScroll:true});
     redraw();
+    if(nameFade){
+      const layer=root.querySelector('.part-layer');nameFade.cancel();nameFade=null;
+      layer?.animate([{opacity:0},{opacity:1}],{duration:200,delay:60,easing:'linear',fill:'backwards'});
+    }
   }
   expand.addEventListener('click',()=>setExpanded(expand.getAttribute('aria-expanded')!=='true'));
   document.addEventListener('keydown',e=>{

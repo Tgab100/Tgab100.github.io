@@ -10,7 +10,7 @@
 @keyframes appear{from{opacity:0}}
 
 /* Colour answers a pointer. Controls never grow, lift or tilt. */
-:is(.nav a,.nav .brand::before,.all,.btn,.maker,.try-demo,.choices button,.effects button,.steps button,.step-reset,
+:is(.nav a,.nav .brand svg,.all,.btn,.maker,.try-demo,.choices button,.effects button,.steps button,.step-reset,
  .orbit-tools button,.orbit-reset,.pm,.xd summary,.builds button){
  transition:color var(--fast),background-color var(--fast),border-color var(--fast),opacity var(--fast)
 }
@@ -40,7 +40,6 @@
 .how .view>.hc{opacity:1;visibility:hidden}
 .how .view>.hc.on,.how .view>.hc.near{visibility:visible}
 .how .view{touch-action:pan-y}
-.how .step-reset:not([hidden]){animation:appear var(--base) var(--enter)}
 
 /* 3D viewer */
 .orbit.ready canvas{animation:appear var(--base) var(--enter)}
@@ -69,11 +68,11 @@
 .build-leaving{position:absolute;left:0;right:0;visibility:hidden;pointer-events:none;z-index:3}
 .build-leaving .orbit{visibility:visible;background:none;border-color:transparent}
 .build-leaving .orbit::before,.build-leaving .orbit::after{display:none!important}
-.build-leaving .orbit>:not(.orbit-surface){visibility:hidden!important}
+.build-leaving .orbit>:not(.orbit-surface,.part-layer){visibility:hidden!important}
 
 /* Enlarged photo: the picture itself travels; only the backdrop fades. */
-.lb-x{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:1;transition:visibility 0s .3s}
-.lb-x.on{transition:none}
+.lb-x{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:1}
+.lb-x.going{visibility:visible;pointer-events:none}
 .lb-x::before{content:"";position:absolute;inset:0;z-index:-1;background:#100e17;opacity:0;transition:opacity .3s linear}
 .lb-x.on::before{opacity:.97}
 .lb-x :is(p,button){opacity:0;transition:opacity .15s linear}
@@ -85,10 +84,11 @@
  .how .bp.play .w2{animation:pressed 2s both}
  .how .bp.play .p2{animation:pressed-label 2s both}
  .how .bp.play .p1{animation:released 2s both}
- @keyframes pressed{0%,25%{opacity:0;animation-timing-function:var(--glide)}37%,100%{opacity:1}}
+ /* --was is how much of each was showing when it was tapped, so playing it again starts from what is on screen. */
+ @keyframes pressed{0%{opacity:var(--was,0);animation-timing-function:linear}8%,25%{opacity:0;animation-timing-function:var(--glide)}37%,100%{opacity:1}}
  /* The words share one spot, so one goes before the other comes. */
- @keyframes released{0%,25%{opacity:1}30%,100%{opacity:0}}
- @keyframes pressed-label{0%,31%{opacity:0}37%,100%{opacity:1}}
+ @keyframes released{0%{opacity:var(--was,1);animation-timing-function:linear}5%{opacity:var(--was,1)}10%,25%{opacity:1}30%,100%{opacity:0}}
+ @keyframes pressed-label{0%{opacity:var(--was,0);animation-timing-function:linear}5%,31%{opacity:0}37%,100%{opacity:1}}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
