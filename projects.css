@@ -29,7 +29,8 @@
 .more{margin:26px 0 0}
 .others{margin-top:var(--panel-gap);scroll-margin-top:90px}
 .others h2{margin:0 0 18px;font:600 var(--section-size)/1.1 var(--sans);letter-spacing:var(--track)}
-.other strong{margin:10px 0 0;font-size:var(--caption-size);font-weight:500;letter-spacing:0;line-height:1.35}
+.other strong{font-size:var(--caption-size);font-weight:600;color:var(--ink);letter-spacing:0;line-height:1.35}
+.other small{font-size:var(--caption-size);line-height:1.35}
 .other{margin-top:0}
 /* Every card is the same size; pictures, titles and captions share rows across the grid */
 .other{row-gap:0}
