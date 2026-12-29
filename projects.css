@@ -28,7 +28,11 @@
 .compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:22px}
 .compare-grid button{display:grid;background:white;border:0;border-radius:var(--inner-radius);padding:clamp(18px,2.1vw,30px);color:var(--ink);text-align:left;font:inherit;transition:transform .25s,box-shadow .25s}
 @media(hover:hover){.compare-grid button:hover{transform:translateY(-3px);box-shadow:0 10px 25px #3822a51a}}
-.compare-grid img{width:100%;height:clamp(116px,13vw,202px);object-fit:contain;margin:8px 0}
+/* The three drones share one scale. Widths follow the motor spacing in the models:
+   the 5-inch picture is 82% and the Skyhopper picture 89% of the Falcon's width. */
+.compare-grid img{width:100%;height:auto;aspect-ratio:1735/1281;object-fit:contain;margin:4px 0 8px}
+.compare-grid [data-build=five-inch] img{padding-inline:8.9%}
+.compare-grid [data-build=skyhopper] img{padding-inline:5.35%}
 .compare-grid strong{font-size:clamp(20px,2.1vw,30px);letter-spacing:var(--track);color:var(--ink);font-weight:600}
 .compare-grid span{color:var(--mut)}
 .compare-grid strong svg{width:.72em;height:.72em;margin-left:.08em}
@@ -69,7 +73,7 @@
  .comparison{padding:16px}
  .compare-grid{grid-template-columns:1fr;margin-top:14px}
  .compare-grid button{grid-template-columns:37% 1fr;column-gap:14px;align-items:center;padding:12px}
- .compare-grid img{grid-row:1/5;margin:0;height:96px}
+ .compare-grid img{grid-row:1/5;margin:0}
  .compare-grid strong~span{padding-top:4px;margin-top:4px}
  .other strong{font-size:17px}
 }
