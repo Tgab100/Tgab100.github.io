@@ -79,9 +79,8 @@
 [hidden]{display:none!important}
 .effects button{display:inline-grid;place-items:center;cursor:pointer;background:white;color:var(--ink);font:600 var(--control-size)/1.25 var(--sans);border:1px solid var(--control-border);border-radius:99px;min-width:var(--tap-size);height:var(--tap-size);padding:0 14px}
 @media(hover:hover){.effects button:hover{border-color:var(--blue);color:var(--blue)}}
-.effects button[aria-pressed=true],
-.effects .explode{background:var(--blue);color:white;border-color:var(--blue)}
-@media(hover:hover){.effects .explode:hover{background:var(--ink);border-color:var(--ink);color:white}}
+/* Lit, near-black, while the tool is on. */
+.effects button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
 .how .bp .pl{font-weight:600;color:var(--ink)}
 .how .bp .pl{padding:3px 8px}
 .brief .maker{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--button-size);padding:12px 22px;background:var(--blue);color:white;text-decoration:none;font:600 var(--caption-size)/1.3 var(--sans);border-radius:99px;flex:none}
@@ -92,7 +91,9 @@
 .comparison{padding:clamp(18px,2.6vw,34px)}
 /* Assembly overlays stay in the viewer when it expands. */
 .orbit button[hidden]{display:none}
-.orbit .orbit-surface{touch-action:none}
+/* A finger moving up or down scrolls the page; sideways turns the model. */
+.orbit .orbit-surface{touch-action:pan-y}
+.orbit.expanded .orbit-surface{touch-action:none}
 :is(.render-stage,.diagram-stage) .results{position:absolute;bottom:18px;left:18px;gap:18px;background:#fffffff5;padding:13px 17px;border-radius:var(--inner-radius);box-shadow:0 2px 12px #201d2610;pointer-events:none}
 :is(.render-stage,.diagram-stage) .results div{border:0;gap:1px;padding:0}
 :is(.render-stage,.diagram-stage) .results div+div{border-left:1px solid var(--line);padding-left:17px}
@@ -214,9 +215,9 @@
  .orbit-controls .glass{order:5}
  .orbit .orbit-controls .explode{
   order:6;min-width:95px;padding:0 10px;margin-left:4px;font-size:14px;
-  background:var(--blue);color:white;box-shadow:0 3px 10px #3a1f9c28
+  background:#f0eff3;color:var(--ink)
  }
- .orbit-controls button[aria-pressed=true]{box-shadow:0 3px 10px #3a1f9c28}
+ .orbit .orbit-controls .explode[aria-pressed=true]{background:var(--ink);color:white}
  .orbit .drag-hint{inset:calc(var(--tool-top) + 6px) auto auto 16px;max-width:calc(100% - 130px)}
  .orbit .view-guide{right:var(--dock-right);top:var(--tool-top);max-height:calc(100% - var(--tool-top) - var(--dock-bottom) - 62px)}
  .orbit.stills img{padding:14px 0 calc(58px + var(--dock-bottom))}

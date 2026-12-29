@@ -136,6 +136,8 @@ function setup(root) {
     if(b===glass)applyGlass(true);
     request();
   });
+  // One label; the button lights up while the model is apart.
+  explode.setAttribute('aria-pressed','false');
   explode.onclick=toggle;
 
   const tools=root.querySelector('.orbit-tools');
@@ -305,7 +307,7 @@ function setup(root) {
   });
   function toggle(){
     target=1-target;
-    explode.textContent=target?'Assemble':'Explode';
+    explode.setAttribute('aria-pressed',String(!!target));
     showGuide(false);
     surface.setAttribute('aria-pressed',String(!!target));
     if(fallback)showPoster();
@@ -428,7 +430,10 @@ function setup(root) {
       changed();
       return;
     }
+    // In the page a finger turns the model sideways only, so up and down can scroll. Full screen turns freely.
+    const flat=e.pointerType==='touch'&&!root.classList.contains('expanded');
     const x=e.clientX-gesture.x,y=e.clientY-gesture.y;
+    if(flat&&!gesture.drag&&Math.abs(y)>=Math.abs(x))return;
     if(!gesture.drag && Math.hypot(x,y)<(e.pointerType==='mouse'?5:9))return;
     gesture.drag=true;
     if(fallback)return;
@@ -437,7 +442,7 @@ function setup(root) {
     }else{
       const speed=Math.PI/Math.max(170,w*.58);
       yaw=gesture.yaw-x*speed;
-      pitch=clamp(gesture.pitch+y*speed,-Math.PI/2,Math.PI/2);
+      pitch=flat?gesture.pitch:clamp(gesture.pitch+y*speed,-Math.PI/2,Math.PI/2);
       const now=performance.now();
       trail=trail.filter(p=>now-p.t<80);
       trail.push({t:now,yaw,pitch});
@@ -499,7 +504,7 @@ function updateControls(touch){
   document.documentElement.toggleAttribute('data-touch',touch);
   const instructions=touch
     ? '<div><b>Tap the model</b> to explode or reassemble.</div>'+
-      '<div><b>Rotate</b> by dragging with one finger.</div>'+
+      '<div><b>Rotate</b> by dragging sideways. Full screen turns it any way.</div>'+
       '<div><b>Pan</b> by dragging with two fingers.</div>'+
       '<div><b>Zoom</b> by pinching or spreading two fingers.</div>'
     : '<div><b>Click the model</b> to explode or reassemble.</div>'+
@@ -514,7 +519,7 @@ function updateControls(touch){
       (shell&&'<div class="dock-guide">'+shell+'</div>');
   }
   for(const hint of document.querySelectorAll('.drag-hint')){
-    hint.textContent=touch?'Drag with one finger to rotate':'Drag to rotate';
+    hint.textContent=touch?'Drag sideways to rotate':'Drag to rotate';
   }
 }
 updateControls(coarse.matches);
