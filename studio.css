@@ -126,11 +126,15 @@ h2,h3{font-weight:600}
 .other figcaption{color:var(--mut)}
 
 /* About */
-#about{background:none;padding-block:clamp(80px,9vw,144px)}
-.about{grid-template-columns:minmax(0,1fr) clamp(260px,27vw,400px);gap:clamp(40px,7vw,120px);align-items:end}
-.about .me{order:2;aspect-ratio:1/1.24;border-radius:28px;background:linear-gradient(165deg,#0c62b4,#17a3b3 52%,#4fe3b4)}
-.about .me{position:relative;overflow:hidden}
-.about .me img{position:absolute;left:50%;bottom:0;width:122%;max-width:none;height:auto;margin:0;transform:translateX(-50%)}
+#about{background:none;padding-block:clamp(80px,9vw,144px);overflow-x:clip}
+.about{grid-template-columns:minmax(0,1fr) clamp(270px,36vw,460px);gap:clamp(24px,3vw,56px);align-items:end}
+/* No frame: a wide, low light on the wall behind, and the page's black rising over both at the bottom */
+.about .me{order:2;position:relative;aspect-ratio:1;border-radius:0;background:none;overflow:visible}
+.about .me::before,.about .me::after{content:"";position:absolute;inset:-22% -34% 0;pointer-events:none}
+.about .me::before{background:radial-gradient(50% 58% at 50% 58%,#1d5f86a6,#1c5b82a0 22%,#1a527a85 40%,#1745685c 58%,#13375233 74%,#0f253714 88%,transparent)}
+.about .me::after{inset:58% -34% -1px;background:linear-gradient(transparent,rgb(var(--sheet)/.12) 22%,rgb(var(--sheet)/.42) 46%,rgb(var(--sheet)/.78) 70%,rgb(var(--sheet)/.95) 86%,rgb(var(--sheet)) 97%)}
+.about .me img{position:absolute;left:0;bottom:0;width:100%;max-width:none;height:auto;margin:0}
+.about .bio{position:relative;z-index:1}
 .quote{margin:0;max-width:21em;font-size:var(--lead);font-weight:500;line-height:1.04;letter-spacing:-.045em;color:#fff}
 .quote i{font-style:normal}
 
@@ -316,9 +320,8 @@ h2,h3{font-weight:600}
  .ib[data-p=drones]{--t:5%;--r:-5%;--b:41%;--l:-5%}
  .other{grid-template-columns:1fr 1fr;gap:0 12px}
  .other strong{font-size:17px}
- .about{grid-template-columns:1fr;gap:32px}
- .about .me{order:0;width:100%;max-width:none;aspect-ratio:1/1.02}
- .about .me img{width:108%}
+ .about{grid-template-columns:1fr;gap:12px}
+ .about .me{order:0;width:100%;max-width:none}
  .cols{grid-template-columns:1fr}
  .xd summary,.xd summary:hover{grid-template-columns:minmax(0,1fr) 48px;gap:4px 14px;padding:15px 0}
  .xd summary>div{grid-template-columns:1fr;grid-area:1/1}
