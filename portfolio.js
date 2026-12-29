@@ -5,7 +5,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('c
 const jumpTop = document.querySelector('.jump-top');
 function syncJumpTop() {
   const hide = window.scrollY < Math.min(500, innerHeight * .65);
-  if (jumpTop.hidden !== hide) jumpTop.hidden = hide;
+  jumpTop.classList.toggle('off', hide);
 }
 window.addEventListener('scroll', syncJumpTop, {passive: true});
 window.addEventListener('resize', syncJumpTop);
