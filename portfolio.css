@@ -45,11 +45,17 @@ button,a{-webkit-tap-highlight-color:transparent}
 .proj h2{font-size:clamp(46px,5.5vw,78px);letter-spacing:-.055em;font-weight:600;line-height:1}
 .acc,.it{border:0}
 .it{margin-bottom:var(--gap)}
-#drones{--tint:#9680ff;--soft:#e3dcff}
-#syringe-pumps{--tint:#ff955c;--soft:#ffdebd}
-#smart-planter{--tint:#d2eb64;--soft:#eef7ba}
-#assembly-fixture{--tint:#83d5fd;--soft:#d1f3ff}
-#other-projects{--tint:#ff9abf;--soft:#ffe4e7}
+/* Softened so the product has the most contrast on the panel. .keep-colors is the preview switch for the live ones. */
+#drones{--tint:#b6a6ff;--soft:#ebe6ff}
+#syringe-pumps{--tint:#ffb58d;--soft:#ffe8d1}
+#smart-planter{--tint:#dff193;--soft:#f3facf}
+#assembly-fixture{--tint:#a8e2fe;--soft:#dff7ff}
+#other-projects{--tint:#ffb8d2;--soft:#ffecee}
+.keep-colors #drones{--tint:#9680ff;--soft:#e3dcff}
+.keep-colors #syringe-pumps{--tint:#ff955c;--soft:#ffdebd}
+.keep-colors #smart-planter{--tint:#d2eb64;--soft:#eef7ba}
+.keep-colors #assembly-fixture{--tint:#83d5fd;--soft:#d1f3ff}
+.keep-colors #other-projects{--tint:#ff9abf;--soft:#ffe4e7}
 .ib{position:relative;isolation:isolate;overflow:hidden;--model-center:68% 50%;border-radius:var(--panel-radius);padding:24px clamp(26px,4vw,60px);grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 56px;grid-template-rows:1fr auto auto 1fr;column-gap:22px;row-gap:10px;min-height:clamp(200px,18vw,268px)}
 /* Center the category and title together, including single-line titles. */
 @media(min-width:701px){
