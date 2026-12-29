@@ -29,7 +29,7 @@
 .more{margin:26px 0 0}
 .others{margin-top:var(--panel-gap);scroll-margin-top:90px}
 .others h2{margin:0 0 18px;font:600 var(--section-size)/1.1 var(--sans);letter-spacing:var(--track)}
-.other strong{margin:10px 0 0;font-size:var(--caption-size);font-weight:500;letter-spacing:0;line-height:1.35}
+.other strong{margin:10px 0 0;font-size:var(--caption-size);font-weight:600;letter-spacing:0;line-height:1.35}
 .other{margin-top:0}
 /* Every card is the same size; pictures, titles and captions share rows across the grid */
 .other{row-gap:0}
@@ -79,7 +79,7 @@
 .part-layer path{stroke:#29263b;stroke-width:1;stroke-opacity:.62;fill:none;stroke-linecap:round}
 /* A light edge keeps the Smart Pot's label lines visible across its dark parts. */
 #p-smart-planter .part-layer svg{filter:drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff)}
-@media(max-width:700px){.orbit:not(.expanded) .part-layer .extra{display:none}.part-layer span{font-size:13px}.part-layer path{stroke-width:.85}}
+@media(max-width:700px){.part-layer span{font-size:13px}.part-layer path{stroke-width:.85}}
 @media(max-width:940px){
  .orbit .effects{left:8px;top:8px}
 }

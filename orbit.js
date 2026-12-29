@@ -63,16 +63,12 @@ function makeCallouts(root,engine,labels){
   const svg=document.createElementNS(ns,'svg');
   svg.setAttribute('aria-hidden','true');
   layer.append(svg);
-  // On a phone only these names fit. Full screen shows them all.
-  const main=root.dataset.names?.split(', ')||labels.map(row=>row.text);
   const byName=new Map(engine.parts.map(p=>[p.n,p]));
   const annotations=labels.map(row=>{
     const text=document.createElement('span');
     text.textContent=row.text;
-    text.className=main.includes(row.text)?'':'extra';
     layer.append(text);
     const line=document.createElementNS(ns,'path');
-    line.setAttribute('class',text.className);
     svg.append(line);
     const part=byName.get(row.part),anchor=row.anchor||part.center;
     return {part,anchor,point:anchor.map((v,k)=>v+row.offset[k]),text,line};
