@@ -249,6 +249,7 @@ function setup(root) {
     root.classList.toggle('exploding',engine.amount>0);
     root.classList.toggle('zoomed',zoom>1.01);
     root.classList.toggle('panned',!!(panX||panY));
+    root.classList.toggle('moved',zoom!==1||!!(panX||panY)||Math.cos(yaw-start[0]*radians)<.9999||Math.abs(pitch-start[1]*radians)>.01);
     root.classList.add('ready');
   }
   function showPoster(){

@@ -131,6 +131,7 @@
 .orbit .effects{flex-wrap:wrap;max-width:calc(100% - 196px)}
 .orbit-tools .gesture-help{font:600 18px/1 var(--sans)}
 .orbit:not(.ready) :is(.gesture-help,.orbit-reset,.glass),
+.orbit:not(.moved) .orbit-reset,
 .orbit:not(.ready,.stills) .effects{display:none}
 .drag-hint{
  position:absolute;right:24px;bottom:23px;pointer-events:none;
