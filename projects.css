@@ -180,14 +180,14 @@
 
 
 .app-demo{
- display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;
- --model-center:74% 45%;
- height:440px;box-sizing:border-box;padding:0 clamp(26px,4vw,60px);overflow:clip;
+ display:grid;grid-template:100%/auto auto;justify-content:center;align-items:center;gap:clamp(48px,9vw,128px);
+ --model-center:60% 45%;
+ height:360px;box-sizing:border-box;padding:0 clamp(26px,4vw,60px);overflow:clip;
  border-radius:var(--panel-radius);margin-top:var(--panel-gap)
 }
 .app-intro h3{font-size:var(--section-size);letter-spacing:var(--track);line-height:1.1;margin:0 0 20px}
 .app-still{
- display:block;box-sizing:content-box;width:312px;max-width:calc(100% - 10px);height:auto;margin:36px auto 0;align-self:start;
+ display:block;box-sizing:content-box;width:312px;max-width:calc(100% - 10px);height:auto;margin:36px 0 0;align-self:start;
  border:5px solid white;border-radius:28px;background:white;box-shadow:0 18px 40px #38400330,0 0 0 1px #d8d8de
 }
 @media(max-width:760px){
