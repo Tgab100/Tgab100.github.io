@@ -9,7 +9,7 @@
 .orbit .held img:first-child:not(:only-child){opacity:0!important}
 .orbit:has(.held)::after{display:none}
 /* Hidden without touching opacity, because the pictures fade whenever their opacity changes. */
-.in-flight{visibility:hidden!important}
+.in-flight,.covered,.covered *{visibility:hidden!important}
 /* The model takes over from its picture in one frame. */
 .orbit.landed canvas{animation:none!important}
 

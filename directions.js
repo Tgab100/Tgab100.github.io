@@ -198,7 +198,7 @@ function finishClose(p){
   p.flight?.forEach(a=>a.cancel());
   item.classList.remove('sheet','flying','under','scrolled');
   item.style.clipPath='';item.onscroll=null;
-  item.querySelectorAll('.in-flight,.clear,.lift').forEach(el=>el.classList.remove('in-flight','clear','lift'));
+  item.querySelectorAll('.in-flight,.clear,.lift,.covered').forEach(el=>el.classList.remove('in-flight','clear','lift','covered'));
   item.querySelectorAll('.held,.next').forEach(el=>el.remove());
   item.querySelectorAll('.orbit').forEach(el=>el.rest?.());
   state(item,false);
@@ -274,6 +274,8 @@ function travel(open){
     // Safari shows the first frame before a delayed fade takes hold.
     if(open){el.style.opacity=0;requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.opacity=''})))}
   }
+  // Once the panel covers it, the page's own stage is taken away, so it can't show beside the panel.
+  const covered=open?-1:away?.74:target.box?-1:target.rest?.72:.6;
   flight.push(drive(bg,ms,at=>{
     const t=open?at:1-at,q=mix(card,stage,t),c=mix(card,full,t);
     for(const [k,name] of [['x','left'],['y','top'],['w','width'],['h','height']])bg.style[name]=q[k]+'px';
@@ -289,6 +291,7 @@ function travel(open){
     // Inside, it stays until the card has closed, so no sliver of the page shows beside the panel.
     const stay=Math.min(1,(1-t)*6);
     inner.forEach((el,k)=>k<2?place(el,stay,0,k?c.y+c.h-EDGE:c.y):place(el,stay,k<3?c.x:c.x+c.w-EDGE,0));
+    if(target.stage)target.stage.classList.toggle('covered',t<covered);
     fly(t);
   }));
   // The picture underneath is decoded by the time the travelling one lets go.
@@ -420,7 +423,11 @@ addEventListener('keydown',e=>{
 });
 
 addEventListener('DOMContentLoaded',()=>{
-  for(const img of document.querySelectorAll('.ib .th'))img.complete&&img.naturalWidth?sprite(img):img.addEventListener('load',()=>sprite(img),{once:true});
+  for(const img of document.querySelectorAll('.ib .th')){
+    // Again each time the card changes its picture, such as another drone picked on it.
+    img.addEventListener('load',()=>sprite(img));
+    if(img.complete&&img.naturalWidth)sprite(img);
+  }
 });
 return {project,row,link};
 })();
