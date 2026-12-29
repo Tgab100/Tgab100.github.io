@@ -139,22 +139,15 @@ function setup(root) {
   explode.onclick=toggle;
 
   const tools=root.querySelector('.orbit-tools');
-  const help=document.createElement('button');
-  help.type='button';
-  help.className='gesture-help';
-  help.innerHTML=icon('<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 1.7M12 17h.01"/>')+'<span>?</span>';
-  help.title='Viewer controls';
-  help.setAttribute('aria-label',help.title);
-  help.setAttribute('aria-expanded','false');
   tools.prepend(reset);
-  tools.append(help);
-  const guide=document.createElement('div');
-  guide.className='view-guide';
-  guide.id=root.id+'-guide';
-  guide.hidden=true;
-  help.setAttribute('aria-controls',guide.id);
+  // Said by screen readers, because these keys have no button.
+  const keys=document.createElement('span');
+  keys.className='spoken';
+  keys.id=root.id+'-keys';
+  keys.textContent='Arrow keys rotate. Plus and minus zoom. Home resets.';
   const hint=document.createElement('span');
   hint.className='drag-hint';
+  hint.textContent='Drag to rotate';
   hint.setAttribute('aria-hidden','true');
   const controls=document.createElement('div');
   controls.className='orbit-controls';
@@ -162,7 +155,7 @@ function setup(root) {
   const status=document.createElement('span');
   status.className='dock-status';
   status.setAttribute('role','status');
-  root.append(controls,guide,hint,status);
+  root.append(controls,keys,hint,status);
   let statusTimer;
   function announce(message){
     if(!controls.offsetHeight)return;
@@ -170,27 +163,9 @@ function setup(root) {
     status.textContent=message;
     statusTimer=setTimeout(()=>status.textContent='',1200);
   }
-  function showGuide(show){
-    guide.hidden=!show;
-    help.setAttribute('aria-expanded',show);
-  }
-  help.onclick=()=>showGuide(guide.hidden);
   function dismissHint(){root.classList.add('interacted')}
   root.addEventListener('pointerdown',dismissHint,{once:true});
   root.addEventListener('click',dismissHint,{once:true});
-  document.addEventListener('pointerdown',e=>{
-    if(!guide.hidden&&!help.contains(e.target)&&!guide.contains(e.target))showGuide(false);
-  });
-  root.addEventListener('focusout',e=>{
-    if(!guide.hidden&&!help.contains(e.relatedTarget)&&!guide.contains(e.relatedTarget))showGuide(false);
-  });
-  root.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!guide.hidden){
-      showGuide(false);e.stopPropagation();help.focus({preventScroll:true});
-    }
-  });
-
-
   // Pan is stored as fractions of the viewport so expansion and resize keep the framing.
   let panX=0,panY=0;
   function translate(x,y){
@@ -284,7 +259,7 @@ function setup(root) {
       final=fallback=false;
       root.classList.remove('stills');
       reset.hidden=false;
-      surface.setAttribute('aria-describedby',guide.id);
+      surface.setAttribute('aria-describedby',keys.id);
       request();
     }catch(error){
       console.warn('Using assembly stills',error);
@@ -508,25 +483,6 @@ function updateControls(touch){
   if(touch===usingTouch)return;
   usingTouch=touch;
   document.documentElement.toggleAttribute('data-touch',touch);
-  const instructions=touch
-    ? '<div><b>Tap the model</b> to explode or reassemble.</div>'+
-      '<div><b>Rotate</b> by dragging with one finger.</div>'+
-      '<div><b>Pan</b> by dragging with two fingers.</div>'+
-      '<div><b>Zoom</b> by pinching or spreading two fingers.</div>'
-    : '<div><b>Click the model</b> to explode or reassemble.</div>'+
-      '<div><b>Rotate</b> by dragging or using the arrow keys.</div>'+
-      '<div><b>Pan</b> with Ctrl + drag or Ctrl + arrows.</div>'+
-      '<div><b>Zoom</b> with Ctrl + scroll or the − / + keys.</div>'+
-      '<div><b>Reset</b> with the Home key.</div>';
-  for(const guide of document.querySelectorAll('.view-guide')){
-    const shell=guide.parentElement.querySelector('.glass') ?
-      '<div>Use the <b>Transparent</b> cube to see through the shell.</div>' : '';
-    guide.innerHTML='<strong>Viewer controls</strong>'+instructions+
-      (shell&&'<div class="dock-guide">'+shell+'</div>');
-  }
-  for(const hint of document.querySelectorAll('.drag-hint')){
-    hint.textContent=touch?'Drag with one finger to rotate':'Drag to rotate';
-  }
 }
 updateControls(coarse.matches);
 coarse.addEventListener('change',e=>updateControls(e.matches));

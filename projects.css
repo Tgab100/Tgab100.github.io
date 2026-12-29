@@ -155,11 +155,10 @@
 .render-stage,.diagram-stage{position:relative}
 /* Model actions and view tools stay anchored when the assembly moves. */
 .orbit-controls{display:contents}
-.orbit-controls .effects svg,.orbit-controls .gesture-help span,.dock-guide,.dock-status{display:none}
+.orbit-controls .effects svg,.dock-status{display:none}
 .orbit .effects,.orbit .orbit-tools{top:max(14px,env(safe-area-inset-top))}
 .orbit .effects{flex-wrap:wrap;max-width:calc(100% - 196px)}
-.orbit-tools .gesture-help{font:600 18px/1 var(--sans)}
-.orbit:not(.ready) :is(.gesture-help,.orbit-reset,.glass),
+.orbit:not(.ready) :is(.orbit-reset,.glass),
 .orbit:not(.ready,.stills) .effects{display:none}
 .drag-hint{
  position:absolute;right:24px;bottom:23px;pointer-events:none;
@@ -167,24 +166,12 @@
  opacity:0;
 }
 .orbit.ready:not(.interacted) .drag-hint{opacity:.8}
-.view-guide{
- position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 53px);right:14px;z-index:6;
- color:var(--ink);background:white;border-radius:var(--inner-radius);box-shadow:0 6px 28px #211a4130;
- width:min(344px,calc(100% - 20px));max-height:calc(100% - 86px);overflow:auto;
- padding:17px 19px;line-height:1.4;font-size:15px;overscroll-behavior:contain
-}
-.view-guide div{margin-top:8px}
-.view-guide strong{font-size:18px}
-.view-guide b,.view-guide strong{font-weight:600}
 @media(max-width:940px){
  .orbit .effects,.orbit .orbit-tools{top:max(10px,env(safe-area-inset-top))}
  .orbit .orbit-tools{right:8px}
  .drag-hint{bottom:14px;right:18px;font-size:14px}
- .view-guide{right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 50px);max-height:calc(100% - 72px)}
 }
 @media(max-width:700px){
- .view-guide{font-size:14px;padding:14px}
- .view-guide div{margin-top:5px}
 }
 /* Right-handed dock. */
 @media(max-width:700px),(max-width:940px) and (pointer:coarse){
@@ -205,9 +192,8 @@
  }
  .orbit .orbit-tools,.orbit .effects{display:contents}
  .orbit-controls button{padding:0;border:0;touch-action:manipulation}
- .orbit-controls :is(.effects,.gesture-help) svg,.dock-guide{display:block}
+ .orbit-controls .effects svg{display:block}
  .orbit-controls button span{display:none}
- .orbit-controls .gesture-help{order:1}
  .orbit-controls .expand-view{order:2}
  .orbit-controls .orbit-reset{order:3}
  .orbit-controls .orbit-tools::after{content:"";order:4;width:1px;height:20px;background:var(--line);margin:0 3px}
@@ -222,15 +208,11 @@
   font:500 14px/1.35 var(--sans);background:white;padding:7px 12px;border-radius:20px;box-shadow:var(--tool-shadow)
  }
  .orbit .drag-hint{inset:calc(var(--tool-top) + 6px) auto auto 16px;max-width:calc(100% - 130px)}
- .orbit .view-guide{right:var(--dock-right);top:var(--tool-top);max-height:calc(100% - var(--tool-top) - var(--dock-bottom) - 62px)}
  .orbit.stills img{padding:14px 0 calc(58px + var(--dock-bottom))}
  @container viewer (max-width:340px){
-  .orbit-controls .gesture-help{position:absolute;top:var(--tool-top);right:var(--dock-right);box-shadow:var(--tool-shadow)}
-  .orbit .view-guide{top:calc(var(--tool-top) + 50px);max-height:calc(100% - var(--tool-top) - var(--dock-bottom) - 112px)}
  }
  @container viewer (max-width:330px){
   .orbit-controls{padding:4px;gap:0}
-  .orbit .view-guide{font-size:13px;padding:12px;width:calc(100% - 24px)}
   .orbit-controls .orbit-tools::after{display:none}
   .orbit .orbit-controls .explode{min-width:90px;margin-left:2px}
  }
@@ -345,3 +327,4 @@
  .rail{overflow:visible;margin-inline:0;padding-inline:0}
  .rail figure{flex:1 1 0}
 }
+.spoken{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
