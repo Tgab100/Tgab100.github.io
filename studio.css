@@ -255,7 +255,7 @@ h2,h3{font-weight:600}
 .rail figcaption{font-size:17px;color:var(--mut);margin-top:12px}
 .app-demo{border-radius:28px;height:420px;--model-center:76% 55%;padding-inline:clamp(28px,5vw,96px)}
 .app-intro h3{font-size:var(--head);line-height:.95}
-.app-still{border-color:#0b0a10;background:#0b0a10;box-shadow:0 30px 60px #0b0a1066}
+.app-still{border:0;background:none;box-shadow:0 30px 60px #0b0a1066}
 .lb-x p{font-size:17px}
 /* The next project closes the page as one more stage */
 .next{margin:clamp(72px,8vw,128px) calc(-1*var(--pad)) 0}
