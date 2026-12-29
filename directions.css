@@ -40,11 +40,17 @@
 .it.sheet .next .ih::after{content:none}
 /* The moving edge of a page that opens or closes. */
 .edge-out,.edge-in{position:fixed;left:0;top:0;width:100%;height:96px;pointer-events:none;opacity:0;transform-origin:0 0}
+:is(.edge-out,.edge-in):is(.left,.right){width:96px;height:100%}
+.edge-out.corner{width:96px;background:radial-gradient(circle at 100% 100%,rgb(var(--sheet)) 32px,rgb(var(--sheet)/.82) 48px,rgb(var(--sheet)/.35) 72px,rgb(var(--sheet)/0) 96px)}
 .edge-out{z-index:39}.edge-in{z-index:1}
 .edge-out.top{background:linear-gradient(rgb(var(--sheet)/0),rgb(var(--sheet)/.35) 25%,rgb(var(--sheet)/.82) 50%,rgb(var(--sheet)) 67%)}
+.edge-out.left{background:linear-gradient(to right,rgb(var(--sheet)/0),rgb(var(--sheet)/.35) 25%,rgb(var(--sheet)/.82) 50%,rgb(var(--sheet)) 67%)}
 .edge-out.bottom{background:linear-gradient(rgb(var(--sheet)) 33%,rgb(var(--sheet)/.82) 50%,rgb(var(--sheet)/.35) 75%,rgb(var(--sheet)/0))}
+.edge-out.right{background:linear-gradient(to right,rgb(var(--sheet)) 33%,rgb(var(--sheet)/.82) 50%,rgb(var(--sheet)/.35) 75%,rgb(var(--sheet)/0))}
 .edge-in.top{background:linear-gradient(rgb(var(--sheet)) 12%,rgb(var(--sheet)/.75) 42%,rgb(var(--sheet)/.25) 74%,rgb(var(--sheet)/0))}
+.edge-in.left{background:linear-gradient(to right,rgb(var(--sheet)) 12%,rgb(var(--sheet)/.75) 42%,rgb(var(--sheet)/.25) 74%,rgb(var(--sheet)/0))}
 .edge-in.bottom{background:linear-gradient(rgb(var(--sheet)/0),rgb(var(--sheet)/.25) 26%,rgb(var(--sheet)/.75) 58%,rgb(var(--sheet)) 88%)}
+.edge-in.right{background:linear-gradient(to right,rgb(var(--sheet)/0),rgb(var(--sheet)/.25) 26%,rgb(var(--sheet)/.75) 58%,rgb(var(--sheet)) 88%)}
 .it.sheet>.ih{position:sticky;top:0;z-index:7;margin-inline:-19px}
 .it.sheet .ib[aria-expanded=true]{background:none;border-radius:0;padding:14px 19px 22px;filter:none}
 .it.sheet .ib[aria-expanded=true] .pm{width:44px;height:44px;background:white;border:1px solid var(--control-border)}
