@@ -188,7 +188,7 @@ p,li{text-wrap:pretty}
 @media(min-width:941px){.brief:has(.story){align-items:start}}
 </style>
 <link rel="stylesheet" href="directions.css?v=8">
-<link rel="stylesheet" href="studio.css?v=6">
+<link rel="stylesheet" href="studio.css?v=7">
 </head>
 <body id="top">
 <nav class="nav" aria-label="Sections"><div class="w">
@@ -521,6 +521,7 @@ p,li{text-wrap:pretty}
 
 <script src="motion.js?v=4"></script>
 <script src="directions.js?v=11"></script>
+<script src="rows.js?v=1"></script>
 <script>
 {
 const projects = [...document.querySelectorAll('#acc .it')];
@@ -832,7 +833,7 @@ for(const rail of document.querySelectorAll('.rail')){
  document.querySelectorAll('.rail').forEach(r=>r.addEventListener('click',e=>{const t=document.elementFromPoint(e.clientX,e.clientY),im=t&&t.closest('.im')&&t.closest('.im').querySelector('img');if(im&&im._open)im._open()}))}
 // Experience rows open and close on the same clock as everything else.
 document.querySelectorAll('.xd details').forEach(details=>{
-  details.querySelector('summary').addEventListener('click',event=>{event.preventDefault();if(!window.Directions?.row(details))Motion.row(details)});
+  details.querySelector('summary').addEventListener('click',event=>{event.preventDefault();Rows.toggle(details)});
 });
 // Highlight the current section
 const nav=document.querySelector('.nav');

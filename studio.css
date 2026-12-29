@@ -157,14 +157,13 @@ h2,h3{font-weight:600}
 .xd details[open] .pm{background:#fff}
 .xd .pm::before,.xd .pm::after{width:20px;height:2.5px;margin:-1.25px 0 0 -10px;background:#fff}
 .xd details[open] .pm::before,.xd details[open] .pm::after{background:var(--dark)}
-/* The sign stays dark until the circle is pink enough to carry a white one, so it never disappears */
-.xd .pm{transition:background-color .25s linear}
-.xd details .pm::before,.xd details .pm::after{transition:transform var(--row,.3s) var(--row-ease,ease),background-color .06s linear}
-.xd details.closing .pm::before,.xd details.closing .pm::after{animation:sign .25s linear}
-@keyframes sign{0%,50%{background-color:#0b0a10}70%,100%{background-color:#fff}}
-.xd details[open].closing .pm{background:var(--pink)}
-.xd details[open].closing .pm::before,.xd details[open].closing .pm::after{background:#fff}
-@media(hover:hover){.xd details:not([open]) summary:hover .pm{background:#ff62bf}.xd details[open]:not(.closing) summary:hover .pm{background:var(--hover)}}
+/* The plus is part of the same move: --open is how far the row is open, 0 to 1, set by rows.js. */
+.xd details{--open:0;--sign:clamp(0,(var(--open) - .34)*40,1)}.xd details[open]{--open:1}
+.xd summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.xp .xd details .pm.pm{transition:none;background:color-mix(in srgb,#fff calc(var(--open)*100%),var(--pink))}
+.xp .xd details .pm.pm::before,.xp .xd details .pm.pm::after{transition:none;background:color-mix(in srgb,var(--dark) calc(var(--sign)*100%),#fff)}
+.xp .xd details .pm.pm::after{transform:rotate(calc(90deg*(1 - var(--open))))}
+@media(hover:hover){.xp .xd summary:hover .pm.pm{filter:brightness(1.08)}.xp .xd details[open] summary:hover .pm.pm{filter:brightness(.92)}}
 .xp .xb{margin:0 0 34px;columns:2;column-gap:clamp(40px,5vw,96px);padding-top:4px}
 .xp .xb li{break-inside:avoid;padding:0 0 12px 22px;color:#e6e4ee;font-size:18px;line-height:1.42}
 .xp .xb li::before{left:0;top:.62em;width:10px;height:2px;border-radius:0;background:var(--pink)}

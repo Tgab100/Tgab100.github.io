@@ -364,53 +364,6 @@ function project(item){
   openPage(item);
   return true;
 }
-// --- Experience entries: open in place ---------------------------------------
-// The page takes its final layout at once. Then everything below is moved back to where it was and
-// glides home, over the bullets, which are already in place. Only transforms run, all on one timing,
-// so the browser slides finished pictures and never repaints text on the way.
-const EASE='cubic-bezier(.32,.72,0,1)';          // leaves at once and settles softly, like an iPhone sheet
-let rowFlight=null;
-function row(details){
-  if(rowFlight?.details===details){rowFlight.turn();return true}
-  rowFlight?.end();
-  const body=details.querySelector('.xb'),li=details.closest('li'),open=!details.open;
-  if(M.still.matches){details.open=open;return true}
-  // Whole blocks where possible, and single rows only in the list that holds this entry.
-  const moving=[...document.querySelectorAll('.others,.about>*,.cols>div>*,#contact')].filter(el=>!el.contains(li)).concat([...li.parentElement.children].filter(el=>el!==li));
-  const tops=()=>moving.map(el=>el.getBoundingClientRect().top);
-  const before=tops(),was=li.getBoundingClientRect();
-  if(open)details.open=true;
-  const tall=body.getBoundingClientRect().height+parseFloat(getComputedStyle(body).marginBottom);
-  // Closing: the row is already short, and its bullets hang out below it until they are covered.
-  const hang=-body.getBoundingClientRect().height+'px';
-  if(!open)details.open=false;
-  const after=tops(),now=li.getBoundingClientRect();
-  if(!open){details.open=true;body.style.marginBottom=hang}
-  // Longer entries get a little more time, so no row ever races across the screen.
-  const ms=Math.min(620,360+tall*.45),timing={duration:ms,easing:EASE,fill:'backwards'};
-  // Even a block that stays put takes part, which keeps it in front of the blank sheet.
-  const list=[],slide=(el,by)=>list.push(el.animate([{transform:'translateY('+by+'px)'},{transform:'none'}],timing));
-  moving.forEach((el,k)=>slide(el,before[k]-after[k]));
-  // Near the end of the page there may be less left to scroll, so the entry itself can move too.
-  slide(li,was.top-now.top);
-  // A blank sheet with a soft top edge travels with the rows and hides the bullets.
-  const cover=document.createElement('div');cover.className='row-cover';cover.style.height=tall+'px';
-  cover.style.top=now.height+'px';li.append(cover);
-  slide(cover,open?-tall:tall);
-  li.classList.add('sliding');
-  details.style.setProperty('--row',ms+'ms');details.style.setProperty('--row-ease',EASE);
-  details.classList.toggle('closing',!open);
-  let to=open;
-  const end=()=>{
-    if(rowFlight!==mine)return;
-    rowFlight=null;list.forEach(a=>a.cancel());cover.remove();body.style.marginBottom='';
-    li.classList.remove('sliding');details.classList.remove('closing');details.open=to;
-  };
-  const mine=rowFlight={details,end,turn(){to=!to;details.classList.toggle('closing',!to);list.forEach(a=>a.reverse())}};
-  Promise.all(list.map(a=>a.finished)).then(end).catch(()=>{});
-  return true;
-}
-
 // --- Leaving ----------------------------------------------------------------
 // The history goes back first, while the page still covers the list. Then the list is put in its place
 // and the page closes onto it, so the browser's own scrolling can never show or move the target.
@@ -442,5 +395,5 @@ addEventListener('DOMContentLoaded',()=>{
     if(img.complete&&img.naturalWidth)sprite(img);
   }
 });
-return {project,row,link,prepare:sprite};
+return {project,link,prepare:sprite};
 })();
