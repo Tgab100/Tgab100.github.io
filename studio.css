@@ -146,7 +146,14 @@ h2,h3{font-weight:600}
 .xd details[open] .pm{background:#fff}
 .xd .pm::before,.xd .pm::after{width:20px;height:2.5px;margin:-1.25px 0 0 -10px;background:#fff}
 .xd details[open] .pm::before,.xd details[open] .pm::after{background:var(--dark)}
-@media(hover:hover){.xd summary:hover .pm{background:#ff62bf}.xd details[open] summary:hover .pm{background:var(--hover)}}
+/* The sign stays dark until the circle is pink enough to carry a white one, so it never disappears */
+.xd .pm{transition:background-color .25s linear}
+.xd details .pm::before,.xd details .pm::after{transition:transform var(--row,.3s) var(--row-ease,ease),background-color .06s linear}
+.xd details.closing .pm::before,.xd details.closing .pm::after{animation:sign .25s linear}
+@keyframes sign{0%,50%{background-color:#0b0a10}70%,100%{background-color:#fff}}
+.xd details[open].closing .pm{background:var(--pink)}
+.xd details[open].closing .pm::before,.xd details[open].closing .pm::after{background:#fff}
+@media(hover:hover){.xd details:not([open]) summary:hover .pm{background:#ff62bf}.xd details[open]:not(.closing) summary:hover .pm{background:var(--hover)}}
 .xp .xb{margin:0 0 34px;columns:2;column-gap:clamp(40px,5vw,96px);padding-top:4px}
 .xp .xb li{break-inside:avoid;padding:0 0 12px 22px;color:#e6e4ee;font-size:18px;line-height:1.42}
 .xp .xb li::before{left:0;top:.62em;width:10px;height:2px;border-radius:0;background:var(--pink)}
@@ -246,8 +253,8 @@ h2,h3{font-weight:600}
 .next{margin:clamp(72px,8vw,128px) calc(-1*var(--pad)) 0}
 .next p{margin:0 var(--pad) 20px;font-size:var(--head);letter-spacing:-.05em;line-height:.95}
 .it.sheet .next .ih{margin:0}
-.acc .next.back .pm,.next.back .pm{transform:none}
-.acc .next.back .ib[aria-expanded=false] .pm::after{transform:rotate(-90deg)}
+.acc .next.back .pm,.acc .words.back .pm{transform:none}
+.acc .next.back .ib[aria-expanded=false] .pm::after,.acc .words.back .ib[aria-expanded=false] .pm::after{transform:rotate(-90deg)}
 .it.sheet .next .ib{overflow:hidden}
 
 @media(max-width:940px){
@@ -287,6 +294,7 @@ h2,h3{font-weight:600}
  .ib[data-p=planter]{--t:7%;--r:6%;--b:40%;--l:6%}
  .ib[data-p=drones]{--t:2%;--r:-4%;--b:40%;--l:-4%}
  #work .it[data-p=drones]>.ih .ib[aria-expanded=false],#work .it.slot[data-p=drones] .ib{height:650px;--b:48%}
+ .words .ib[data-p=drones],.words .ib[data-p=drones][aria-expanded=false]{height:100%;--b:48%}
  .picker{left:20px;right:20px;top:auto;bottom:138px;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;padding:16px 0 0}
  .picker::before,.picker::after{height:5px}
  .picker::before{width:100%}
