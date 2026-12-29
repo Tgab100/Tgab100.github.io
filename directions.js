@@ -422,5 +422,5 @@ addEventListener('keydown',e=>{
 addEventListener('DOMContentLoaded',()=>{
   for(const img of document.querySelectorAll('.ib .th'))img.complete&&img.naturalWidth?sprite(img):img.addEventListener('load',()=>sprite(img),{once:true});
 });
-return {project,row,link};
+return {project,row,link,prepare:sprite};
 })();
