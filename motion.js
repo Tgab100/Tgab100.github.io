@@ -168,18 +168,43 @@ function panels(from,to){
   to.classList.add('entering');
   busy(base);
 }
-// The highlight slides to the picked tab.
-function marker(list){
+// The highlight slides to the picked choice. It is a lit copy of the whole row seen through a moving
+// window, so every label stays readable while the highlight passes over it.
+function marker(list,picked='[aria-selected=true]'){
+  const lit=document.createElement('div');
+  lit.className='lit';lit.setAttribute('aria-hidden','true');lit.inert=true;
+  const copies=[...list.children].map(tab=>{const c=document.createElement('span');c.textContent=tab.textContent;lit.append(c);return [tab,c]});
+  list.append(lit);
   const place=()=>{
-    const tab=list.querySelector('[aria-selected=true]');
-    if(!tab.offsetWidth){list.classList.remove('placed');return}
-    list.style.setProperty('--x',tab.offsetLeft+'px');
-    list.style.setProperty('--w',tab.offsetWidth+'px');
+    const on=list.querySelector(picked);
+    if(!on?.offsetWidth){list.classList.remove('placed');return}
+    for(const [tab,c] of copies)c.style.cssText='left:'+tab.offsetLeft+'px;top:'+tab.offsetTop+'px;width:'+tab.offsetWidth+'px;height:'+tab.offsetHeight+'px;font:'+getComputedStyle(tab).font;
+    lit.style.clipPath='inset('+on.offsetTop+'px '+(list.clientWidth-on.offsetLeft-on.offsetWidth)+'px '+(list.clientHeight-on.offsetTop-on.offsetHeight)+'px '+on.offsetLeft+'px round 99px)';
     // Only slide once it has a place to slide from.
     if(!list.classList.contains('placed')){list.offsetWidth;list.classList.add('placed')}
   };
   new ResizeObserver(()=>{list.classList.remove('placed');place()}).observe(list);
   return place;
+}
+
+// One thing slides out of its frame while the next slides in beside it, on one timing.
+// at is how far a finger has already pulled them, as a share of the frame.
+const SLIDING=440,SLIDE='cubic-bezier(.32,.72,0,1)';
+function slide(out,into,way,at=0){
+  if(still.matches)return Promise.resolve();
+  const x=v=>'translateX('+v*100+'%)',timing={duration:SLIDING*Math.max(.55,1-Math.abs(at)),easing:SLIDE,fill:'backwards'};
+  busy(timing.duration);
+  return Promise.all([
+    out?.animate([{transform:x(at)},{transform:x(-way)}],{...timing,fill:'both'}),
+    into?.animate([{transform:x(at+way)},{transform:x(0)}],timing)
+  ].filter(Boolean).map(a=>a.finished.then(()=>a.cancel(),()=>{})));
+}
+// Going to a part of the page: cut there, and let it settle into place, so nothing races past.
+function go(top){
+  const way=Math.sign(top-scrollY);
+  scrollTo({top,behavior:'instant'});
+  if(still.matches||!way)return;
+  document.querySelector('main').animate([{transform:'translateY('+way*72+'px)'},{transform:'none'}],{duration:380,easing:SLIDE});
 }
 
 // Momentum after a drag, the same for galleries and 3D models. Velocities are per millisecond.
@@ -219,5 +244,5 @@ function tween(ms,step){
 }
 // iPhones only show pressed states when the page listens for touches.
 document.addEventListener('touchstart',()=>{},{passive:true});
-return {still,off,fast,base,move,enter,leave,glide,idle,busy,lock,cards,land,row,panels,marker,coast,tween};
+return {slide,go,SLIDE,still,off,fast,base,move,enter,leave,glide,idle,busy,lock,cards,land,row,panels,marker,coast,tween};
 })();

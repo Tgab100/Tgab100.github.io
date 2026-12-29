@@ -29,7 +29,7 @@
 <style>
 :root{color-scheme:light;--bg:#fff;--bg2:#f4f7fd;--ink:#102144;--mut:#526180;--line:#dbe3ef;--acc:#204ce1;--stage:#d8eaff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{display:block;max-width:100%}
 h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
@@ -178,7 +178,7 @@ p,li{text-wrap:pretty}
 <link rel="stylesheet" href="portfolio.css?v=11">
 <link rel="stylesheet" href="projects.css?v=15">
 <link rel="stylesheet" href="controls.css?v=4">
-<link rel="stylesheet" href="motion.css?v=5">
+<link rel="stylesheet" href="motion.css?v=4">
 <style>
 .story h3{margin:18px 0 4px;font-size:16px;font-weight:600;line-height:1.55;letter-spacing:0;color:var(--mut)}
 .story h3:first-child{margin-top:0}
@@ -367,7 +367,7 @@ p,li{text-wrap:pretty}
  <button type="button" id="tab-falcon" role="tab" aria-selected="true" aria-controls="falcon" tabindex="0"><span class="pic"><img src="img/tli_fal.webp?v=2" alt="" style="--s:1"></span><span class="txt"><small>3rd build</small><strong>Falcon</strong><span class="spec"><span><b>20 min</b> flight<span class="wide"> time</span></span> <span><b>3 km</b> range</span></span></span></button>
  </div>
  <div id="five-inch" class="chapter" role="tabpanel" aria-labelledby="tab-five-inch" hidden> <div class="render-stage">
- <div class="orbit" id="finXa" data-portrait="-1.09 -16.58 1" data-angle="38 22" data-model="five-inch" data-closed="models/five-inch-closed.webp?v=2" data-open="models/five-inch-open.webp?v=2">
+ <div class="orbit" id="finXa" data-home="230.478 119.808 370.53 165.72 0" data-pose="img/pose_fin.webp" data-portrait="-1.09 -16.58 1" data-angle="38 22" data-model="five-inch" data-closed="models/five-inch-closed.webp?v=2" data-open="models/five-inch-open.webp?v=2">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="5-inch FPV drone. Toggle exploded view.">
    <img src="models/five-inch-closed.webp?v=2" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -394,7 +394,7 @@ p,li{text-wrap:pretty}
  <div class="im"><img loading="lazy" src="img/fin_sec.webp?v=3" data-full="img/full/fin_sec.webp?v=3" alt="5-inch drone section view"></div>
  <figcaption>Section view</figcaption></figure></div></div></div>
  <div id="skyhopper" class="chapter" role="tabpanel" aria-labelledby="tab-skyhopper" hidden> <div class="render-stage">
- <div class="orbit" id="skyXa" data-portrait="-41.51 -12.29 1.17" data-angle="218 22" data-model="skyhopper" data-shell data-closed="models/skyhopper-closed.webp?v=2" data-open="models/skyhopper-open.webp?v=2">
+ <div class="orbit" id="skyXa" data-home="315.196 208.48 416.73 322.71 0" data-pose="img/pose_sky.webp" data-portrait="-41.51 -12.29 1.17" data-angle="218 22" data-model="skyhopper" data-shell data-closed="models/skyhopper-closed.webp?v=2" data-open="models/skyhopper-open.webp?v=2">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Skyhopper. Toggle exploded view.">
    <img src="models/skyhopper-closed.webp?v=2" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -421,7 +421,7 @@ p,li{text-wrap:pretty}
  <div class="im"><img loading="lazy" src="img/sky_sec.webp?v=3" data-full="img/full/sky_sec.webp?v=3" alt="Skyhopper section view"></div>
  <figcaption>Section view</figcaption></figure></div></div></div>
  <div id="falcon" class="chapter" role="tabpanel" aria-labelledby="tab-falcon"> <div class="render-stage">
- <div class="orbit" id="falXa" data-home="319.088 151.378 454.66 195.2 0" data-angle="218 22" data-model="falcon" data-shell data-portrait="-59.98 -29.53 1.14" data-closed="models/falcon-closed.webp?v=2" data-open="models/falcon-open.webp?v=2">
+ <div class="orbit" id="falXa" data-pose="img/pose_fal.webp" data-home="319.088 151.378 454.66 195.2 0" data-angle="218 22" data-model="falcon" data-shell data-portrait="-59.98 -29.53 1.14" data-closed="models/falcon-closed.webp?v=2" data-open="models/falcon-open.webp?v=2">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Falcon. Toggle exploded view.">
    <img src="models/falcon-closed.webp?v=2" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -514,7 +514,7 @@ p,li{text-wrap:pretty}
 </main>
 
 <link rel="stylesheet" href="directions.css">
-<script src="motion.js?v=3"></script>
+<script src="motion.js?v=4"></script>
 <script src="directions.js"></script>
 <script>
 {
@@ -559,10 +559,40 @@ allButton.addEventListener('click', () => {
 
 // Keep each selector independent, including when opening a bookmarked project.
 // A pump has two parts, the product above the text and the way it works below it.
+const panelOf = tab => document.getElementById(tab.getAttribute('aria-controls'));
+// Both products share one stage: the old one slides off it as the new one slides on.
+function handOver(from, to, way) {
+  if (Motion.still.matches || !from.getClientRects().length) return null;
+  const picture = from.querySelector('.product .view img'), orbit = from.querySelector('.orbit');
+  if (picture) {
+    const copy = picture.cloneNode();
+    return () => {
+      const view = to.querySelector('.product .view');
+      copy.className = 'leaving'; view.append(copy);
+      Motion.slide(copy, view.querySelector('img'), way).then(() => copy.remove());
+    };
+  }
+  if (orbit) return () => {
+    document.querySelectorAll('.build-leaving').forEach(p => { p.classList.remove('build-leaving'); p.style.top = ''; p.hidden = true; });
+    const next = to.querySelector('.orbit'), was = to.offsetTop;
+    next.arrive?.();
+    from.classList.add('build-leaving'); from.hidden = false;
+    from.style.top = was + 'px';
+    // Safari empties a 3D picture that was hidden, even for a moment.
+    orbit.redraw?.();
+    Motion.slide(orbit.querySelector('.orbit-surface'), next.querySelector('.orbit-surface'), way).then(() => {
+      if (!from.classList.contains('build-leaving')) return;
+      from.classList.remove('build-leaving'); from.style.top = ''; from.hidden = true;
+    });
+  };
+  return null;
+}
 const partsOf = panel => [panel, ...document.querySelectorAll('[data-part-of="' + panel.id + '"]')];
 function selectTab(tab, updateLink = true) {
+  const tabs = [...tab.parentElement.querySelectorAll('[role=tab]')], old = tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
+  const arrive = updateLink && old !== tabs.indexOf(tab) && old >= 0 ? handOver(panelOf(tabs[old]), panelOf(tab), Math.sign(tabs.indexOf(tab) - old)) : null;
   const linked = document.getElementById(location.hash.slice(1));
-  for (const button of tab.parentElement.children) {
+  for (const button of tab.parentElement.querySelectorAll('[role=tab]')) {
     const selected = button === tab;
     const panel = document.getElementById(button.getAttribute('aria-controls'));
     button.setAttribute('aria-selected', selected);
@@ -573,10 +603,11 @@ function selectTab(tab, updateLink = true) {
     }
   }
   markers.get(tab.parentElement)?.();
+  arrive?.();
 }
 const markers = new Map([...document.querySelectorAll('.choices')].map(list => [list, Motion.marker(list)]));
 document.querySelectorAll('[role=tablist]').forEach(list => {
-  const tabs = [...list.children];
+  const tabs = [...list.querySelectorAll('[role=tab]')];
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectTab(tab));
     tab.addEventListener('keydown', event => {
@@ -614,7 +645,8 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
   const buttons=[...demo.querySelectorAll('.steps button')];
   const replay=art.querySelector('.step-reset');
   const caption=demo.querySelector('.step-caption');
-  let selected=0,drag=null,ending=0;
+  let selected=0,drag=null,ending=0,sliding=0;
+  const steps=demo.querySelector('.steps'),light=Motion.marker(steps,'[aria-pressed=true]');
   function show(index){
     const words=buttons[index].dataset.caption;
     if(caption.textContent!==words){
@@ -626,10 +658,8 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
       frame.classList.toggle('on',index===i);
       frame.setAttribute('aria-hidden',i!==index);
     });
-    buttons.forEach((button,i)=>{
-      button.setAttribute('aria-pressed',selected===i);
-      button.classList.toggle('preview',index===i);
-    });
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',index===i));
+    light();
   }
   // The press rests on a still with a play sign until the visitor picks the step or taps it.
   const pressable=()=>frames[selected].matches('.bp');
@@ -650,15 +680,30 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
     frame.classList.remove('play');frame.offsetWidth;frame.classList.add('play');
     replay.classList.add('played');replay.setAttribute('aria-label','Replay');
   }
-  function select(index){
+  // at: how far a finger has already pulled the pictures, as a share of the stage.
+  function select(index,at=0){
+    const from=frames[selected],to=frames[index],way=Math.sign(index-selected);
     selected=index;show(index);
-    if(pressable()&&!Motion.off('steps'))play();else offer(false);
+    const arrived=()=>{if(pressable()&&!Motion.off('steps'))play();else offer(false)};
+    if(!way||Motion.off('steps')){tidy();return arrived()}
+    offer(true);clearTimeout(ending);
+    const mine=++sliding;
+    tidy();from.classList.add('near');
+    slideFrames(from,to,way,at).then(()=>{if(mine===sliding){tidy();arrived()}});
+  }
+  // The pictures are narrower than the stage, so they travel by the stage's width.
+  const pull=(frame,x)=>frame.style.transform=x?'translateX('+x+'px)':'';
+  function tidy(){for(const f of frames){f.getAnimations().forEach(a=>a.cancel());f.classList.remove('near');pull(f,0)}}
+  function slideFrames(from,to,way,at){
+    const w=view.clientWidth,x=v=>'translateX('+v*w+'px)',timing={duration:440*Math.max(.55,1-Math.abs(at)),easing:Motion.SLIDE};
+    Motion.busy(timing.duration);
+    const list=[to.animate([{transform:x(at+way)},{transform:x(0)}],timing)];
+    if(from!==to)list.push(from.animate([{transform:x(at)},{transform:x(-way)}],{...timing,fill:'forwards'}));
+    return Promise.all(list.map(a=>a.finished)).catch(()=>{});
   }
   replay.onclick=()=>{play();buttons[selected].focus({preventScroll:true})};
   buttons.forEach((button,i)=>{
     button.setAttribute('aria-label','Step '+(i+1)+'. '+button.dataset.caption);
-    button.onpointerenter=e=>{if(e.pointerType==='mouse'&&!drag)show(i)};
-    button.onpointerleave=e=>{if(e.pointerType==='mouse')show(selected)};
     button.onclick=()=>select(i);
   });
   demo.addEventListener('keydown',e=>{
@@ -669,36 +714,36 @@ document.querySelectorAll('[data-step]').forEach(demo=>{
     buttons[next].focus({preventScroll:true});
     select(next);
   });
+  // The pictures follow the finger exactly, with the next one beside them. They give a little at the ends.
   view.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0)return;
-    view.setPointerCapture(e.pointerId);
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+    // The screen's own edge belongs to the phone's Back swipe.
+    if(!e.isPrimary||e.button!==0||e.clientX<24)return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,trail:[]};
   });
   view.addEventListener('pointermove',e=>{
     if(drag?.id!==e.pointerId||Motion.off('steps'))return;
-    const dx=e.clientX-drag.x;
-    if(Math.abs(dx)>Math.abs(e.clientY-drag.y)){
-      frames[selected].style.transform='translateX('+Math.max(-32,Math.min(32,dx*.24))+'px)';
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y,w=view.clientWidth;
+    if(!drag.on){
+      if(Math.abs(dx)<8||Math.abs(dx)<=Math.abs(dy))return;
+      drag.on=true;drag.x+=Math.sign(dx)*8;view.setPointerCapture(e.pointerId);
+      sliding++;tidy();
     }
+    const by=e.clientX-drag.x,way=by<0?1:-1,next=frames[selected+way];
+    drag.trail=drag.trail.filter(p=>e.timeStamp-p.t<90);drag.trail.push({t:e.timeStamp,x:e.clientX});
+    drag.by=next?by:by*.25;
+    frames.forEach((f,i)=>{f.classList.toggle('near',f===next);pull(f,i===selected?drag.by:f===next?drag.by+way*w:0)});
   });
   function end(e){
     if(drag?.id!==e.pointerId)return;
-    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-    const held=frames[selected],shift=held.style.transform||'none';
-    held.style.transform='';
-    drag=null;
-    // The picture leaves from where the finger let go, or glides back to the middle.
-    const release=to=>{
-      if(shift!=='none'&&!Motion.off('steps'))held.animate([{transform:shift},{transform:to}],{duration:Motion.base,easing:Motion.glide});
-    };
-    if(e.type!=='pointerup'){release('none');return}
-    if(Math.hypot(dx,dy)<8){if(pressable())play();return}
-    if(Math.abs(dx)<32||Math.abs(dx)<=Math.abs(dy)*1.15){release('none');return}
-    release('translateX('+(dx<0?-48:48)+'px)');
-    const direction=dx<0?1:-1;
-    select((selected+direction+frames.length)%frames.length);
-    if(!Motion.off('steps'))frames[selected].animate([{transform:'translateX('+direction*32+'px)'},{transform:'none'}],
-      {duration:Motion.base*1.5,easing:Motion.enter});
+    const {x,y,on,by=0,trail}=drag;drag=null;
+    if(!on){if(e.type==='pointerup'&&Math.hypot(e.clientX-x,e.clientY-y)<8&&pressable())play();return}
+    const w=view.clientWidth,way=by<0?1:-1,next=selected+way;
+    const speed=trail.length>1?(trail.at(-1).x-trail[0].x)/Math.max(8,trail.at(-1).t-trail[0].t):0;
+    if(e.type==='pointerup'&&frames[next]&&(Math.abs(by)>w*.35||speed*-way>.3)){select(next,by/w);return}
+    // Not far enough: everything glides back.
+    const held=frames[selected],other=frames[next],mine=++sliding;
+    const back=[held,other].filter(Boolean).map((f,i)=>f.animate([{transform:'translateX('+(by+i*way*w)+'px)'},{transform:'translateX('+i*way*w+'px)'}],{duration:320,easing:Motion.SLIDE,fill:'forwards'}).finished);
+    Promise.all(back).then(()=>{if(mine===sliding)tidy()}).catch(()=>{});
   }
   for(const event of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(event,end);
   show(0);offer(false);
@@ -736,10 +781,47 @@ for(const rail of document.querySelectorAll('.rail')){
  const li=lb.querySelector('img'),lp=lb.querySelector('p'),lc=lb.querySelector('button');let last=null;
  // The large file is about twice the size of the one on the page. Size for it at once, so the photo doesn't grow when it lands.
  const size=(w,h)=>{li.style.setProperty('--nw',w+'px');li.style.setProperty('--r',w/h)};
- const close=()=>{lb.classList.remove('on');Motion.lock(false);if(last)last.focus({preventScroll:true})};
+ // Where the picture inside a frame sits, whatever the frame's shape and padding.
+ const fit=(im,box)=>{const s=getComputedStyle(im),n=k=>parseFloat(s[k])||0,w=im.clientWidth-n('paddingLeft')-n('paddingRight'),hh=im.clientHeight-n('paddingTop')-n('paddingBottom'),r=im.naturalWidth/im.naturalHeight,cover=s.objectFit==='cover';
+  return {w:(cover?w/hh>r:w/hh<r)?w:hh*r,x:box.left+im.clientLeft+n('paddingLeft')+w/2,y:box.top+im.clientTop+n('paddingTop')+hh/2}};
+ // The picture grows out of its card and goes back into it.
+ let flight=null;
+ const fly=open=>{
+  flight?.cancel();
+  if(Motion.still.matches||!last)return Promise.resolve();
+  const card=last.closest('.im').getBoundingClientRect(),box=li.getBoundingClientRect(),a=fit(last,last.getBoundingClientRect()),b=fit(li,box),k=a.w/b.w;
+  if(!(k>0)||card.bottom<0||card.top>innerHeight)return Promise.resolve();
+  const x=a.x-box.left-k*(b.x-box.left),y=a.y-box.top-k*(b.y-box.top);
+  // The card's own edges, in the large picture's measure.
+  const cut=[(card.top-box.top-y)/k,box.width-(card.right-box.left-x)/k,box.height-(card.bottom-box.top-y)/k,(card.left-box.left-x)/k].map(v=>v+'px').join(' ');
+  const plain=!li.classList.contains('st'),small={transform:'translate('+x+'px,'+y+'px) scale('+k+')'},large={transform:'none'};
+  if(plain){small.clipPath='inset('+cut+' round '+20/k+'px)';large.clipPath='inset(0px 0px 0px 0px round 12px)'}
+  // A cut-out product stands on its card's color, so the card itself changes shape behind it.
+  const plate=plain?null:document.createElement('div'),way={duration:open?440:340,easing:Motion.SLIDE,fill:'both'};
+  if(plate){
+   const sx=card.width/box.width,sy=card.height/box.height;
+   plate.style.cssText='position:absolute;z-index:-1;transform-origin:0 0;left:'+box.left+'px;top:'+box.top+'px;width:'+box.width+'px;height:'+box.height+'px;background:'+getComputedStyle(li).background;
+   lb.append(plate);li.style.backgroundSize='0 0';
+   const from={transform:'translate('+(card.left-box.left)+'px,'+(card.top-box.top)+'px) scale('+sx+','+sy+')',borderRadius:20/sx+'px / '+20/sy+'px'},to={transform:'none',borderRadius:'12px / 12px'};
+   plate.animate(open?[from,to]:[to,from],way);
+  }
+  li.style.transformOrigin='0 0';
+  flight=li.animate(open?[small,large]:[large,small],{duration:open?440:340,easing:Motion.SLIDE,fill:open?'backwards':'both'});
+  Motion.busy(440);
+  const mine=flight,tidy=()=>{plate?.remove();if(!flight||flight===mine)li.style.backgroundSize=''};
+  mine.addEventListener('cancel',tidy);if(open)mine.addEventListener('finish',tidy);
+  return mine.finished.catch(()=>{});
+ };
+ const close=()=>{
+  if(!lb.classList.contains('on'))return;
+  const im=last,f=fly(false),mine=flight;
+  lb.classList.remove('on');Motion.lock(false);
+  f.then(()=>{if(flight!==mine)return;im.closest('.im').style.visibility='';mine?.cancel();flight=null});
+  if(im)im.focus({preventScroll:true});
+ };
  lb.addEventListener('click',close);addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='Tab'){e.preventDefault();lc.focus()}});
  document.querySelectorAll('.rail .im img,.other .im img').forEach(im=>{im.tabIndex=0;im.setAttribute('role','button');
-  const open=()=>{last=im;const card=im.closest('.im'),ph=card.classList.contains('ph');li.classList.toggle('st',!ph);li.style.background=ph?'':getComputedStyle(card).backgroundImage;const fs=im.dataset.full,up=fs?2:1;li.src=im.currentSrc||im.src;size(im.naturalWidth*up,im.naturalHeight*up);if(fs){const f=new Image();f.src=fs;f.decode().then(()=>{if(last===im&&lb.classList.contains('on'))li.src=fs}).catch(()=>{})};li.alt=im.alt;const c=im.closest('figure').querySelector('figcaption');lp.textContent=c?c.textContent:'';lb.classList.add('on');Motion.lock(true);lc.focus({preventScroll:true})};
+  const open=()=>{last=im;const card=im.closest('.im'),ph=card.classList.contains('ph');li.classList.toggle('st',!ph);li.style.background=ph?'':getComputedStyle(card).backgroundImage;const fs=im.dataset.full,up=fs?2:1;li.src=im.currentSrc||im.src;size(im.naturalWidth*up,im.naturalHeight*up);if(fs){const f=new Image();f.src=fs;f.decode().then(()=>flight?.finished).catch(()=>{}).then(()=>{if(last===im&&lb.classList.contains('on'))li.src=fs}).catch(()=>{})};li.alt=im.alt;const c=im.closest('figure').querySelector('figcaption');lp.textContent=c?c.textContent:'';document.querySelectorAll('.im[style*=visibility]').forEach(c=>c.style.visibility='');lb.classList.add('on');Motion.lock(true);fly(true);card.style.visibility='hidden';lc.focus({preventScroll:true})};
   im._open=open;if(!im.closest('.rail'))im.addEventListener('click',open);im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
  // rails capture the mouse pointer for dragging, so find the photo under the click point
  document.querySelectorAll('.rail').forEach(r=>r.addEventListener('click',e=>{const t=document.elementFromPoint(e.clientX,e.clientY),im=t&&t.closest('.im')&&t.closest('.im').querySelector('img');if(im&&im._open)im._open()}))}
@@ -773,7 +855,7 @@ syncNav();
 }
 </script>
 <script src="model3d.js?v=2"></script>
-<script src="orbit.js?v=16"></script>
+<script src="orbit.js?v=17"></script>
 <script src="portfolio.js?v=4"></script>
 
 </body>

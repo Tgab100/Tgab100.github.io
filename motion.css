@@ -28,17 +28,17 @@
 .xd .xb{overflow:clip}
 .xd details.closing .pm::after{transform:rotate(90deg)}
 
-/* Tabs */
-.choices{position:relative;isolation:isolate}
-.choices::before{
- content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:0;width:var(--w,0);
- transform:translateX(var(--x,0));background:var(--on);border-radius:99px
-}
-.choices button,.choices button[aria-selected=true]{background-color:transparent}
+/* Choose one: tabs and step numbers. See marker() in motion.js. */
+.choices,.how .steps{position:relative;isolation:isolate}
+.lit{position:absolute;inset:0;background:var(--on);color:white;pointer-events:none;clip-path:inset(50%)}
+.placed .lit{transition:clip-path .44s cubic-bezier(.32,.72,0,1)}
+.lit span{position:absolute;display:grid;place-items:center;white-space:nowrap}
+.choices button,.choices button[aria-selected=true],.how .steps button,.how .steps button[aria-pressed=true]{background-color:transparent;color:var(--ink)}
 
-/* How it works: the old picture clears before the new one arrives, so two mechanisms never overlap. */
-.how .view>*{transition:opacity calc(var(--fast)*.8) var(--leave)}
-.how .view>.on{transition:opacity var(--base) var(--enter) calc(var(--fast)*.6)}
+/* How it works: the pictures stand side by side and the finger moves them. */
+.how .view>.hc{opacity:1;visibility:hidden}
+.how .view>.hc.on,.how .view>.hc.near{visibility:visible}
+.how .view{touch-action:pan-y}
 .how .step-reset:not([hidden]){animation:appear var(--base) var(--enter)}
 
 /* 3D viewer */
@@ -47,11 +47,27 @@
 .drag-hint,.part-layer,:is(.render-stage,.product) .results{transition:opacity var(--base) var(--enter)}
 .part-layer.off{opacity:0;transition:opacity var(--fast) var(--leave)}
 .dock-status:not(:empty){animation:appear var(--fast) var(--enter)}
-.orbit.expanded{animation:appear var(--base) var(--enter)}
+.stage-flight{position:absolute;inset:0;transform-origin:0 0;pointer-events:none;
+ background:radial-gradient(71% 74% at 50% 45%,#fff 2%,var(--soft) 58%,var(--tint) 118%)}
+.orbit.in-flight-full{background:none;border-color:transparent}
+.expanded .drag-hint{display:none}
+.in-flight-full canvas{animation:none!important;transform-origin:0 0}
+/* Both products take the same cell of the stage while they pass. */
+.product .view>img{grid-area:1/1;min-width:0}
+/* Switching builds: the old one leaves the stage as the new one arrives. */
+.build-leaving{position:absolute;left:0;right:0;visibility:hidden;pointer-events:none;z-index:3}
+.build-leaving .orbit{visibility:visible;background:none;border-color:transparent}
+.build-leaving .orbit::before,.build-leaving .orbit::after{display:none!important}
+.build-leaving .orbit>:not(.orbit-surface){visibility:hidden!important}
 
-/* Enlarged photo */
-.lb-x{transition:opacity var(--fast) var(--leave),visibility 0s var(--fast)}
-.lb-x.on{transition:opacity var(--base) var(--enter)}
+/* Enlarged photo: the picture itself travels; only the backdrop fades. */
+.lb-x{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:1;transition:visibility 0s .3s}
+.lb-x.on{transition:none}
+.lb-x::before{content:"";position:absolute;inset:0;z-index:-1;background:#100e17;opacity:0;transition:opacity .3s linear}
+.lb-x.on::before{opacity:.97}
+.lb-x :is(p,button){opacity:0;transition:opacity .15s linear}
+.lb-x.on :is(p,button){opacity:1;transition:opacity .2s .2s linear}
+.lb-x:not(.on) img{pointer-events:none}
 
 /* Press, hold, release: the picture and its label change together. Plays once when picked, and again on a tap. */
 @media(prefers-reduced-motion:no-preference){
@@ -70,5 +86,4 @@
 
 /* Turned off by name, with motion.js: cards rows steps coast view photo */
 [data-still~=cards] .ib .pm::before,[data-still~=cards] .ib .pm::after,
-[data-still~=rows] .xd .pm::before,[data-still~=rows] .xd .pm::after,
-[data-still~=steps] .how .view>*,[data-still~=photo] .lb-x{transition:none}
+[data-still~=rows] .xd .pm::before,[data-still~=rows] .xd .pm::after{transition:none}

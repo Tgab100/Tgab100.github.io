@@ -204,14 +204,17 @@ function setup(root) {
       engine.request(true);
     });
   }
+  // The room the model has in the page, kept while it is full screen so it can fly back to exactly there.
+  let inlineRoom=null,lastFrame=null;
   // On mobile, frame the model above the dock, including the safe area.
   function room(w,h){
+    if(inlineRoom&&w===inlineRoom.w&&h===inlineRoom.h)return inlineRoom;
     const labelMargin=w>h ? 24 : 12;
     const dockSpace=controls.offsetHeight ? h-controls.offsetTop+labelMargin : 0;
     const compact=w<=940 || h<410;
     const top=dockSpace ? 30 : compact ? 53 : 20;
     const bottom=dockSpace || (compact ? 33 : 42);
-    return {top,bottom,view:Math.max(.52,1-(top+bottom)/h)};
+    return {w,h,top,bottom,view:Math.max(.52,1-(top+bottom)/h)};
   }
   // Where the model's home view sits in the frame, known before the model has loaded, so a picture
   // can land exactly on it. data-home, in mm: camera half width and height, then the silhouette's
@@ -224,7 +227,9 @@ function setup(root) {
   };
   // Reserve space for controls using only the viewport and assembly progress.
   // Dragging the part never changes zoom, even if the projected bounds change.
-  function framing({M,w,h,progress,path,parts}){
+  function framing(view3d){
+    const {w,h,progress,path,parts}=view3d;
+    lastFrame=view3d;
     track??=cameraTrack(path,parts,start[1]*radians);
     const i=Math.min(Math.floor(progress),path.steps.length-1),t=progress-i;
     const [x,y,z,halfWidth,halfHeight]=track[i].map((v,j)=>v+(track[i+1][j]-v)*t);
@@ -281,6 +286,8 @@ function setup(root) {
       final=fallback=false;
       root.classList.remove('stills');
       reset.hidden=false;
+      // Fetch the stand-ins for the other models that share this stage.
+      root.closest('.ip')?.querySelectorAll('.orbit[data-pose]').forEach(other=>{if(other!==root)other.standIn?.()});
       surface.setAttribute('aria-describedby',keys.id);
       request();
     }catch(error){
@@ -293,6 +300,34 @@ function setup(root) {
       loading=false;
     }
   }
+  // The stage is about to show this model: draw it at once, or stand its own picture in until it can be.
+  root.arrive=()=>{
+    root.classList.add('landed');
+    visible=true;
+    if(!root.classList.contains('ready')&&!fallback&&root.homeBox&&!root.querySelector('.held')){
+      const box=root.homeBox(),held=document.createElement('div');
+      held.className='held';
+      held.style.cssText='left:'+box.x+'px;top:'+box.y+'px;width:'+box.w+'px;height:'+box.h+'px';
+      held.append(root.pose||standIn());
+      surface.append(held);
+      const watch=new MutationObserver(()=>{
+        if(!root.matches('.ready,.stills'))return;
+        watch.disconnect();
+        requestAnimationFrame(()=>requestAnimationFrame(()=>held.remove()));
+      });
+      watch.observe(root,{attributes:true,attributeFilter:['class']});
+    }
+    init();
+    engine?.active(true);
+    request();
+  };
+  function standIn(){
+    if(!root.dataset.pose)return new Image();
+    root.pose??=Object.assign(new Image(),{src:root.dataset.pose,alt:''});
+    root.pose.decode().catch(()=>{});
+    return root.pose;
+  }
+  root.standIn=standIn;
   const observer=new IntersectionObserver(entries=>{
     // A deep link can reveal and scroll to a hidden panel in one frame.
     visible=entries[entries.length-1].isIntersecting;
@@ -349,52 +384,104 @@ function setup(root) {
   }
   reset.addEventListener('click',home);
   const expand=root.querySelector('.expand-view');
-  let returnY=0;
-  function setExpanded(open){
-    if(open){
-      returnY=window.scrollY;
-      document.documentElement.style.overflowAnchor='none';
+  let returnY=0,trip=null;
+  // Full screen: the colored stage grows out of its place in the page while the model, drawn at full
+  // size from the first frame, travels from where it was. Closing is the same way back.
+  function voyage(open,done){
+    const from=trip;
+    const read=el=>{const s=getComputedStyle(el);return {transform:s.transform,...(el===from?.stage?{borderRadius:s.borderRadius}:{})}};
+    const now=from&&new Map(from.list.map(([el])=>[el,read(el)]));
+    from?.list.forEach(([,a])=>a.cancel());
+    const box=root._marker.getBoundingClientRect(),W=root.clientWidth,H=root.clientHeight;
+    const still=Motion.off('view')||!engine||!lastFrame||!inlineRoom||Math.abs(box.width-2-inlineRoom.w)>1||Math.abs(box.height-2-inlineRoom.h)>1;
+    if(still){finishTrip();return done()}
+    const small=framing({...lastFrame,w:inlineRoom.w,h:inlineRoom.h}),large=framing({...lastFrame,w:canvas.clientWidth,h:canvas.clientHeight});
+    const k=small.scale/large.scale;
+    const x=box.left+1+inlineRoom.w/2+small.x-k*(canvas.clientWidth/2+large.x);
+    const y=box.top+1+inlineRoom.h/2-small.y-k*(canvas.clientHeight/2-large.y);
+    let stage=from?.stage;
+    if(!stage){stage=document.createElement('div');stage.className='stage-flight';root.prepend(stage)}
+    root.classList.add('in-flight-full','landed');
+    // The engine measures the canvas on screen; while it travels, it must draw at its resting size.
+    canvas.getBoundingClientRect=()=>new DOMRect(0,0,canvas.clientWidth,canvas.clientHeight);
+    const sx=box.width/W,sy=box.height/H,round=parseFloat(getComputedStyle(root._marker).borderTopLeftRadius)||0;
+    const pieces=[[stage,{transform:'translate('+box.left+'px,'+box.top+'px) scale('+sx+','+sy+')',borderRadius:round/sx+'px / '+round/sy+'px'},{transform:'none',borderRadius:'0px / 0px'}]];
+    const shift={transform:'translate('+x+'px,'+y+'px) scale('+k+')'};
+    for(const el of [canvas,root.querySelector('.part-layer')])if(el)pieces.push([el,shift,{transform:'none'}]);
+    // The buttons go with it, from their old places to their new ones.
+    for(const [el,at] of root._places){
+      const r=el.getBoundingClientRect();
+      if(r.width)pieces.push([el,{transform:'translate('+(box.left+at.x-r.left)+'px,'+(box.top+at.y-r.top)+'px)'},{transform:'none'}]);
     }
-    Motion.lock(open);
-    root.classList.toggle('expanded',open);
-    document.documentElement.classList.toggle('viewing',open);
+    const ms=open?460:380;
+    Motion.busy(ms);
+    const list=pieces.map(([el,a,b])=>[el,el.animate([now?.get(el)||(open?a:b),open?b:a],{duration:ms,easing:Motion.SLIDE,fill:'both'})]);
+    const mine=trip={stage,list};
+    list[0][1].finished.then(()=>{if(trip===mine){finishTrip();done()}},()=>{});
+  }
+  function finishTrip(){
+    trip?.list.forEach(([,a])=>a.cancel());
+    trip?.stage.remove();trip=null;
+    root.classList.remove('in-flight-full');
+    delete canvas.getBoundingClientRect;
+  }
+  // Redraw in this very frame: a resized canvas is empty until it is drawn again.
+  function redraw(){visible=true;engine?.active(true);request()}
+  root.redraw=redraw;
+  function setExpanded(open){
     expand.setAttribute('aria-label',open?'Close expanded view':'Expand view');
     expand.setAttribute('aria-expanded',String(open));
-    if(open) {
-      const marker=document.createElement('div');
-      marker.className='orbit placeholder';
-      root.before(marker);
-      root._marker=marker;
-      root.setAttribute('role','dialog');
-      root.setAttribute('aria-modal','true');
-      root.setAttribute('aria-label','3D assembly');
-      // Full screen keeps the project's own color.
-      for(const name of ['--tint','--soft'])root.style.setProperty(name,getComputedStyle(root).getPropertyValue(name));
-      document.body.append(root);
-      for(const child of document.body.children){
-        if(child!==root && !child.inert){child.inert=true;child.dataset.orbitInert=''}
-      }
-      surface.focus({preventScroll:true});
-    }else{
-      for(const child of document.querySelectorAll('[data-orbit-inert]')){
-        child.inert=false;delete child.dataset.orbitInert;
-      }
-      root.removeAttribute('role');
-      root.removeAttribute('aria-modal');
-      root.removeAttribute('aria-label');
-      root._marker.replaceWith(root);
-      root.style.removeProperty('--tint');root.style.removeProperty('--soft');
-      // Restore layout and scroll together, before the next frame is painted.
-      window.scrollTo({top:returnY,behavior:'instant'});
-      document.documentElement.style.overflowAnchor='';
-      if(!reduced.matches)root.animate([{opacity:0},{opacity:1}],{duration:Motion.base,easing:Motion.enter});
-      expand.focus({preventScroll:true});
+    if(!open)return voyage(false,collapse);
+    if(root._marker)return voyage(true,()=>{});
+    returnY=window.scrollY;
+    document.documentElement.style.overflowAnchor='none';
+    const at=root.getBoundingClientRect();
+    inlineRoom=null;
+    inlineRoom=room(canvas.clientWidth,canvas.clientHeight);
+    root._places=(getComputedStyle(controls).display==='contents'?[...tools.children,...effects.children]:[controls]).map(el=>{const r=el.getBoundingClientRect();return [el,{x:r.left-at.left,y:r.top-at.top}]});
+    Motion.lock(true);
+    if(root.classList.contains('ready'))root.classList.add('landed');
+    // Full screen keeps the project's own color.
+    for(const name of ['--tint','--soft'])root.style.setProperty(name,getComputedStyle(root).getPropertyValue(name));
+    const marker=document.createElement('div');
+    marker.className='orbit placeholder';
+    root.before(marker);
+    root._marker=marker;
+    root.classList.add('expanded');
+    document.documentElement.classList.add('viewing');
+    root.setAttribute('role','dialog');
+    root.setAttribute('aria-modal','true');
+    root.setAttribute('aria-label','3D assembly');
+    document.body.append(root);
+    for(const child of document.body.children){
+      if(child!==root && !child.inert){child.inert=true;child.dataset.orbitInert=''}
     }
-    request();
+    surface.focus({preventScroll:true});
+    redraw();
+    voyage(true,()=>{});
   }
-  expand.addEventListener('click',()=>setExpanded(!root.classList.contains('expanded')));
+  function collapse(){
+    Motion.lock(false);
+    root.classList.remove('expanded');
+    document.documentElement.classList.remove('viewing');
+    for(const child of document.querySelectorAll('[data-orbit-inert]')){
+      child.inert=false;delete child.dataset.orbitInert;
+    }
+    root.removeAttribute('role');
+    root.removeAttribute('aria-modal');
+    root.removeAttribute('aria-label');
+    root._marker.replaceWith(root);
+    root._marker=null;inlineRoom=null;
+    root.style.removeProperty('--tint');root.style.removeProperty('--soft');
+    // Restore layout and scroll together, before the next frame is painted.
+    window.scrollTo({top:returnY,behavior:'instant'});
+    document.documentElement.style.overflowAnchor='';
+    expand.focus({preventScroll:true});
+    redraw();
+  }
+  expand.addEventListener('click',()=>setExpanded(expand.getAttribute('aria-expanded')!=='true'));
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape' && root.classList.contains('expanded')){e.preventDefault();setExpanded(false)}
+    if(e.key==='Escape' && root.classList.contains('expanded')){e.preventDefault();if(expand.getAttribute('aria-expanded')==='true')setExpanded(false)}
   });
   root.addEventListener('wheel',event=>{
     if(!event.ctrlKey || fallback || !event.cancelable)return;
