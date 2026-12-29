@@ -195,6 +195,8 @@ function words(card){
   copy.querySelector('.th').style.visibility='hidden';
   box.className='words';box.style.width=r.w+'px';box.style.height=r.h+'px';box.inert=true;
   box.append(copy);
+  // Buttons that stand on the card but outside its own button go with the words.
+  const extra=card.closest('.it')?.querySelector(':scope>.picker');if(extra)box.append(extra.cloneNode(true));
   return box;
 }
 function travel(open){
@@ -206,7 +208,7 @@ function travel(open){
   // The card itself opens into the page. Its edges move out over the list, uncovering the finished page,
   // while the product travels to its place. Nothing is ever empty, and old and new words never overlap.
   const start=open?page.start:null,thumb=page.real,target=landing(item),button=slot.querySelector('.ib');
-  const card=start?start.card:rect(button),full={x:0,y:0,w:innerWidth,h:innerHeight},round=parseFloat(getComputedStyle(button).borderRadius)||20;
+  const card=start?start.card:rect(button),full={x:0,y:0,w:innerWidth,h:innerHeight},round=parseFloat(getComputedStyle(button).borderRadius)||0;
   const stage=target.stage?rect(target.stage):{...card,y:-card.h},lift=target.stage&&(target.stage.closest('.product,.render-stage')||target.stage);
   // A stage that has been scrolled away waits just above the screen.
   const shift=Math.max(0,-stage.h-stage.y);stage.y+=shift;

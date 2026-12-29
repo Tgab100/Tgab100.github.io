@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="keep-name keep-band keep-colors">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,10 +21,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
 <link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon-precomposed.png?v=4">
 <link rel="manifest" href="site.webmanifest?v=4">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0b0a10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital@1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{color-scheme:light;--bg:#fff;--bg2:#f4f7fd;--ink:#102144;--mut:#526180;--line:#dbe3ef;--acc:#204ce1;--stage:#d8eaff}
@@ -194,19 +194,18 @@ p,li{text-wrap:pretty}
  <ul><li><a href="#about">About</a></li><li><a href="Taylor%20Gabaldon%20-%20Resume.pdf" target="_blank" rel="noopener">Resume<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 <main>
-<header class="grid-head w">
- <h1>Taylor <em>Gabaldon</em></h1>
- <div>
-  <b>MedTech Design Engineer</b>
-  <p class="years">7+ years of mechanical and electrical design experience.</p>
- </div>
+<header class="grid-head hero">
+ <i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i>
+ <div class="slab"><h1>Taylor Gabaldon</h1>
+  <p><b>MedTech Design Engineer</b><br>7+ years of mechanical and electrical design experience.</p></div>
+ <div class="xray" role="img" aria-label="Falcon drone. Its shell turns clear to show the battery and electronics." data-solid="img/falcon_solid.webp" data-clear="img/falcon_clear.webp" data-path=".56,.44 .47,.62 .38,.78 .47,.66 .60,.46 .68,.30"><canvas></canvas></div>
 </header>
-<section id="work" class="w" aria-label="Projects">
+<section id="work" aria-label="Projects">
  <div class="ihd"><h2 class="lab">Selected work</h2><button class="all" id="all" aria-pressed="false">Expand all</button></div>
  <div class="acc" id="acc">
- <div class="it" id="syringe-pumps">
+ <div class="it" id="syringe-pumps" data-p="pump" data-wide>
   <h2 class="ih">
- <button class="ib" aria-expanded="false" aria-controls="p-syringe-pumps" data-img="img/card_syringe.webp"><img class="th" src="img/card_syringe.webp" alt="" loading="lazy"><span>Handheld Syringe Pumps</span><em>Drug delivery&nbsp;· professional work</em><i class="pm" aria-hidden="true"></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-syringe-pumps" data-p="pump" data-img="img/card_syringe.webp"><img class="th" src="img/card_syringe.webp" alt="" loading="lazy"><span>Handheld Syringe Pumps</span><em>Drug delivery&nbsp;· professional work</em><small class="fact"><b>100 µL</b> dose per actuation</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
   <div class="ip" id="p-syringe-pumps" role="region" aria-label="Handheld Syringe Pumps" hidden>
  <div class="ipi">
 <div class="choices" role="tablist" aria-label="Pump mechanism">
@@ -279,9 +278,9 @@ p,li{text-wrap:pretty}
 </div>
   </div></div>
  </div>
- <div class="it" id="assembly-fixture">
+ <div class="it" id="assembly-fixture" data-p="fixture">
   <h2 class="ih">
- <button class="ib" aria-expanded="false" aria-controls="p-assembly-fixture" data-img="img/card_fixture.webp"><img class="th" src="img/card_fixture.webp" alt="" loading="lazy"><span>Cleanroom Assembly Fixture</span><em>Manufacturing&nbsp;· professional work</em><i class="pm" aria-hidden="true"></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-assembly-fixture" data-p="fixture" data-img="img/card_fixture.webp"><img class="th" src="img/card_fixture.webp" alt="" loading="lazy"><span>Cleanroom Assembly Fixture</span><em>Manufacturing&nbsp;· professional work</em><small class="fact"><b>&lt;10 s</b> measured cycle time</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
   <div class="ip" id="p-assembly-fixture" role="region" aria-label="Cleanroom Assembly Fixture" hidden>
  <div class="ipi">
 <div class="product">
@@ -313,9 +312,9 @@ p,li{text-wrap:pretty}
 </div>
   </div></div>
  </div>
- <div class="it" id="smart-planter">
+ <div class="it" id="smart-planter" data-p="planter">
   <h2 class="ih">
- <button class="ib" aria-expanded="false" aria-controls="p-smart-planter" data-img="img/card_pot.webp?v=2"><img class="th" data-fly="img/fly_pot.webp" src="img/card_pot.webp?v=2" alt="" loading="lazy"><span>Self-Watering Smart Planter</span><em>Electronics&nbsp;· independent project</em><i class="pm" aria-hidden="true"></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-smart-planter" data-p="planter" data-img="img/card_pot.webp?v=2"><img class="th" data-fly="img/fly_pot.webp" src="img/card_pot.webp?v=2" alt="" loading="lazy"><span>Self-Watering Smart Planter</span><em>Consumer electronics&nbsp;· independent project</em><small class="fact"><b>6+ months</b> estimated battery life</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
   <div class="ip" id="p-smart-planter" role="region" aria-label="Self-Watering Smart Planter" hidden>
  <div class="ipi">
  <div class="render-stage">
@@ -356,9 +355,14 @@ p,li{text-wrap:pretty}
  </section>
   </div></div>
  </div>
- <div class="it" id="drones">
+ <div class="it" id="drones" data-p="drones" data-wide>
   <h2 class="ih">
- <button class="ib" aria-expanded="false" aria-controls="p-drones" data-img="img/card_drones.webp?v=3"><img class="th" data-fly="img/fly_drones.webp" src="img/card_drones.webp?v=3" alt="" loading="lazy"><span>FPV Drones</span><em>Aerial systems&nbsp;· independent project</em><i class="pm" aria-hidden="true"></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-drones" data-p="drones" data-img="img/card_drones.webp?v=3"><img class="th" data-fly="img/lit_fal_fly.webp" src="img/lit_fal.webp" alt="" loading="lazy"><span>FPV Drones</span><em>Aerial systems&nbsp;· independent project</em><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
+  <div class="picker" role="group" aria-label="Pick a drone">
+   <button type="button" data-build="fin" data-tab="tab-five-inch" aria-pressed="false"><b>5-inch</b><small>~8 min, 1 km</small></button>
+   <button type="button" data-build="sky" data-tab="tab-skyhopper" aria-pressed="false"><b>Skyhopper</b><small>~15 min, 2 km</small></button>
+   <button type="button" data-build="fal" data-tab="tab-falcon" aria-pressed="true"><b>Falcon</b><small>20 min, 3 km</small></button>
+  </div>
   <div class="ip" id="p-drones" role="region" aria-label="FPV Drones" hidden>
  <div class="ipi">
 <div class="builds" id="compare-builds" role="tablist" aria-label="FPV drone builds">
@@ -474,22 +478,22 @@ p,li{text-wrap:pretty}
  <div class="about">
   <div class="me"><img src="img/headshot_cut.webp" alt="Taylor Gabaldon"></div>
   <div class="bio">
-   <h2>About <em>me</em></h2>
-   <p class="quote">&ldquo;I am passionate about delivering robust technical solutions that do not compromise on end-user experience or visual refinement.&rdquo;</p>
+   <h2>About me</h2>
+   <p class="quote"><i style="--n:0">I</i> <i style="--n:1">am</i> <i style="--n:2">passionate</i> <i style="--n:3">about</i> <i style="--n:4">delivering</i> <i style="--n:5">robust</i> <i style="--n:6">technical</i> <i style="--n:7">solutions</i> <i style="--n:8">that</i> <i style="--n:9">do</i> <i style="--n:10">not</i> <i style="--n:11">compromise</i> <i style="--n:12">on</i> <i style="--n:13">end-user</i> <i style="--n:14">experience</i> <i style="--n:15">or</i> <i style="--n:16">visual</i> <i style="--n:17">refinement.</i></p>
   </div>
  </div>
  <div class="cols">
-    <div><h3>Experience</h3><ul class="xp">
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/medline.webp" alt=""></i><div>Design Engineer<small>Medline</small></div><span>2025 – Present</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Lead design for new and existing products across Urology, Primary Care, Anesthesia, Personal Care and R&amp;O.</li><li>Conduct interviews and field visits to identify difficulties people encounter when using medical devices.</li><li>Build master surface models and design parts for injection molding, blow molding, vacuum casting, sheet metal fabrication, metal casting and machining.</li><li>Use FEA and Moldflow to compare designs and build working prototypes with MJF, SLS, FDM and SLA printing.</li><li>Trace user needs through design inputs and outputs. Prepare risk questionnaires, aFMEAs, dFMEAs and pFMEAs.</li><li>Develop test methods, build fixtures and analyze feasibility data in Minitab to set verification acceptance criteria.</li><li>Plan and conduct verification and validation testing to ASTM and ISO standards.</li><li>Work with domestic and international suppliers on product development.</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/sanner.webp" alt=""></i><div>Design Engineer<small>Sanner (formerly Gilero)</small></div><span>2022 – 2025</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Designed mechanical and electromechanical components and fixtures for Class I–III medical devices.</li><li>Used FEA and topology optimization to refine critical parts. Designed components for machining, injection molding, 3D printing, sheet metal fabrication and vacuum casting.</li><li>Fabricated metal, plastic and wood parts in-house using lathes, mills, CNC routers and five-axis CNC machines.</li><li>Analyzed experimental data in Python, LabVIEW and MATLAB.</li><li>Documented user and product requirements, FMEAs and traceability matrices in design history files.</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/wellair.webp" alt=""></i><div>R&amp;D Engineer<small>WellAir</small></div><span>2021 – 2022</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Created CAD models and engineering drawings for hundreds of product components.</li><li>Designed test fixtures in SOLIDWORKS, developed test methods and wrote engineering reports.</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/410medical.webp" alt=""></i><div>R&amp;D Intern<small>410 Medical</small></div><span>2021</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Characterized the thermal performance of LifeFlow-compatible products and wrote engineering evaluations.</li><li>Programmed an Arduino Uno to collect sensor data and control motors in test fixtures.</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/ncstate_unc.webp" alt=""></i><div>Graduate Researcher<small>NC State / UNC</small></div><span>2019 – 2020</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Used FEA to analyze cell movement, modeled optical reflections in COMSOL and tested photolithography methods in Dr. Wesley Legant’s lab.</li><li>Studied survival after cryoablation and interleukin-12 treatment in Dr. David Zaharoff’s lab.</li><li>Studied lung repair in pulmonary fibrosis using lung spheroid cell secretome and exosomes in Dr. Ke Cheng’s lab.</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/sandia.webp" alt=""></i><div>Student Research Intern<small>Sandia National Laboratories</small></div><span>2017 – 2019</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Led long-term studies of mechanical degradation in epoxy formulations.</li><li>Wrote Python scripts to process and analyze large datasets.</li></ul></details></li>
+    <div class="jobs"><h3>Experience</h3><ul class="xp">
+     <li class="lgi xd"><details open><summary><div><b>Medline</b><small>Design Engineer</small></div><span>2025 – Present</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Lead design for new and existing products across Urology, Primary Care, Anesthesia, Personal Care and R&amp;O.</li><li>Conduct interviews and field visits to identify difficulties people encounter when using medical devices.</li><li>Build master surface models and design parts for injection molding, blow molding, vacuum casting, sheet metal fabrication, metal casting and machining.</li><li>Use FEA and Moldflow to compare designs and build working prototypes with MJF, SLS, FDM and SLA printing.</li><li>Trace user needs through design inputs and outputs. Prepare risk questionnaires, aFMEAs, dFMEAs and pFMEAs.</li><li>Develop test methods, build fixtures and analyze feasibility data in Minitab to set verification acceptance criteria.</li><li>Plan and conduct verification and validation testing to ASTM and ISO standards.</li><li>Work with domestic and international suppliers on product development.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><div><b>Sanner (formerly Gilero)</b><small>Design Engineer</small></div><span>2022 – 2025</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Designed mechanical and electromechanical components and fixtures for Class I–III medical devices.</li><li>Used FEA and topology optimization to refine critical parts. Designed components for machining, injection molding, 3D printing, sheet metal fabrication and vacuum casting.</li><li>Fabricated metal, plastic and wood parts in-house using lathes, mills, CNC routers and five-axis CNC machines.</li><li>Analyzed experimental data in Python, LabVIEW and MATLAB.</li><li>Documented user and product requirements, FMEAs and traceability matrices in design history files.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><div><b>WellAir</b><small>R&amp;D Engineer</small></div><span>2021 – 2022</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Created CAD models and engineering drawings for hundreds of product components.</li><li>Designed test fixtures in SOLIDWORKS, developed test methods and wrote engineering reports.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><div><b>410 Medical</b><small>R&amp;D Intern</small></div><span>2021</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Characterized the thermal performance of LifeFlow-compatible products and wrote engineering evaluations.</li><li>Programmed an Arduino Uno to collect sensor data and control motors in test fixtures.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><div><b>NC State / UNC</b><small>Graduate Researcher</small></div><span>2019 – 2020</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Used FEA to analyze cell movement, modeled optical reflections in COMSOL and tested photolithography methods in Dr. Wesley Legant’s lab.</li><li>Studied survival after cryoablation and interleukin-12 treatment in Dr. David Zaharoff’s lab.</li><li>Studied lung repair in pulmonary fibrosis using lung spheroid cell secretome and exosomes in Dr. Ke Cheng’s lab.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><div><b>Sandia National Laboratories</b><small>Student Research Intern</small></div><span>2017 – 2019</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Led long-term studies of mechanical degradation in epoxy formulations.</li><li>Wrote Python scripts to process and analyze large datasets.</li></ul></details></li>
     </ul>
-    <h3>Education</h3><ul class="xp">
-     <li class="lgi"><i class="lg im" aria-hidden="true"><img src="img/logo/ncstate.webp" alt=""></i><div>M.S. Biomedical Engineering<small>North Carolina State University<br>Medical&nbsp;Device&nbsp;Development<br>GPA 4.0, summa cum laude</small></div><span>2020 – 2021</span></li>
-     <li class="lgi"><i class="lg im" aria-hidden="true"><img src="img/logo/unm.webp" alt=""></i><div>B.S. Chemical Engineering<small>University of New Mexico<br>Bioengineering<br>GPA 3.97, summa cum laude</small></div><span>2015 – 2019</span></li>
+    </div><div><h3>Education</h3><ul class="xp">
+     <li class="lgi"><div>M.S. Biomedical Engineering<small>North Carolina State University<br>Medical&nbsp;Device&nbsp;Development<br>GPA 4.0, summa cum laude</small></div><span>2020 – 2021</span></li>
+     <li class="lgi"><div>B.S. Chemical Engineering<small>University of New Mexico<br>Bioengineering<br>GPA 3.97, summa cum laude</small></div><span>2015 – 2019</span></li>
     </ul></div>
     <div><h3>Skills</h3><dl class="sk">
      <div><dt>Design</dt><dd>SOLIDWORKS, surfacing, tolerance analysis, nonlinear FEA, Moldflow</dd></div>
@@ -497,9 +501,9 @@ p,li{text-wrap:pretty}
      <div><dt>Electrical</dt><dd>Electrical system design, PCB design, soldering</dd></div>
      <div><dt>Programming</dt><dd>C++ (Arduino), Python, MATLAB, JavaScript, Firebase, Git and GitHub</dd></div>
     </dl>
-    <h3>Certifications</h3><ul class="xp">
-     <li class="lgi"><i class="lg im" aria-hidden="true"><img src="img/logo/solidworks.webp" alt=""></i><div>CSWP<small>Certified SOLIDWORKS Professional<br>C&#8209;RF5B3CNE2J</small></div><span></span></li>
-     <li class="lgi"><i class="lg im" aria-hidden="true"><img src="img/logo/solidworks.webp" alt=""></i><div>CSWP&#8209;SU<small>SOLIDWORKS Surfacing Professional<br>C&#8209;V9MUBGN5P7</small></div><span></span></li>
+    </div><div><h3>Certifications</h3><ul class="xp">
+     <li class="lgi"><div>CSWP<small>Certified SOLIDWORKS Professional<br>C&#8209;RF5B3CNE2J</small></div><span></span></li>
+     <li class="lgi"><div>CSWP&#8209;SU<small>SOLIDWORKS Surfacing Professional<br>C&#8209;V9MUBGN5P7</small></div><span></span></li>
     </ul>
     <h3>Awards</h3><ul class="xp">
      <li><div>Smart bag valve mask<small>First in category and $15,000 in funding, NC&nbsp;State&nbsp;eGames</small></div><span>2022</span></li>
@@ -507,13 +511,14 @@ p,li{text-wrap:pretty}
  </div>
 </div></section>
 
-<section class="contact" id="contact"><div class="w">
- <h2>Get in <em>touch</em></h2>
- <div class="btns"><a class="btn main" href="mailto:taylor.gabaldon@gmail.com" draggable="false">taylor.gabaldon@gmail.com</a><a class="btn q" href="https://www.linkedin.com/in/taylor-gabaldon-729202137/" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="btn q" href="Taylor%20Gabaldon%20-%20Resume.pdf" target="_blank" rel="noopener">Resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+<section class="contact" id="contact"><div class="reel" aria-hidden="true"><p>Get in touch <i>✱</i> Get in touch <i>✱</i> Get in touch</p></div><div class="w">
+ <h2 class="spoken">Get in touch</h2>
+ <div class="btns"><a class="btn main" href="mailto:taylor.gabaldon@gmail.com" draggable="false">taylor.gabaldon@gmail.com<i class="go" aria-hidden="true"></i></a><a class="btn q" href="https://www.linkedin.com/in/taylor-gabaldon-729202137/" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="btn q" href="Taylor%20Gabaldon%20-%20Resume.pdf" target="_blank" rel="noopener">Resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
 </div></section>
 </main>
 
 <link rel="stylesheet" href="directions.css?v=3">
+<link rel="stylesheet" href="studio.css?v=1">
 <script src="motion.js?v=4"></script>
 <script src="directions.js?v=3"></script>
 <script>
@@ -857,6 +862,8 @@ syncNav();
 <script src="model3d.js?v=2"></script>
 <script src="orbit.js?v=19"></script>
 <script src="portfolio.js?v=5"></script>
+<script src="xray.js?v=1"></script>
+<script src="studio.js?v=1"></script>
 
 </body>
 </html>
