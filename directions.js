@@ -236,6 +236,7 @@ function travel(open){
   // while the product travels to its place. Nothing is ever empty, and old and new words never overlap.
   const start=open?page.start:null,thumb=page.real,target=landing(item),button=slot.querySelector('.ib');
   const card=start?start.card:rect(button),full={x:0,y:0,w:innerWidth,h:innerHeight},round=parseFloat(getComputedStyle(button).borderRadius)||0;
+  const corner=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--panel-radius'))||round;
   const stage=target.stage?rect(target.stage):{...card,y:-card.h},lift=target.stage&&(target.stage.closest('.product,.render-stage')||target.stage);
   // Closing from further down the page, the stage is out of sight. Then whatever is on screen turns into the card.
   const away=!open&&(!target.stage||stage.y+stage.h*.55<0);
@@ -277,6 +278,7 @@ function travel(open){
     const t=open?at:1-at,q=mix(card,stage,t),c=mix(card,full,t);
     for(const [k,name] of [['x','left'],['y','top'],['w','width'],['h','height']])bg.style[name]=q[k]+'px';
     bg.style.setProperty('--at',t*100+'%');
+    bg.style.borderRadius=round+(corner-round)*t+'px';
     bg.style.setProperty('--model-center',glow[0]+(50-glow[0])*t+'% '+(glow[1]+(45-glow[1])*t)+'%');
     item.style.clipPath='inset('+c.y+'px '+(innerWidth-c.x-c.w)+'px '+(innerHeight-c.y-c.h)+'px '+c.x+'px round '+round*(1-t)+'px)';
     // The soft edge is absent while the card is a card, and gone again once the page fills the screen.

@@ -15,7 +15,7 @@
 html,main{overflow-x:clip}
 body{font-weight:500;letter-spacing:-.012em;line-height:1.4;color:var(--ink)}
 .w{max-width:none;padding-inline:var(--g)}
-.pumps{--tint:#ff7f50}.fixture{--tint:#a8d8fb}.planter{--tint:#2ea566}.drone{--tint:#ffdc52}.pj{--soft:var(--stage)}
+.pumps{--tint:#ff7f50;--pale:#ffd3c1}.fixture{--tint:#a8d8fb;--pale:#e3f3fe}.planter{--tint:#2ea566;--pale:#bfe6cd}.drone{--tint:#ffdc52;--pale:#fff1b8}.pj{--soft:var(--stage)}
 .pj .it{--soft:var(--stage);--tint:inherit}
 #syringe-pumps{--tint:#ff7f50;--soft:var(--stage)}#assembly-fixture{--tint:#a8d8fb;--soft:var(--stage)}#smart-planter{--tint:#2ea566;--soft:var(--stage)}#drones{--tint:#ffdc52;--soft:var(--stage)}
 .spoken-only,.lead .it:not(.sheet) .ib[aria-expanded=false] :is(span,em),.words .ih:not(.foot) :is(span,em){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -267,3 +267,47 @@ body{font-weight:500;letter-spacing:-.012em;line-height:1.4;color:var(--ink)}
 /* What stands in front of a block steps aside while the block opens, instead of being cut off by it. */
 .lead>.phone,.d3>.num{transition:opacity .18s linear}
 .lead:has(.sheet)>.phone,.d3:has(.sheet)>.num,.pumps .lead:has(.sheet)>.num{opacity:0;z-index:45}
+
+/* Shapes from the parts. Each is two tones of one color with a little black, and they touch. The wheel holds the dose it delivers, a knurled knob holds the portrait. */
+.sh{display:block;width:100%;aspect-ratio:1;overflow:visible}
+.idx{grid-template-columns:repeat(4,1fr);margin-top:calc(6.4*var(--u))}
+.k,.k.pumps,.k.fixture,.k.planter,.k.drone{display:block;height:auto;padding:0;background:none;border-radius:0;--blades:0;text-align:center}
+.k b{max-width:8.6em;margin:16px auto 0}.k .long{display:block}.k .short{display:none}
+.k img{bottom:auto;top:calc(23.4*var(--u)/2);translate:-50% -50%}
+.k.pumps img{width:calc(25*var(--u))}.k.fixture img{width:calc(20*var(--u));height:auto}.k.planter img{height:calc(17.5*var(--u))}.k.drone img{width:calc(25*var(--u));bottom:auto}
+
+.dose{position:absolute;left:50%;bottom:0;width:var(--s);--s:calc(23*var(--u))}
+.dose .sh{--ink:none}
+.pumps .lead .dose .num{position:absolute;inset:0;margin:0;padding:0;display:grid;align-content:center;justify-items:center;text-align:center}
+.dose .num b{font-size:calc(.27*var(--s))}.dose .num>span{margin-top:4px;color:var(--ink);max-width:7em;line-height:1.2}
+
+.behind,.sh.in{position:absolute;pointer-events:none}
+:is(.fixture,.planter) .lead .it:not(.sheet){width:var(--d);height:var(--d);margin:0}
+:is(.fixture,.planter) .lead .it:not(.sheet) .ib[aria-expanded=false]{border-radius:calc(var(--d)/2)}
+.ih:not(.foot):has(>.ib[aria-expanded=true]) .sh.in,.foot .sh.in{display:none}
+.fixture .lead{--d:calc(42*var(--u));justify-self:end}.sh.in{inset:0}
+.planter .lead{--d:calc(45*var(--u));height:calc(53*var(--u))}
+.planter .lead>.phone{right:auto;left:calc(48.5*var(--u))}
+.planter .it:not(.sheet){left:calc(.0814*var(--d));top:calc(2*var(--u))}
+.planter .it:not(.sheet) .th{width:calc(40*var(--u))!important;left:calc(2.5*var(--u));top:calc(-3.5*var(--u))}
+.planter .behind{width:calc(var(--d)/.86);left:0;top:calc(2*var(--u) - .0814*var(--d))}.planter .sh.in{inset:-8.14%;width:auto}
+
+.me{position:relative;overflow:visible;height:auto;width:var(--m);--m:calc(41*var(--u));aspect-ratio:1;border-radius:0;--tint:var(--blue);--pale:#cfc6ff}.me::before{content:none}
+.me .sh{--ink:none}
+.cut{position:absolute;left:12%;right:12%;top:-6%;bottom:12%;overflow:hidden;border-radius:0 0 calc(.38*var(--m)) calc(.38*var(--m))}
+.me img{position:absolute;left:50%;translate:-50%;bottom:0;width:122%;height:auto}
+
+.contact .w{position:relative}
+.four{position:absolute;right:var(--g);top:50%;translate:0 -50%;width:calc(27*var(--u));display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:700px){
+ .idx{grid-template-columns:1fr 1fr;row-gap:18px;margin-top:32px}
+ .k{height:auto;margin:0}.k .long{display:none}.k .short{display:block;position:static;margin-top:8px}.k img,.k.drone img{top:calc((50vw - 16px)/2)}
+ .k.pumps img{width:47vw}.k.fixture img{width:38vw;height:auto}.k.planter img{height:34vw}.k.drone img{width:48vw}
+ .pumps .lead{height:108vw}.dose{--s:47vw;left:auto;right:0;top:55vw;bottom:auto}
+ .fixture .lead{--d:88vw;padding-top:14vw}.fixture .it:not(.sheet){margin-left:auto!important}.fixture .it:not(.sheet) .th{width:94vw!important;left:-4vw;top:-13vw}
+ .planter .lead{--d:78vw;height:142vw;margin-top:40px}.planter .it:not(.sheet){top:8vw}.planter .behind{top:calc(8vw - .0814*var(--d))}
+ .planter .it:not(.sheet) .th{width:71vw!important;left:3.5vw;top:-7vw}
+ .planter .lead>.phone{left:auto;right:0}
+ .me{--m:calc(100vw - 32px);margin-inline:auto}
+ .four{position:static;translate:none;width:auto;grid-template-columns:repeat(4,1fr);margin-bottom:36px}
+}
