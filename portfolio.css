@@ -18,13 +18,18 @@ button,a{-webkit-tap-highlight-color:transparent}
 .nav .brand b{letter-spacing:inherit}
 .nav .brand b{font-size:17px;font-weight:600}
 .nav .brand::before{content:"";width:34px;height:34px;background:center/contain no-repeat url("logo.svg")}
-.grid-head{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin-block:clamp(46px,5vw,90px) clamp(38px,4vw,65px)}
-.grid-head h1,#about h2,.contact h2{margin:0;font:700 clamp(52px,6.7vw,110px)/1 var(--sans);letter-spacing:-.05em;word-spacing:.035em}
-.grid-head h1 em,#about h2 em,.contact h2 em{font:italic 1.03em/.9 var(--serif);color:var(--blue);letter-spacing:-.055em}
-.grid-head b{font-weight:600;font-size:20px;letter-spacing:-.02em}
+.grid-head{margin-block:clamp(40px,4.4vw,76px) clamp(38px,4vw,65px)}
+.grid-head h1{margin-block:0 14px;font:700 clamp(44px,5.6vw,80px)/1 var(--sans);letter-spacing:-.05em;word-spacing:.035em}
+/* The serif is Taylor's signature, so it appears on the name and nowhere else. */
+.grid-head h1 em{font:italic 1.03em/.9 var(--serif);color:inherit;letter-spacing:-.055em}
+.grid-head b{display:block;font-weight:600;font-size:clamp(22px,2vw,28px);line-height:1.25;letter-spacing:-.025em}
+#about h2,.contact h2{margin:0;font:600 clamp(32px,3.6vw,48px)/1.05 var(--sans);letter-spacing:-.04em}
+#about h2 em,.contact h2 em{font:inherit;color:inherit}
+/* Preview switch: today's violet name. */
+.keep-name .grid-head h1 em{color:var(--blue)}
 .grid-head h1{white-space:nowrap}
 .key-skills{
- display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;max-width:21em;
+ display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;max-width:none;
  list-style:none;margin:9px 0 0;padding:0;
  font-size:clamp(14px,1.1vw,16px);font-weight:500;color:var(--mut);line-height:1.45
 }
@@ -142,7 +147,7 @@ body{font-size:var(--body-size)}
 }
 @media(max-width:1050px){
  .grid-head{grid-template-columns:1fr auto;gap:18px}
- .grid-head h1,#about h2,.contact h2{font-size:6.4vw}
+ 
  .ib{grid-template-columns:1.25fr 1fr 52px}
  .ib span{font-size:35px}
 }
@@ -155,9 +160,8 @@ body{font-size:var(--body-size)}
  .orbit{height:min(78vw,62svh)}
 }
 @media(max-width:700px){
- .grid-head{display:block;margin-block:30px 30px}
- .grid-head h1,#about h2,.contact h2{font-size:clamp(35px,11vw,56px);margin-bottom:20px}
- .grid-head b{font-size:17px}
+ .grid-head{margin-block:30px}
+ .grid-head h1{font-size:clamp(35px,11.6vw,56px);margin-bottom:12px}
  .ihd{padding:0 0 14px}
  .w{padding-inline:19px}
  .nav .brand{gap:6px;font-size:16px}
