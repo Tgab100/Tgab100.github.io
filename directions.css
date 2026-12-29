@@ -52,3 +52,9 @@
  width:9px;height:9px;margin:-4.5px 0 0 -1px;background:none;border:solid var(--ink);border-width:2px 2px 0 0;border-radius:1px;transform:rotate(45deg)}
 
 .acc .ib .pm::before,.acc .ib .pm::after{transition:none}
+
+/* An experience entry opening */
+.xp li.xd{position:relative}
+.row-cover{position:absolute;left:0;right:0;background:white;pointer-events:none}
+.row-cover::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:12px;background:linear-gradient(#fff0,#fff)}
+.xd details .pm::before,.xd details .pm::after{transition:transform var(--row,.3s) var(--row-ease,ease)}

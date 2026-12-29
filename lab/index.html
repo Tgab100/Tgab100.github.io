@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>See-through opening</title>
+<style>
+body{margin:0;background:#fff;color:#1c1924;font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.03em}
+.hero{height:100svh;min-height:560px;box-sizing:border-box;padding:84px max(19px,5vw) 0;position:relative;overflow:hidden;background:radial-gradient(90% 70% at 50% 66%,#fff 0,#d9cdff 52%,#8f74ff 118%)}
+h1{margin:0;font-size:clamp(62px,14.5vw,210px);line-height:.88;font-weight:650;letter-spacing:-.065em}
+h1 i{font-family:"Source Serif 4",Georgia,serif;font-weight:400;color:#4f2ee8;letter-spacing:-.06em}
+p{font-size:clamp(20px,2vw,28px);font-weight:600;margin:18px 0 0}
+.xray{position:absolute;left:50%;bottom:9svh;width:max(118vw,min(1180px,96vw));aspect-ratio:1600/706;transform:translateX(-50%);touch-action:pan-y;--lens-edge:#4f2ee8;cursor:crosshair}
+@media(min-width:900px){.xray{width:min(82vw,1500px,150svh);left:58%;bottom:3svh}}
+.xray canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.next{height:120vh}
+</style>
+<div class="hero"><h1>Taylor<br><i>Gabaldon</i></h1><p>MedTech Design Engineer</p>
+<div class="xray" role="img" aria-label="Falcon drone. Its shell turns clear to show the battery and electronics." data-solid="img/falcon_solid.webp" data-clear="img/falcon_clear.webp" data-path=".62,.36 .47,.62 .40,.80 .52,.62 .64,.44 .69,.28"><canvas></canvas></div></div><div class="next"></div>
+<script src="xray.js"></script>
