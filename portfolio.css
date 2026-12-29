@@ -116,8 +116,8 @@ html.viewing,html.viewing body{overflow:hidden;overscroll-behavior:none}
 .me{width:100%;aspect-ratio:1;border-radius:var(--panel-radius);background:linear-gradient(150deg,#e3dcff,#9680ff)}
 .quote{font-size:clamp(21px,2vw,30px);font-weight:400;letter-spacing:-.03em;color:var(--ink);max-width:48ch;line-height:1.38;margin:24px 0 0}
 .cols{margin-top:clamp(42px,5vw,72px);grid-template-columns:1.12fr 1fr;gap:clamp(44px,7vw,110px)}
-.cols h4{font-size:var(--section-size);font-weight:600;line-height:1.2;letter-spacing:var(--track);color:var(--ink);margin:0 0 20px}
-.cols h4:not(:first-child){margin-top:44px}
+.cols h3{font-size:var(--section-size);font-weight:600;line-height:1.2;letter-spacing:var(--track);color:var(--ink);margin:0 0 20px}
+.cols h3:not(:first-child){margin-top:44px}
 .sk{border-top:1px solid var(--line);padding-top:16px}
 .sk ul{gap:5px}
 .xd summary{padding-block:14px}
