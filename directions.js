@@ -115,7 +115,7 @@ const hide=(t,on)=>{t.picture?.classList.toggle('in-flight',on);live(t.orbit)?.c
 
 // --- Projects ---------------------------------------------------------------
 let page=null;   // {item,slot,flight}
-const others=item=>[...document.querySelectorAll('.nav,.grid-head,.ihd,.it,.others,#about,#contact')].filter(el=>el!==item);
+const others=item=>[...document.querySelectorAll('.nav,.grid-head,.ihd,.it,.hd2,.num,.nums,.peek,.bar,.others,#about,#contact')].filter(el=>el!==item);
 function state(item,open){
   const header=item.querySelector('.ib'),panel=item.querySelector('.ip');
   header.setAttribute('aria-expanded',open);
@@ -221,6 +221,8 @@ function words(card){
   copy.querySelector('.th').style.visibility='hidden';
   box.className='words';box.style.width=r.w+'px';box.style.height=r.h+'px';box.inert=true;
   box.append(copy);
+  // Buttons that stand on the card but outside its own button go with the words.
+  const extra=card.closest('.it')?.querySelector(':scope>.picker');if(extra)box.append(extra.cloneNode(true));
   return box;
 }
 function travel(open){
@@ -264,7 +266,7 @@ function travel(open){
     if(target.rest)for(const el of target.stage.querySelectorAll('canvas,.part-layer'))fade(el,0,1,.8,1)}
   else{target.stage.classList.add('clear');lift.classList.add('lift');hide(target,true)}
   // Labels and buttons on the stage come with the page around them, and go before the product leaves.
-  if(lift&&!away)for(const el of lift.querySelectorAll('.results,.orbit-controls,.orbit:not(.interacted) .drag-hint')){
+  if(lift&&!away)for(const el of lift.querySelectorAll('.results,.orbit-controls,.orbit-tools,.effects,.orbit:not(.interacted) .drag-hint')){
     fade(el,0,el.matches('.drag-hint')?.8:1,open?.35:.75,open?.75:1);
     // Safari shows the first frame before a delayed fade takes hold.
     if(open){el.style.opacity=0;requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.opacity=''})))}
@@ -272,6 +274,7 @@ function travel(open){
   flight.push(drive(bg,ms,at=>{
     const t=open?at:1-at,q=mix(card,stage,t),c=mix(card,full,t);
     for(const [k,name] of [['x','left'],['y','top'],['w','width'],['h','height']])bg.style[name]=q[k]+'px';
+    bg.style.setProperty('--at',t*100+'%');
     bg.style.setProperty('--model-center',glow[0]+(50-glow[0])*t+'% '+(glow[1]+(45-glow[1])*t)+'%');
     item.style.clipPath='inset('+c.y+'px '+(innerWidth-c.x-c.w)+'px '+(innerHeight-c.y-c.h)+'px '+c.x+'px round '+round*(1-t)+'px)';
     // The soft edge is absent while the card is a card, and gone again once the page fills the screen.
@@ -305,7 +308,7 @@ function travel(open){
 
 // The next project's card stands at the foot of the page and opens with the same gesture.
 function addNext(item){
-  const all=[...document.querySelectorAll('.acc>.it:not(.slot)')],at=all.indexOf(item)+1,last=at===all.length,next=all[at%all.length];
+  const all=[...document.querySelectorAll('.acc .it:not(.slot)')],at=all.indexOf(item)+1,last=at===all.length,next=all[at%all.length];
   const box=document.createElement('div'),label=document.createElement('p'),card=next.querySelector('.ih').cloneNode(true);
   box.className=last?'next back':'next';label.textContent=last?'Back to the first project':'Next project';
   const look=getComputedStyle(next);
