@@ -2,18 +2,9 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('c
  if(link.hash===location.hash)window.dispatchEvent(new Event('hashchange'));
 }));
 
-const jumpTop = document.querySelector('.jump-top');
-function syncJumpTop() {
-  const hide = window.scrollY < Math.min(500, innerHeight * .65);
-  jumpTop.classList.toggle('off', hide);
-}
-window.addEventListener('scroll', syncJumpTop, {passive: true});
-window.addEventListener('resize', syncJumpTop);
-window.addEventListener('pageshow', syncJumpTop);
-jumpTop.addEventListener('click', event => {
+// The logo is the way back to the top, so it also clears a project from the address.
+document.querySelector('.brand').addEventListener('click', event => {
   event.preventDefault();
   if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);
   window.scrollTo({top:0,behavior:'auto'});
-  document.querySelector('.brand').focus({preventScroll:true});
 });
-syncJumpTop();

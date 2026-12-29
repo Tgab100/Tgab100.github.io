@@ -140,15 +140,6 @@ body{font-size:var(--body-size)}
 @media(max-width:480px){
  .ib{overflow-wrap:anywhere}
 }
-.jump-top{
- position:fixed;z-index:28;right:max(22px,env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));
- display:grid;place-items:center;width:50px;height:50px;color:white;background:var(--blue);
- border:2px solid white;border-radius:50%;box-shadow:0 6px 20px #26175830;
- text-decoration:none
-}
-html.viewing .jump-top,body:has(.lb-x.on) .jump-top{display:none}
-.jump-top svg{transform:rotate(180deg);width:22px;height:22px}
-@media(max-width:700px){.jump-top{width:44px;height:44px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}}
 @media(max-width:1050px){
  .grid-head{grid-template-columns:1fr auto;gap:18px}
  .grid-head h1,#about h2,.contact h2{font-size:6.4vw}

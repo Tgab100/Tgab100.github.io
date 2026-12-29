@@ -107,20 +107,9 @@
 }
 
 
-/* On narrow displays the return control takes the place of the brand icon,
-   leaving project text and viewer controls unobstructed. */
-@media(max-width:1380px){
- .jump-top{width:40px;height:40px;inset:17px auto auto calc(5vw - 3px);box-shadow:none;border:0}
- .jump-top svg{width:20px;height:20px}
- body:has(.jump-top:not(.off)) .nav .brand:before{opacity:0}
-}
-@media(max-width:860px){.jump-top{top:11px}}
-@media(max-width:700px){.jump-top{left:16px}}
-@media(max-width:385px){.jump-top{left:9px}}
 @media(max-width:520px){
  .compare-grid .build-order{letter-spacing:.05em}
 }
-@media(min-width:1381px){.jump-top{right:max(10px,calc((100vw - 1392px)/2 - 60px))}}
 .choices,.choices button,.effects button,.maker{touch-action:manipulation}
 .choices button:focus-visible,.steps button:focus-visible{outline-offset:1px}
 
