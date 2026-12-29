@@ -3,7 +3,7 @@
 window.Directions=(()=>{
 'use strict';
 const root=document.documentElement,M=Motion;
-const OPEN=460,CLOSE=380;
+const OPEN=460,CLOSE=380,EDGE=96;
 const TRAVEL='cubic-bezier(.36,0,.1,1)';      // the product: eases out of its card and into its place
 const rect=el=>{const r=el.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}};
 const run=(el,frames,o)=>el.animate(frames,{easing:M.glide,fill:'both',...o});
@@ -115,7 +115,7 @@ const hide=(t,on)=>{t.picture?.classList.toggle('in-flight',on);live(t.orbit)?.c
 
 // --- Projects ---------------------------------------------------------------
 let page=null;   // {item,slot,flight}
-const others=item=>[...document.querySelectorAll('.nav,.grid-head,.ihd,.it,.others,#about,#contact')].filter(el=>el!==item);
+const others=item=>[...document.querySelectorAll('.nav,.grid-head,.ihd,.it,.hd2,.num,.nums,.peek,.bar,.others,#about,#contact')].filter(el=>el!==item);
 function state(item,open){
   const header=item.querySelector('.ib'),panel=item.querySelector('.ip');
   header.setAttribute('aria-expanded',open);
@@ -124,16 +124,20 @@ function state(item,open){
   else header.removeAttribute('aria-label');
   panel.inert=!open;panel.hidden=!open;
 }
-function openPage(item,start){
+function openPage(item,start,centered){
+  hold=null;
   const under=page;     // the project it was opened from stays behind it until it has arrived
   const real=item.querySelector('.ib .th');
   // Everything is measured on the card itself, before anything changes.
   const card=item.querySelector('.ib');
   start??={card:rect(card),product:product(real),words:words(card)};
+  // Where the list stands behind the page: as it was left, or on this project's card if it was reached from another.
+  const home=under||centered?null:scrollY;
   const slot=item.cloneNode(false),head=item.querySelector('.ih').cloneNode(true);
   slot.removeAttribute('id');slot.className='it slot';slot.inert=true;slot.style.cssText='--tint:'+getComputedStyle(item).getPropertyValue('--tint')+';--soft:'+getComputedStyle(item).getPropertyValue('--soft');
   head.querySelector('.ib').removeAttribute('aria-controls');
   slot.append(head);
+  const extra=item.querySelector(':scope>.picker');if(extra)slot.append(extra.cloneNode(true));
   // The list keeps the picture that is already on screen, and the page takes the copy.
   const copy=head.querySelector('.th');real.replaceWith(copy);head.querySelector('.ib').prepend(real);
   item.before(slot);
@@ -142,8 +146,8 @@ function openPage(item,start){
   item.inert=false;state(item,true);item.scrollTop=0;
   others(item).forEach(el=>{if(el!==slot)el.inert=true});
   M.lock(true);
-  page={item,slot,start,real,copy,under};
-  addNext(item);
+  page={item,slot,start,real,copy,under,home};
+  addNext(item);shade(item);
   travel(true);
 }
 function closePage(quick){
@@ -153,8 +157,26 @@ function closePage(quick){
     if(page.under){page.leaving=true;return}      // wait for the landing, then close
     page.closing=true;page.flight.forEach(a=>a.reverse());return;     // tapped again on the way: turn round
   }
+  place(page);
   if(quick||M.still.matches){finishClose(page);return}
   page.closing=true;travel(false);
+}
+// Put the list where it belongs while the page still covers it, and keep it there: going back in the
+// history can make the browser scroll it, at a moment of the browser's own choosing.
+let hold=null;
+function place(p){
+  const r=p.slot.getBoundingClientRect(),y=p.home??scrollY+r.top-(innerHeight-r.height)/2,locked=root.style.overflow;
+  root.style.overflow='';
+  scrollTo({top:Math.max(0,y),behavior:'instant'});
+  root.style.overflow=locked;
+  hold=scrollY;
+}
+addEventListener('scroll',()=>{if(hold!==null&&Math.abs(scrollY-hold)>1)scrollTo({top:hold,behavior:'instant'})});
+for(const type of ['pointerdown','touchstart','wheel','keydown'])addEventListener(type,()=>{if(!page)hold=null},{capture:true,passive:true});
+// The page fades out under its heading as it scrolls, and only once there is something to hide.
+function shade(item){
+  const set=()=>item.style.setProperty('--under',Math.min(1,item.scrollTop/40).toFixed(2));
+  item.onscroll=set;set();
 }
 // The one movement nobody asks for: once per visit, after the page has landed and the model is drawn,
 // it comes apart to show how it is built. Any touch, key or scroll before then calls it off.
@@ -175,14 +197,27 @@ function finishClose(p){
   extras.forEach(el=>el.remove());
   p.flight?.forEach(a=>a.cancel());
   item.classList.remove('sheet','flying','under','scrolled');
-  item.style.clipPath='';
-  item.querySelectorAll('.in-flight,.clear,.lift').forEach(el=>el.classList.remove('in-flight','clear','lift'));
+  item.style.clipPath='';item.onscroll=null;
+  item.querySelectorAll('.in-flight,.clear,.lift,.covered').forEach(el=>el.classList.remove('in-flight','clear','lift','covered'));
   item.querySelectorAll('.held,.next').forEach(el=>el.remove());
   item.querySelectorAll('.orbit').forEach(el=>el.rest?.());
   state(item,false);
+  // A picture that drifts with the scroll loses its place for one frame when it is put back, because its
+  // scroll animation starts over. Until that runs again it keeps the place it had.
+  const drift=getComputedStyle(real).translate;
+  if(drift&&drift!=='none'){
+    real.style.translate=drift;
+    let n=4;const free=()=>--n?requestAnimationFrame(free):real.style.translate='';
+    requestAnimationFrame(free);
+  }
   copy.replaceWith(real);
   slot.remove();
+  document.querySelector('.nav')?.classList.remove('over');
   M.lock(false);
+  if(p===page&&hold!==null){
+    if(Math.abs(scrollY-hold)>1)scrollTo({top:hold,behavior:'instant'});
+    setTimeout(()=>{if(!page)hold=null},500);
+  }
   if(p!==page){item.inert=true;return}
   page=null;
   others(item).forEach(el=>el.inert=false);
@@ -193,8 +228,10 @@ function words(card){
   const copy=card.closest('.ih').cloneNode(true),box=document.createElement('div'),r=rect(card);
   copy.style.cssText='position:static;margin:0;height:100%';
   copy.querySelector('.th').style.visibility='hidden';
-  box.className='words';box.style.width=r.w+'px';box.style.height=r.h+'px';box.inert=true;
+  box.className=card.closest('.next.back')?'words back':'words';box.style.width=r.w+'px';box.style.height=r.h+'px';box.inert=true;
   box.append(copy);
+  // Buttons that stand on the card but outside its own button go with the words.
+  const extra=!card.closest('.next')&&card.closest('.it')?.querySelector(':scope>.picker');if(extra)box.append(extra.cloneNode(true));
   return box;
 }
 function travel(open){
@@ -206,37 +243,63 @@ function travel(open){
   // The card itself opens into the page. Its edges move out over the list, uncovering the finished page,
   // while the product travels to its place. Nothing is ever empty, and old and new words never overlap.
   const start=open?page.start:null,thumb=page.real,target=landing(item),button=slot.querySelector('.ib');
-  const card=start?start.card:rect(button),full={x:0,y:0,w:innerWidth,h:innerHeight},round=parseFloat(getComputedStyle(button).borderRadius)||20;
+  const card=start?start.card:rect(button),full={x:0,y:0,w:innerWidth,h:innerHeight},round=parseFloat(getComputedStyle(button).borderRadius)||0;
   const stage=target.stage?rect(target.stage):{...card,y:-card.h},lift=target.stage&&(target.stage.closest('.product,.render-stage')||target.stage);
-  // A stage that has been scrolled away waits just above the screen.
-  const shift=Math.max(0,-stage.h-stage.y);stage.y+=shift;
+  // Closing from further down the page, the stage is out of sight. Then whatever is on screen turns into the card.
+  const away=!open&&(!target.stage||stage.y+stage.h*.55<0);
+  if(away)Object.assign(stage,full);
   item.classList.add('flying');
   item.classList.toggle('scrolled',item.scrollTop>4);
   if(open)target.orbit?.classList.add('landed');
+  // A card that is partly under the menu bar leaves from under it and goes back under it.
+  const menu=document.querySelector('.nav'),bar=menu&&rect(menu),tucked=bar&&!under&&bar.y+bar.h>0&&card.y<bar.y+bar.h;
+  if(tucked)menu.classList.add('over');
   // Shares of the journey, counted from the card: when each part goes and comes.
   const fade=(el,from,to,at,end)=>{const an=run(el,open?[{opacity:from},{opacity:to}]:[{opacity:to},{opacity:from}],
     {duration:ms*(end-at),delay:ms*(open?at:1-end),easing:'linear'});flight.push(an)};
+  if(tucked)fade(menu,1,0,0,.3);
   go(add('dim'),{opacity:0},{opacity:.32},{easing:'linear'});
+  // Both sides of the moving edge dissolve into white, so it never cuts a line of text.
+  // On a wide screen its sides and corners are soft too; on a phone they start at the screen's edge.
+  const sides=Math.max(card.x,innerWidth-card.x-card.w)>48,at4=sides?['top','bottom','left','right']:['top','bottom'];
+  const outer=at4.map(k=>add('edge-out '+k)),inner=at4.map(k=>add('edge-in '+k,item)),corners=sides?[0,1,2,3].map(()=>add('edge-out corner')):[];
+  if(item.classList.contains('scrolled'))fade(item.querySelector('.ih'),0,1,away?.6:.75,1);
   const bg=add('actor-stage',item),text=start?start.words:words(button);
   bg.append(text);fade(text,1,0,0,.24);
   const pic=actor(thumb,item);extras.push(pic.el);
   const a=start?start.product:product(thumb);
-  const at=target.box||target.rest,b=at?at():{x:stage.x+stage.w/2-a.w/2,y:stage.y+stage.h/2-a.h/2,w:a.w,h:a.h};
-  if(at)b.y+=shift;
+  const at=!away&&(target.box||target.rest),b=at?at():{x:stage.x+stage.w/2-a.w/2,y:stage.y+stage.h/2-a.h/2,w:a.w,h:a.h};
   const fly=pic.fly(a,b),glow=getComputedStyle(button).getPropertyValue('--model-center').match(/[\d.]+/g).map(Number);
-  if(pic.shadow&&target.box)fade(pic.shadow,1,0,.35,.9);
+  if(pic.shadow&&target.box&&!away)fade(pic.shadow,1,0,.35,.9);
   // An open or turned model turns into its closed picture as it sets off, so the product is never missing.
-  if(!target.box){const [from,to]=target.rest?[.72,.98]:[.1,.4];fade(pic.el,1,0,from,to);fade(bg,1,0,target.rest?.72:.6,target.rest?.98:.95);
+  if(away){fade(bg,1,0,.74,1);fade(pic.el,1,0,.52,.8)}
+  else if(!target.box){const [from,to]=target.rest?[.72,.98]:[.1,.4];fade(pic.el,1,0,from,to);fade(bg,1,0,target.rest?.72:.6,target.rest?.98:.95);
     if(target.rest)for(const el of target.stage.querySelectorAll('canvas,.part-layer'))fade(el,0,1,.8,1)}
   else{target.stage.classList.add('clear');lift.classList.add('lift');hide(target,true)}
   // Labels and buttons on the stage come with the page around them, and go before the product leaves.
-  if(lift)for(const el of lift.querySelectorAll('.results,.orbit-controls,.orbit:not(.interacted) .drag-hint'))
+  if(lift&&!away)for(const el of lift.querySelectorAll('.results,.orbit-controls,.orbit-tools,.effects,.orbit:not(.interacted) .drag-hint')){
     fade(el,0,el.matches('.drag-hint')?.8:1,open?.35:.75,open?.75:1);
+    // Safari shows the first frame before a delayed fade takes hold.
+    if(open){el.style.opacity=0;requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.opacity=''})))}
+  }
+  // Once the panel covers it, the page's own stage is taken away, so it can't show beside the panel.
+  const covered=open?-1:away?.74:target.box?-1:target.rest?.72:.6;
   flight.push(drive(bg,ms,at=>{
     const t=open?at:1-at,q=mix(card,stage,t),c=mix(card,full,t);
     for(const [k,name] of [['x','left'],['y','top'],['w','width'],['h','height']])bg.style[name]=q[k]+'px';
+    bg.style.setProperty('--at',t*100+'%');
     bg.style.setProperty('--model-center',glow[0]+(50-glow[0])*t+'% '+(glow[1]+(45-glow[1])*t)+'%');
     item.style.clipPath='inset('+c.y+'px '+(innerWidth-c.x-c.w)+'px '+(innerHeight-c.y-c.h)+'px '+c.x+'px round '+round*(1-t)+'px)';
+    // The soft edge is absent while the card is a card, and gone again once the page fills the screen.
+    const soft=Math.max(0,Math.min(1,t*7,(1-t)*6)),out=EDGE*2/3,cut=sides?EDGE/3:0;
+    const place=(el,o,x,y,sx=1,sy=1)=>{el.style.opacity=o;el.style.transform='translate('+x+'px,'+y+'px) scale('+sx+','+sy+')'};
+    outer.forEach((el,k)=>k<2?place(el,soft,c.x+cut,k?c.y+c.h-EDGE/3:c.y-out,(c.w-2*cut)/innerWidth)
+      :place(el,soft,k<3?c.x-out:c.x+c.w-EDGE/3,c.y+cut,1,(c.h-2*cut)/innerHeight));
+    corners.forEach((el,k)=>place(el,soft,k%2?c.x+c.w+out:c.x-out,k>1?c.y+c.h+out:c.y-out,k%2?-1:1,k>1?-1:1));
+    // Inside, it stays until the card has closed, so no sliver of the page shows beside the panel.
+    const stay=Math.min(1,(1-t)*6);
+    inner.forEach((el,k)=>k<2?place(el,stay,0,k?c.y+c.h-EDGE:c.y):place(el,stay,k<3?c.x:c.x+c.w-EDGE,0));
+    if(target.stage)target.stage.classList.toggle('covered',t<covered);
     fly(t);
   }));
   // The picture underneath is decoded by the time the travelling one lets go.
@@ -254,7 +317,7 @@ function travel(open){
     done();
     extras.forEach(el=>el.remove());
     flight.forEach(a=>a.cancel());
-    item.classList.remove('flying');
+    item.classList.remove('flying');menu?.classList.remove('over');
     mine.flight=null;
     if(mine.under){finishClose(mine.under);mine.under=null}
     if(mine.leaving)closePage();
@@ -264,9 +327,9 @@ function travel(open){
 
 // The next project's card stands at the foot of the page and opens with the same gesture.
 function addNext(item){
-  const all=[...document.querySelectorAll('.acc>.it:not(.slot)')],next=all[(all.indexOf(item)+1)%all.length];
+  const all=[...document.querySelectorAll('.acc .it:not(.slot)')],at=all.indexOf(item)+1,last=at===all.length,next=all[at%all.length];
   const box=document.createElement('div'),label=document.createElement('p'),card=next.querySelector('.ih').cloneNode(true);
-  box.className='next';label.textContent='Next project';
+  box.className=last?'next back':'next';label.textContent=last?'Back to the first project':'Next project';
   const look=getComputedStyle(next);
   for(const v of ['--tint','--soft'])card.style.setProperty(v,look.getPropertyValue(v));
   const button=card.querySelector('.ib');button.removeAttribute('aria-controls');button.removeAttribute('aria-label');button.removeAttribute('aria-expanded');button.setAttribute('aria-expanded','false');
@@ -274,7 +337,6 @@ function addNext(item){
   button.addEventListener('click',()=>{
     if(!page||page.flight)return;
     const start={card:rect(button),product:product(button.querySelector('.th')),words:words(button)};
-    next.scrollIntoView({block:'center',behavior:'instant'});
     try{history.replaceState({opened:next.id},'','#'+next.id)}catch{}
     openPage(next,start);
   });
@@ -284,7 +346,7 @@ function link(item){
   if(page?.item!==item){
     if(page)closePage(true);
     item.scrollIntoView({block:'center',behavior:'instant'});
-    openPage(item);page.flight?.forEach(a=>a.finish());
+    openPage(item,null,true);page.flight?.forEach(a=>a.finish());
   }
   return true;
 }
@@ -345,16 +407,23 @@ function row(details){
 }
 
 // --- Leaving ----------------------------------------------------------------
-let byTap=false;
+// The history goes back first, while the page still covers the list. Then the list is put in its place
+// and the page closes onto it, so the browser's own scrolling can never show or move the target.
+let going=0;
 function leave(){
-  const tracked=history.state?.opened;
+  if(going)return;
+  if(!history.state?.opened){closePage();return}
+  going=setTimeout(settle,120);
+  history.back();
+}
+function settle(){
+  clearTimeout(going);going=0;
+  if(page?.flight)hold??=scrollY;
   closePage();
-  if(tracked){byTap=true;history.back();setTimeout(()=>byTap=false,400)}
 }
 addEventListener('popstate',()=>{
-  setTimeout(()=>{history.scrollRestoration='auto'},100);
-  if(byTap){byTap=false;return}
-  if(page)closePage();
+  setTimeout(()=>{if(!page)history.scrollRestoration='auto'},900);
+  if(page)settle();
 });
 addEventListener('keydown',e=>{
   if(e.key!=='Escape'||e.defaultPrevented||document.querySelector('.lb-x.on,.orbit.expanded'))return;
@@ -362,7 +431,11 @@ addEventListener('keydown',e=>{
 });
 
 addEventListener('DOMContentLoaded',()=>{
-  for(const img of document.querySelectorAll('.ib .th'))img.complete&&img.naturalWidth?sprite(img):img.addEventListener('load',()=>sprite(img),{once:true});
+  for(const img of document.querySelectorAll('.ib .th')){
+    // Again each time the card changes its picture, such as another drone picked on it.
+    img.addEventListener('load',()=>sprite(img));
+    if(img.complete&&img.naturalWidth)sprite(img);
+  }
 });
-return {project,row,link};
+return {project,row,link,prepare:sprite};
 })();
