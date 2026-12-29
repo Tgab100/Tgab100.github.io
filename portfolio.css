@@ -29,15 +29,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .grid-head h1 em,#about h2 em,.contact h2 em{font:italic 1.03em/.9 var(--serif);color:var(--blue);letter-spacing:-.055em}
 .grid-head b{font-weight:600;font-size:20px;letter-spacing:-.02em}
 .grid-head h1{white-space:nowrap}
-.key-skills{
- display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;max-width:21em;
- list-style:none;margin:9px 0 0;padding:0;
- font-size:clamp(14px,1.1vw,16px);font-weight:500;color:var(--mut);line-height:1.45
-}
-.key-skills li{display:flex;align-items:center;white-space:nowrap}
-.key-skills li:not(:first-child,:nth-child(4))::before{
- content:"";width:4px;height:4px;margin-inline:.55em;background:var(--blue);border-radius:50%
-}
+.years{max-width:21em;margin:9px 0 0;font-size:clamp(15px,1.1vw,16px);font-weight:500;color:var(--mut);line-height:1.45}
 .ib em{font:var(--label);text-transform:uppercase;letter-spacing:.09em;color:var(--blue)}
 .gallery-controls button,.orbit-tools button,.orbit-reset{display:inline-flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;width:var(--tap-size);height:var(--tap-size);border-radius:100%;background:white;border:1px solid var(--control-border);cursor:pointer}
 @media(hover:hover){.gallery-controls button:not([aria-disabled=true]):hover,.orbit-tools button:hover,.orbit-reset:hover{background:var(--blue);color:white}}
