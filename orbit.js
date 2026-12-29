@@ -54,62 +54,114 @@ function cameraTrack(path,parts,homePitch){
   return track;
 }
 
-// Each label has a fixed 3D offset from its attachment point in millimeters.
-// The optional anchor selects a specific point instead of the part center.
-function makeCallouts(root,engine,labels){
+// Part names stand around the model, each joined to its part by a thin line, the way a drawing calls
+// out parts. Beside it in two columns, or above and below it in two rows when the model fills the width.
+// Names never overlap each other, and at the starting tilt they stay off the model all the way round.
+// area(w,h) gives {rows, edge, first, last, lo, hi}: the outer edges for columns, the two heights for
+// rows, and how far along they may go.
+function makeCallouts(root,engine,labels,area){
   const layer=document.createElement('div');
-  layer.className='part-layer';
+  layer.className='part-layer off';
   const ns='http://www.w3.org/2000/svg';
+  const make=(tag,parent)=>{const el=document.createElementNS(ns,tag);parent.append(el);return el};
   const svg=document.createElementNS(ns,'svg');
   svg.setAttribute('aria-hidden','true');
   layer.append(svg);
-  // On a phone only these names fit. Full screen shows them all.
-  const main=root.dataset.names?.split(', ')||labels.map(row=>row.text);
   const byName=new Map(engine.parts.map(p=>[p.n,p]));
-  const annotations=labels.map(row=>{
-    const text=document.createElement('span');
+  const names=labels.map(row=>{
+    const text=document.createElement('span'),group=make('g',svg);
     text.textContent=row.text;
-    text.className=main.includes(row.text)?'':'extra';
     layer.append(text);
-    const line=document.createElementNS(ns,'path');
-    line.setAttribute('class',text.className);
-    svg.append(line);
-    const part=byName.get(row.part),anchor=row.anchor||part.center;
-    return {part,anchor,point:anchor.map((v,k)=>v+row.offset[k]),text,line};
+    const edge=make('path',group),line=make('path',group),dot=make('circle',group);
+    edge.setAttribute('class','edge');
+    for(const path of [edge,line])path.setAttribute('pathLength',1);
+    dot.setAttribute('r',2.5);
+    const part=byName.get(row.part);
+    return {part,anchor:row.anchor||part.center,text,group,lines:[edge,line],dot,side:0,y:null,movedAt:0};
   });
-  layer.className+=' off';
   layer.hidden=true;
   root.append(layer);
-  let hiddenAt=0;
+  const AWAY=130;
+  let hiddenAt=0,last=0,fresh=true,sizes=null,measured='';
+  // The nearest places to where the names want to be that leave a clear gap between them.
+  function spread(list,rows,lo,hi){
+    const size=n=>rows?n.width+16:n.height+5,groups=[];
+    let along=0;
+    const at=list.map((n,i)=>along+=i?(size(list[i-1])+size(n))/2:0);
+    list.forEach((n,i)=>{
+      groups.push({sum:(rows?n.ax:n.ay)-at[i],count:1});
+      while(groups.length>1&&groups.at(-2).sum/groups.at(-2).count>groups.at(-1).sum/groups.at(-1).count){
+        const g=groups.pop();groups.at(-1).sum+=g.sum;groups.at(-1).count+=g.count;
+      }
+    });
+    const least=lo+(rows?list[0].width/2:0),most=hi-at.at(-1)-(rows?list.at(-1).width/2:0);let i=0;
+    for(const g of groups)for(let k=0;k<g.count;k++,i++)
+      list[i].want=Math.max(least,Math.min(most,g.sum/g.count))+at[i];
+  }
   return function(show){
-    if(show){layer.hidden=false;layer.classList.remove('off');hiddenAt=0}
-    else{
-      // Keep the labels on their parts while they fade.
+    const now=performance.now();
+    if(show){
+      if(layer.hidden){layer.hidden=false;fresh=true;layer.offsetWidth}
+      hiddenAt=0;
+    }else{
+      // Keep the names on their parts while they fade.
       if(layer.hidden)return;
-      hiddenAt||=performance.now();
+      hiddenAt||=now;
       layer.classList.add('off');
-      if(performance.now()-hiddenAt>Motion.fast){layer.hidden=true;return}
+      if(now-hiddenAt>Motion.fast){layer.hidden=true;return}
     }
-    const [w,h]=engine.size;
-    // Measure before writing transforms so a render only needs one layout pass.
-    const widths=annotations.map(a=>a.text.offsetWidth);
-    // Project both ends through the same camera and part position. The text
-    // stays upright, centered at the projected point, with no screen-space layout.
-    for(const [i,{part,anchor,point,text,line}] of annotations.entries()){
-      const [ax,ay]=engine.project(part,anchor);
-      let [x,y]=engine.project(part,point);
-      // Keep the whole name on screen; its line follows.
-      const edgeGap=widths[i]/2+8;
-      if(x>-widths[i]&&x<w+widths[i])x=Math.max(edgeGap,Math.min(w-edgeGap,x));
-      const visible=x>=0&&x<=w&&y>=0&&y<=h&&ax>=0&&ax<=w&&ay>=0&&ay<=h;
-      text.style.visibility=line.style.visibility=visible?'':'hidden';
-      if(!visible)continue;
-      text.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)';
-      // Trim the leader at the edge of the lettering, never through the name.
-      const dx=ax-x,dy=ay-y;
-      const edge=1/Math.max(1,Math.abs(dx)/(widths[i]/2+4),Math.abs(dy)/12);
-      line.setAttribute('d','M'+(x+dx*edge)+' '+(y+dy*edge)+' L'+ax+' '+ay);
+    const [w,h]=engine.size,{rows,edge,first,last:end,lo,hi}=area(w,h);
+    // Measuring text is slow, so only when the stage changes.
+    const key=w+' '+h+root.classList.contains('expanded');
+    if(measured!==key){measured=key;layer.classList.toggle('narrow',w<700&&!rows);sizes=names.map(n=>[n.text.offsetWidth,n.text.offsetHeight]);fresh=true}
+    const on=names.filter((n,i)=>([n.width,n.height]=sizes[i])[0]>0);
+    if(!on.length)return;
+    for(const n of on)[n.ax,n.ay]=engine.project(n.part,n.anchor);
+    // The nearer side, keeping it until the part has clearly crossed the middle, and never everything
+    // on one side, or more in a row than fits.
+    const lean=n=>(rows?n.ay-(first+end)/2:n.ax-w/2)+(fresh?0:n.side*(rows?14:26));
+    const across=[...on].sort((a,b)=>lean(a)-lean(b)),count=on.length,own=across.filter(n=>lean(n)<0).length;
+    const full=list=>list.reduce((sum,n)=>sum+n.width+16,-16)>hi-lo;
+    const fits=k=>rows?!full(across.slice(0,k))&&!full(across.slice(k)):k>=Math.floor(count*.35)&&k<=Math.ceil(count*.65);
+    let split=own;
+    for(let d=0;d<=count;d++){const k=[own-d,own+d].find(k=>k>=0&&k<=count&&fits(k));if(k!==undefined){split=k;break}}
+    const ease=fresh?1:1-Math.exp(-Math.min(50,now-last)/70);
+    last=now;
+    let moving=false,order=0;
+    for(const side of [-1,1]){
+      const list=side<0?across.slice(0,split):across.slice(split);
+      if(!list.length)continue;
+      const here=rows?'ax':'ay';
+      // Neighbors only trade places once one is clearly past the other.
+      list.sort((a,b)=>a[here]-b[here]+(!fresh&&a.side===side&&b.side===side?Math.sign((a.want??0)-(b.want??0))*9:0));
+      const before=list.map(n=>n.want);
+      spread(list,rows,lo,hi);
+      list.forEach((n,i)=>{
+        const crossed=n.side!==side||list.some((m,k)=>k!==i&&m.side===side&&(before[k]-before[i])*(k-i)<0);
+        if(fresh){n.side=side;n.y=n.want;n.movedAt=0;n.shown=side}
+        // A name that changes sides or trades places goes and comes back. It never slides over another.
+        else if(crossed&&!n.movedAt)n.movedAt=now;
+        n.side=side;
+        if(n.movedAt&&now-n.movedAt>AWAY){n.movedAt=0;n.y=n.want;n.shown=side}
+        const away=!!n.movedAt;
+        if(!away)n.y+=(n.want-n.y)*ease;
+        if(away||Math.abs(n.want-n.y)>.2)moving=true;
+        n.text.classList.toggle('away',away);n.group.classList.toggle('away',away);
+        if(fresh){n.text.style.setProperty('--i',order);n.group.style.setProperty('--i',order++)}
+        const x=rows?n.y-n.width/2:n.shown<0?edge:w-edge-n.width,y=rows?(n.shown<0?first:end):n.y;
+        n.text.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translateY(-50%)';
+        // A short square piece at the name, then straight to the part.
+        const from=rows?[n.y,y-n.shown*(n.height/2+1)]:[n.shown<0?x+n.width+6:x-6,y];
+        const bend=rows?[from[0],from[1]-n.shown*Math.min(8,Math.max(0,(from[1]-n.ay)*n.shown))]
+          :[from[0]-n.shown*Math.min(12,Math.max(0,(from[0]-n.ax)*n.shown)),y];
+        const d='M'+[[n.ax,n.ay],bend,from].map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+        for(const path of n.lines)path.setAttribute('d',d);
+        n.dot.setAttribute('cx',n.ax.toFixed(1));n.dot.setAttribute('cy',n.ay.toFixed(1));
+      });
     }
+    fresh=false;
+    if(show&&layer.classList.contains('off')){layer.offsetWidth;layer.classList.remove('off')}
+    if(moving||hiddenAt)engine.request();
   };
 }
 
@@ -181,11 +233,15 @@ function setup(root) {
     panY=clamp(y,-.44,.44);
   }
 
+  // The model turns a little as it comes apart, so the eye reads the depth between the parts,
+  // and turns back as it goes together. It is added to the person's own angle, never mixed into it.
+  const SWING=26;
+  const facing=()=>yaw/radians+SWING*(engine?.amount||0);
   function request(){
     if(visible && engine && !frame) frame=requestAnimationFrame(()=>{
       frame=0;
       if(!engine)return;
-      engine.st.az=yaw/radians;engine.st.el=pitch/radians;
+      engine.st.az=facing();engine.st.el=pitch/radians;
       engine.request();
     });
   }
@@ -204,30 +260,59 @@ function setup(root) {
       engine.request(true);
     });
   }
-  // Reserve space for controls using only the viewport and assembly progress.
-  // Dragging the part never changes zoom, even if the projected bounds change.
-  function framing({M,w,h,progress,path,parts}){
-    track??=cameraTrack(path,parts,start[1]*radians);
-    const i=Math.min(Math.floor(progress),path.steps.length-1),t=progress-i;
-    const [x,y,z,halfWidth,halfHeight]=track[i].map((v,j)=>v+(track[i+1][j]-v)*t);
-    // On mobile, frame the model above the dock, including the safe area.
+  // The room the model has in the page, kept while it is full screen so it can fly back to exactly there.
+  let inlineRoom=null,lastFrame=null;
+  // On mobile, frame the model above the dock, including the safe area.
+  function room(w,h){
+    if(inlineRoom&&w===inlineRoom.w&&h===inlineRoom.h)return inlineRoom;
     const labelMargin=w>h ? 24 : 12;
     const dockSpace=controls.offsetHeight ? h-controls.offsetTop+labelMargin : 0;
     const compact=w<=940 || h<410;
     const top=dockSpace ? 30 : compact ? 53 : 20;
     const bottom=dockSpace || (compact ? 33 : 42);
-    const view=Math.max(.52,1-(top+bottom)/h);
+    return {w,h,top,bottom,view:Math.max(.52,1-(top+bottom)/h)};
+  }
+  // Where the model's home view sits in the frame, known before the model has loaded, so a picture
+  // can land exactly on it. data-home, in mm: camera half width and height, then the silhouette's
+  // width, height and centre height.
+  if(root.dataset.home)root.homeBox=()=>{
+    const [halfWidth,halfHeight,wide,tall,up]=root.dataset.home.split(' ').map(Number);
+    const w=canvas.clientWidth,h=canvas.clientHeight,{top,bottom,view}=room(w,h);
+    const scale=.5*fit*Math.min(w/halfWidth,h*view/halfHeight);
+    return {x:w/2-wide*scale/2,y:h/2+(top-bottom)/2-(up+tall/2)*scale,w:wide*scale,h:tall*scale};
+  };
+  // How far the exploded model reaches from its center on a full turn, in mm: sideways, and up or down.
+  const reach=root.dataset.reach.split(' ').map(Number);
+  // The exploded view: as large as it can be with its names around it.
+  function plan(w,h){
+    const {top,bottom}=room(w,h),phone=w<700,rows=phone&&reach[1]<reach[0]*1.3,edge=phone?8:24;
+    const beside=rows?8:phone?92:170,above=rows?26:4;
+    return {rows,top,bottom,edge,scale:Math.min((w/2-beside)/reach[0],((h-top-bottom)/2-above)/reach[1])};
+  }
+  // Reserve space for controls using only the viewport and assembly progress.
+  // Dragging the part never changes zoom, even if the projected bounds change.
+  function framing(view3d){
+    const {w,h,progress,path,parts}=view3d;
+    lastFrame=view3d;
+    track??=cameraTrack(path,parts,start[1]*radians);
+    const i=Math.min(Math.floor(progress),path.steps.length-1),t=progress-i;
+    const [x,y,z]=track[i].map((v,j)=>v+(track[i+1][j]-v)*t);
+    const {top,bottom,view}=room(w,h);
     // Fade the small home offset as the model turns or opens. Keep orbit scale fixed.
     const nearHome=Math.max(0,1-progress);
     const blend=nearHome*nearHome*(3-2*nearHome);
     const focus=blend*Math.max(0,Math.cos(yaw-start[0]*radians)*Math.cos(pitch-start[1]*radians))**8;
-    const scale=.5*zoom*(1+(fit-1)*blend)*Math.min(w/halfWidth,h*view/halfHeight);
+    // From the closed size to the open size in even steps, so the pull back never pumps.
+    const closed=.5*fit*Math.min(w/track[0][3],h*view/track[0][4]),part=progress/path.steps.length;
+    const scale=zoom*closed*Math.pow(plan(w,h).scale/closed,part);
     return {center:[x,y,z],scale,x:panX*w-photoX*scale*focus,
       y:-((top-bottom)/(2*h)+panY)*h-photoY*scale*focus};
   }
   function drawn(){
-    // Part labels show whenever the model is fully open.
-    callouts(engine.amount===1);
+    // Names arrive as the parts come to rest, and leave before they set off again.
+    callouts(target===1&&engine.amount>.93);
+    const az=facing();
+    if(Math.abs(engine.st.az-az)>1e-4){engine.st.az=az;engine.request()}
     root.classList.toggle('exploding',engine.amount>0);
     root.classList.toggle('zoomed',zoom>1.01);
     root.classList.toggle('panned',!!(panX||panY));
@@ -246,11 +331,19 @@ function setup(root) {
     const {model:data,buffer}=model;
     // Four assemblies share this page, so each keeps a modest drawing buffer.
     engine=Model3D.createEngine(canvas,data,buffer,()=>{},()=>{},options);
-    callouts=makeCallouts(root,engine,data.labels);
+    callouts=makeCallouts(root,engine,data.labels,(w,h)=>{
+      const {rows,scale,top,bottom,edge}=plan(w,h),middle=h/2+(top-bottom)/2;
+      if(!rows)return {rows,edge:Math.max(edge,w/2-reach[0]*scale*zoom-170),lo:controls.offsetHeight?26:76,hi:h-bottom-4};
+      // Tipped toward the eye, a flat model stands taller.
+      const tall=reach[1]+Math.max(0,reach[0]-reach[1])*Math.abs(Math.sin(pitch-start[1]*radians));
+      const off=tall*scale*zoom+16;
+      return {rows,first:Math.max(top-8,middle-off),last:Math.min(h-bottom-2,middle+off),lo:12,hi:w-12};
+    });
     // First paint, Reset and the generated fallback use the same camera.
     engine.st.az=yaw/radians;engine.st.el=pitch/radians;
     applyGlass();
-    if(target)engine.toStep(engine.path.steps.length,{instant:true});
+    // Explode tapped while the picture was still standing in: play it now, rather than jump to the end.
+    if(target)engine.toStep(engine.path.steps.length,{instant:!root.querySelector('.held')});
     engine.active(visible);
   }
   async function init(){
@@ -268,6 +361,8 @@ function setup(root) {
       final=fallback=false;
       root.classList.remove('stills');
       reset.hidden=false;
+      // Fetch the stand-ins for the other models that share this stage.
+      root.closest('.ip')?.querySelectorAll('.orbit[data-pose]').forEach(other=>{if(other!==root)other.standIn?.()});
       surface.setAttribute('aria-describedby',keys.id);
       request();
     }catch(error){
@@ -280,6 +375,34 @@ function setup(root) {
       loading=false;
     }
   }
+  // The stage is about to show this model: draw it at once, or stand its own picture in until it can be.
+  root.arrive=()=>{
+    root.classList.add('landed');
+    visible=true;
+    if(!root.classList.contains('ready')&&!fallback&&root.homeBox&&!root.querySelector('.held')){
+      const box=root.homeBox(),held=document.createElement('div');
+      held.className='held';
+      held.style.cssText='left:'+box.x+'px;top:'+box.y+'px;width:'+box.w+'px;height:'+box.h+'px';
+      held.append(root.pose||standIn());
+      surface.append(held);
+      const watch=new MutationObserver(()=>{
+        if(!root.matches('.ready,.stills'))return;
+        watch.disconnect();
+        requestAnimationFrame(()=>requestAnimationFrame(()=>held.remove()));
+      });
+      watch.observe(root,{attributes:true,attributeFilter:['class']});
+    }
+    init();
+    engine?.active(true);
+    request();
+  };
+  function standIn(){
+    if(!root.dataset.pose)return new Image();
+    root.pose??=Object.assign(new Image(),{src:root.dataset.pose,alt:''});
+    root.pose.decode().catch(()=>{});
+    return root.pose;
+  }
+  root.standIn=standIn;
   const observer=new IntersectionObserver(entries=>{
     // A deep link can reveal and scroll to a hidden panel in one frame.
     visible=entries[entries.length-1].isIntersecting;
@@ -336,52 +459,113 @@ function setup(root) {
   }
   reset.addEventListener('click',home);
   const expand=root.querySelector('.expand-view');
-  let returnY=0;
-  function setExpanded(open){
-    if(open){
-      returnY=window.scrollY;
-      document.documentElement.style.overflowAnchor='none';
+  let returnY=0,trip=null;
+  // Full screen: the colored stage grows out of its place in the page while the model, drawn at full
+  // size from the first frame, travels from where it was. Closing is the same way back.
+  function voyage(open,done){
+    const from=trip;
+    const read=el=>{const s=getComputedStyle(el);return {transform:s.transform,...(el===from?.stage?{borderRadius:s.borderRadius}:{})}};
+    const now=from&&new Map(from.list.map(([el])=>[el,read(el)]));
+    from?.list.forEach(([,a])=>a.cancel());
+    const box=root._marker.getBoundingClientRect(),W=root.clientWidth,H=root.clientHeight;
+    const still=Motion.off('view')||!engine||!lastFrame||!inlineRoom||Math.abs(box.width-2-inlineRoom.w)>1||Math.abs(box.height-2-inlineRoom.h)>1;
+    if(still){finishTrip();return done()}
+    const small=framing({...lastFrame,w:inlineRoom.w,h:inlineRoom.h}),large=framing({...lastFrame,w:canvas.clientWidth,h:canvas.clientHeight});
+    const k=small.scale/large.scale;
+    const x=box.left+1+inlineRoom.w/2+small.x-k*(canvas.clientWidth/2+large.x);
+    const y=box.top+1+inlineRoom.h/2-small.y-k*(canvas.clientHeight/2-large.y);
+    let stage=from?.stage;
+    if(!stage){stage=document.createElement('div');stage.className='stage-flight';root.prepend(stage)}
+    root.classList.add('in-flight-full','landed');
+    // The engine measures the canvas on screen; while it travels, it must draw at its resting size.
+    canvas.getBoundingClientRect=()=>new DOMRect(0,0,canvas.clientWidth,canvas.clientHeight);
+    const sx=box.width/W,sy=box.height/H,round=parseFloat(getComputedStyle(root._marker).borderTopLeftRadius)||0;
+    const pieces=[[stage,{transform:'translate('+box.left+'px,'+box.top+'px) scale('+sx+','+sy+')',borderRadius:round/sx+'px / '+round/sy+'px'},{transform:'none',borderRadius:'0px / 0px'}]];
+    const shift={transform:'translate('+x+'px,'+y+'px) scale('+k+')'};
+    for(const el of [canvas,root.querySelector('.part-layer')])if(el)pieces.push([el,shift,{transform:'none'}]);
+    // The buttons go with it, from their old places to their new ones.
+    for(const [el,at] of root._places){
+      const r=el.getBoundingClientRect();
+      if(r.width)pieces.push([el,{transform:'translate('+(box.left+at.x-r.left)+'px,'+(box.top+at.y-r.top)+'px)'},{transform:'none'}]);
     }
-    Motion.lock(open);
-    root.classList.toggle('expanded',open);
-    document.documentElement.classList.toggle('viewing',open);
+    const ms=open?460:380;
+    Motion.busy(ms);
+    const list=pieces.map(([el,a,b])=>[el,el.animate([now?.get(el)||(open?a:b),open?b:a],{duration:ms,easing:Motion.SLIDE,fill:'both'})]);
+    const mine=trip={stage,list};
+    list[0][1].finished.then(()=>{if(trip===mine){finishTrip();done()}},()=>{});
+  }
+  function finishTrip(){
+    trip?.list.forEach(([,a])=>a.cancel());
+    trip?.stage.remove();trip=null;
+    root.classList.remove('in-flight-full');
+    delete canvas.getBoundingClientRect;
+  }
+  // Redraw in this very frame: a resized canvas is empty until it is drawn again.
+  function redraw(){visible=true;engine?.active(true);request()}
+  root.redraw=redraw;
+  // Come apart without being asked, once the page has settled. See directions.js.
+  root.comeApart=()=>{if(engine&&!target&&!Motion.still.matches)toggle()};
+  // Back to how it was first shown, for the next visit.
+  root.rest=()=>{
+    takeOver();yaw=start[0]*radians;pitch=start[1]*radians;zoom=1;panX=panY=0;target=0;
+    for(const b of [explode,surface])b.setAttribute('aria-pressed','false');
+    engine?.toStep(0,{instant:true});
+    root.classList.remove('exploding','moved','zoomed','panned');
+  };
+  function setExpanded(open){
     expand.setAttribute('aria-label',open?'Close expanded view':'Expand view');
     expand.setAttribute('aria-expanded',String(open));
-    if(open) {
-      const marker=document.createElement('div');
-      marker.className='orbit placeholder';
-      root.before(marker);
-      root._marker=marker;
-      root.setAttribute('role','dialog');
-      root.setAttribute('aria-modal','true');
-      root.setAttribute('aria-label','3D assembly');
-      // Full screen keeps the project's own color.
-      for(const name of ['--tint','--soft'])root.style.setProperty(name,getComputedStyle(root).getPropertyValue(name));
-      document.body.append(root);
-      for(const child of document.body.children){
-        if(child!==root && !child.inert){child.inert=true;child.dataset.orbitInert=''}
-      }
-      surface.focus({preventScroll:true});
-    }else{
-      for(const child of document.querySelectorAll('[data-orbit-inert]')){
-        child.inert=false;delete child.dataset.orbitInert;
-      }
-      root.removeAttribute('role');
-      root.removeAttribute('aria-modal');
-      root.removeAttribute('aria-label');
-      root._marker.replaceWith(root);
-      root.style.removeProperty('--tint');root.style.removeProperty('--soft');
-      // Restore layout and scroll together, before the next frame is painted.
-      window.scrollTo({top:returnY,behavior:'instant'});
-      document.documentElement.style.overflowAnchor='';
-      if(!reduced.matches)root.animate([{opacity:0},{opacity:1}],{duration:Motion.base,easing:Motion.enter});
-      expand.focus({preventScroll:true});
+    if(!open)return voyage(false,collapse);
+    if(root._marker)return voyage(true,()=>{});
+    returnY=window.scrollY;
+    document.documentElement.style.overflowAnchor='none';
+    const at=root.getBoundingClientRect();
+    inlineRoom=null;
+    inlineRoom=room(canvas.clientWidth,canvas.clientHeight);
+    root._places=(getComputedStyle(controls).display==='contents'?[...tools.children,...effects.children]:[controls]).map(el=>{const r=el.getBoundingClientRect();return [el,{x:r.left-at.left,y:r.top-at.top}]});
+    Motion.lock(true);
+    if(root.classList.contains('ready'))root.classList.add('landed');
+    // Full screen keeps the project's own color.
+    for(const name of ['--tint','--soft'])root.style.setProperty(name,getComputedStyle(root).getPropertyValue(name));
+    const marker=document.createElement('div');
+    marker.className='orbit placeholder';
+    root.before(marker);
+    root._marker=marker;
+    root.classList.add('expanded');
+    document.documentElement.classList.add('viewing');
+    root.setAttribute('role','dialog');
+    root.setAttribute('aria-modal','true');
+    root.setAttribute('aria-label','3D assembly');
+    document.body.append(root);
+    for(const child of document.body.children){
+      if(child!==root && !child.inert){child.inert=true;child.dataset.orbitInert=''}
     }
-    request();
+    surface.focus({preventScroll:true});
+    redraw();
+    voyage(true,()=>{});
   }
-  expand.addEventListener('click',()=>setExpanded(!root.classList.contains('expanded')));
+  function collapse(){
+    Motion.lock(false);
+    root.classList.remove('expanded');
+    document.documentElement.classList.remove('viewing');
+    for(const child of document.querySelectorAll('[data-orbit-inert]')){
+      child.inert=false;delete child.dataset.orbitInert;
+    }
+    root.removeAttribute('role');
+    root.removeAttribute('aria-modal');
+    root.removeAttribute('aria-label');
+    root._marker.replaceWith(root);
+    root._marker=null;inlineRoom=null;
+    root.style.removeProperty('--tint');root.style.removeProperty('--soft');
+    // Restore layout and scroll together, before the next frame is painted.
+    window.scrollTo({top:returnY,behavior:'instant'});
+    document.documentElement.style.overflowAnchor='';
+    expand.focus({preventScroll:true});
+    redraw();
+  }
+  expand.addEventListener('click',()=>setExpanded(expand.getAttribute('aria-expanded')!=='true'));
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape' && root.classList.contains('expanded')){e.preventDefault();setExpanded(false)}
+    if(e.key==='Escape' && root.classList.contains('expanded')){e.preventDefault();if(expand.getAttribute('aria-expanded')==='true')setExpanded(false)}
   });
   root.addEventListener('wheel',event=>{
     if(!event.ctrlKey || fallback || !event.cancelable)return;
