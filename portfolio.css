@@ -133,6 +133,10 @@ html.viewing,html.viewing body{overflow:hidden;overscroll-behavior:none}
 @media(max-width:480px){
  .xd summary{grid-template-columns:38px 1fr 28px;gap:3px 12px}
  .xd summary .lg,.xd summary .pm{grid-row:1/3}
+ .xp li.lgi:not(.xd){grid-template-columns:38px 1fr;gap:3px 12px}
+ .lgi:not(.xd) .lg{grid-row:1/3}
+ .xp .lgi:not(.xd)>span{grid-column:2}
+ .lgi>span:empty{display:none}
  .xd summary .pm{grid-column:3}
  .xd summary span{grid-column:2;font-size:14px}
 }
