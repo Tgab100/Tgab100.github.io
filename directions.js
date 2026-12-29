@@ -188,7 +188,7 @@ function place(p){
   hold=Math.max(0,scrollY);
 }
 addEventListener('scroll',()=>{if(hold!==null&&Math.abs(scrollY-hold)>1)scrollTo({top:hold,behavior:'instant'})});
-for(const type of ['pointerdown','touchstart','wheel','keydown'])addEventListener(type,()=>{if(!page)hold=null},{capture:true,passive:true});
+for(const type of ['pointerdown','touchstart','touchmove','wheel','keydown'])addEventListener(type,()=>{if(!page)hold=null},{capture:true,passive:true});
 // The page fades out under its heading as it scrolls, and only once there is something to hide.
 function shade(item){
   const set=()=>item.style.setProperty('--under',Math.min(1,item.scrollTop/40).toFixed(2));
