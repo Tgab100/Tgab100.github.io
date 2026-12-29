@@ -138,9 +138,7 @@ html.viewing,html.viewing body{overflow:hidden;overscroll-behavior:none}
 }
 /* Shared reading and display scale */
 body{font-size:var(--body-size)}
-.ib em::before{content:attr(data-count);flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ib em{display:flex;align-items:center;gap:9px;letter-spacing:.075em}
-.ib em::before{border-right:1px solid currentColor;line-height:1;padding-right:9px;letter-spacing:.04em}
 .ip.resizing{overflow:clip;overflow-anchor:none}
 .xp li,.sk ul,.xp .xb li{font-size:var(--body-size)}
 .xp li small,.xp li span,.addr{font-size:var(--caption-size)}
