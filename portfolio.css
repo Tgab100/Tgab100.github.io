@@ -34,7 +34,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 .ib em{font:var(--label);text-transform:uppercase;letter-spacing:.09em;color:var(--blue)}
 .orbit-reset[hidden]{display:none}
-.orbit::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#5332e616 1px,transparent 1px),linear-gradient(90deg,#5332e616 1px,transparent 1px)}
 .proj h2 span{color:var(--blue)}
 .ihd{padding:0 0 22px;align-items:center}
 .ihd .lab{font-size:var(--section-size);letter-spacing:var(--track);color:var(--ink);font-weight:600}
@@ -71,7 +70,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 .other{gap:var(--gap)}
 .xp .xb li{color:var(--mut)}
 .orbit{height:clamp(420px,63svh,760px);max-height:none;aspect-ratio:auto;isolation:isolate;border:1px solid #193a8110}
-.orbit::before{mask-image:radial-gradient(ellipse,transparent 30%,#000a);background-size:38px 38px}
 .orbit-tools{position:absolute;right:14px;top:14px}
 .orbit-tools{display:flex;flex-direction:row;gap:6px;z-index:5}
 .orbit-tools .orbit-reset{position:static}
