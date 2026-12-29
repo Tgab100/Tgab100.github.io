@@ -317,6 +317,10 @@
 .how:not(.show-step) .step-caption{font-size:15px;color:var(--mut);font-weight:400}
 .how:not(.show-step) .step-caption:before{content:"Select a number to see how it works."}
 html[data-touch] .how:not(.show-step) .step-caption:before{content:"Swipe the picture or tap a number."}
+@container diagram (min-width:741px){
+ /* Keep the wide fixture pictures clear of the reset button. */
+ .diagram-art .fxr{width:min(100cqw - 144px,calc((100cqh - 116px)*var(--r)))}
+}
 @container diagram (max-width:740px){
  .diagram-art .view{height:auto;aspect-ratio:1.15}
  .how[data-step="button"] .view{aspect-ratio:.94}
