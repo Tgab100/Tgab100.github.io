@@ -115,7 +115,7 @@ const hide=(t,on)=>{t.picture?.classList.toggle('in-flight',on);live(t.orbit)?.c
 
 // --- Projects ---------------------------------------------------------------
 let page=null;   // {item,slot,flight}
-const others=item=>[...document.querySelectorAll('.nav,.grid-head,.ihd,.it,.others,#about,#contact')].filter(el=>el!==item);
+const others=item=>[...document.querySelectorAll('.nav,.grid-head,.ihd,.it,.hd2,.num,.nums,.peek,.bar,.others,#about,#contact')].filter(el=>el!==item);
 function state(item,open){
   const header=item.querySelector('.ib'),panel=item.querySelector('.ip');
   header.setAttribute('aria-expanded',open);
@@ -230,11 +230,12 @@ function travel(open){
     if(target.rest)for(const el of target.stage.querySelectorAll('canvas,.part-layer'))fade(el,0,1,.8,1)}
   else{target.stage.classList.add('clear');lift.classList.add('lift');hide(target,true)}
   // Labels and buttons on the stage come with the page around them, and go before the product leaves.
-  if(lift)for(const el of lift.querySelectorAll('.results,.orbit-controls,.orbit:not(.interacted) .drag-hint'))
+  if(lift)for(const el of lift.querySelectorAll('.results,.orbit-controls,.orbit-tools,.effects,.orbit:not(.interacted) .drag-hint'))
     fade(el,0,el.matches('.drag-hint')?.8:1,open?.35:.75,open?.75:1);
   flight.push(drive(bg,ms,at=>{
     const t=open?at:1-at,q=mix(card,stage,t),c=mix(card,full,t);
     for(const [k,name] of [['x','left'],['y','top'],['w','width'],['h','height']])bg.style[name]=q[k]+'px';
+    bg.style.setProperty('--at',t*100+'%');
     bg.style.setProperty('--model-center',glow[0]+(50-glow[0])*t+'% '+(glow[1]+(45-glow[1])*t)+'%');
     item.style.clipPath='inset('+c.y+'px '+(innerWidth-c.x-c.w)+'px '+(innerHeight-c.y-c.h)+'px '+c.x+'px round '+round*(1-t)+'px)';
     fly(t);
@@ -264,9 +265,9 @@ function travel(open){
 
 // The next project's card stands at the foot of the page and opens with the same gesture.
 function addNext(item){
-  const all=[...document.querySelectorAll('.acc>.it:not(.slot)')],next=all[(all.indexOf(item)+1)%all.length];
+  const all=[...document.querySelectorAll('.acc .it:not(.slot)')],next=all[(all.indexOf(item)+1)%all.length];
   const box=document.createElement('div'),label=document.createElement('p'),card=next.querySelector('.ih').cloneNode(true);
-  box.className='next';label.textContent='Next project';
+  box.className='next';label.textContent='Next project';card.classList.add('foot');
   const look=getComputedStyle(next);
   for(const v of ['--tint','--soft'])card.style.setProperty(v,look.getPropertyValue(v));
   const button=card.querySelector('.ib');button.removeAttribute('aria-controls');button.removeAttribute('aria-label');button.removeAttribute('aria-expanded');button.setAttribute('aria-expanded','false');

@@ -1,5 +1,5 @@
 const placeOf=el=>Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+el.getBoundingClientRect().top-64));
-document.querySelectorAll('.nav a[href^="#"],a.btn[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
+document.querySelectorAll('.nav a[href^="#"],a.btn[href^="#"],.idx a').forEach(link=>link.addEventListener('click',event=>{
  const target=document.getElementById(link.hash.slice(1));
  if(!target||target.closest('.it'))return;
  event.preventDefault();

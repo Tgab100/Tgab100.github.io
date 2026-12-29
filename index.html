@@ -191,22 +191,27 @@ p,li{text-wrap:pretty}
 <body id="top">
 <nav class="nav" aria-label="Sections"><div class="w">
  <a class="brand" href="#top" aria-label="Taylor Gabaldon home"></a>
- <ul><li><a href="#about">About</a></li><li><a href="Taylor%20Gabaldon%20-%20Resume.pdf" target="_blank" rel="noopener">Resume<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></li><li><a href="#contact">Contact</a></li></ul>
+ <ul><li><a href="#about">About</a></li><li><a href="Taylor%20Gabaldon%20-%20Resume.pdf" target="_blank" rel="noopener">Resume<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></li><li><a class="go" href="#contact">Contact</a></li></ul>
 </div></nav>
 <main>
 <header class="grid-head w">
- <h1>Taylor <em>Gabaldon</em></h1>
- <div>
-  <b>MedTech Design Engineer</b>
-  <p class="years">7+ years of mechanical and electrical design experience.</p>
- </div>
+ <h1><span>Taylor</span> <span>Gabaldon</span></h1>
+ <p class="role"><b>MedTech Design Engineer</b><br>7+ years of mechanical and electrical design experience.</p>
+ <nav class="idx" aria-label="Projects">
+  <a class="k pumps" href="#see-pumps" aria-label="Handheld Syringe Pumps"><img src="img/card_syringe.webp?v=2" alt=""><b class="long">Handheld Syringe Pumps</b><b class="short">Pumps</b></a>
+  <a class="k fixture" href="#see-fixture" aria-label="Cleanroom Assembly Fixture"><img src="img/card_fixture.webp?v=2" alt=""><b class="long">Cleanroom Assembly Fixture</b><b class="short">Fixture</b></a>
+  <a class="k planter" href="#see-planter" aria-label="Self-Watering Smart Planter"><img src="img/card_pot.webp?v=3" alt=""><b class="long">Self-Watering Smart Planter</b><b class="short">Planter</b></a>
+  <a class="k drone" href="#see-drone" aria-label="FPV Drones"><img src="img/card_drones.webp?v=4" alt=""><b class="long">FPV Drones</b><b class="short">Drones</b></a>
+ </nav>
 </header>
 <section id="work" class="w" aria-label="Projects">
  <div class="ihd"><h2 class="lab">Selected work</h2><button class="all" id="all" aria-pressed="false">Expand all</button></div>
  <div class="acc" id="acc">
- <div class="it" id="syringe-pumps">
+<section class="pj pumps" id="see-pumps">
+<header class="hd2"><div><span class="cap">Drug delivery · professional work</span><p class="h">Handheld Syringe Pumps</p></div><button type="button" class="btn open" data-open="syringe-pumps" aria-label="Open Handheld Syringe Pumps">Open project</button></header>
+<div class="lead"> <div class="it" id="syringe-pumps">
   <h2 class="ih">
- <button class="ib" aria-expanded="false" aria-controls="p-syringe-pumps" data-img="img/card_syringe.webp"><img class="th" src="img/card_syringe.webp" alt="" loading="lazy"><span>Handheld Syringe Pumps</span><em>Drug delivery&nbsp;· professional work</em><i class="pm" aria-hidden="true"></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-syringe-pumps" data-img="img/card_syringe.webp?v=2"><img class="th" src="img/card_syringe.webp?v=2" alt="" loading="lazy"><span>Handheld Syringe Pumps</span><em>Drug delivery&nbsp;· professional work</em><i class="pm" aria-hidden="true"></i></button></h2>
   <div class="ip" id="p-syringe-pumps" role="region" aria-label="Handheld Syringe Pumps" hidden>
  <div class="ipi">
 <div class="choices" role="tablist" aria-label="Pump mechanism">
@@ -215,12 +220,12 @@ p,li{text-wrap:pretty}
  <div id="lever" class="chapter" role="tabpanel" aria-labelledby="tab-lever">
  <div class="product">
  <div class="view"><img src="img/lever_p.webp" alt="Lever-operated pump"></div>
- <dl class="results"><div><dt>dose per actuation</dt><dd>100 µL</dd></div></dl>
+ <dl class="results"><div><dt>dose per actuation</dt><dd>100<small> µL</small></dd></div></dl>
 </div></div>
  <div id="button" class="chapter" role="tabpanel" aria-labelledby="tab-button" hidden>
  <div class="product">
  <div class="view"><img src="img/button_p.webp" alt="Button-operated pump"></div>
- <dl class="results"><div><dt>dose per actuation</dt><dd>100 µL</dd></div></dl>
+ <dl class="results"><div><dt>dose per actuation</dt><dd>100<small> µL</small></dd></div></dl>
 </div></div>
  <div class="brief"><div class="story"><h3>The problem</h3><p>Many infusion devices are hard to dose accurately and can’t be reused.</p></div><div class="story"><h3>What I did</h3><p>I designed two fully reusable concepts for injection molding, one with a lever and one with a button. I used nonlinear FEA to refine the PC-ABS ratchet and pawl.</p></div>
  </div>
@@ -279,14 +284,19 @@ p,li{text-wrap:pretty}
 </div>
   </div></div>
  </div>
- <div class="it" id="assembly-fixture">
+<div class="num "><b>100<small> µL</small></b><span>dose per actuation</span></div></div>
+<ol class="peek"><li><div class="pic"><img src="img/lv2_t_k.webp" alt="" loading="lazy"></div><i>1</i><p>Squeeze the lever to engage a ratchet tooth.</p></li><li><div class="pic"><img src="img/lv1_t_k.webp" alt="" loading="lazy"></div><i>2</i><p>The wheel turns and advances the rack one tooth.</p></li><li><div class="pic"><img src="img/lv3_t_k.webp" alt="" loading="lazy"></div><i>3</i><p>Open the lid to release the pawl and reset.</p></li></ol>
+</section>
+<section class="pj fixture" id="see-fixture">
+<header class="hd2"><div><span class="cap">Manufacturing · professional work</span><p class="h">Cleanroom Assembly Fixture</p></div><button type="button" class="btn open" data-open="assembly-fixture" aria-label="Open Cleanroom Assembly Fixture">Open project</button></header>
+<div class="lead"> <div class="it" id="assembly-fixture">
   <h2 class="ih">
- <button class="ib" aria-expanded="false" aria-controls="p-assembly-fixture" data-img="img/card_fixture.webp"><img class="th" src="img/card_fixture.webp" alt="" loading="lazy"><span>Cleanroom Assembly Fixture</span><em>Manufacturing&nbsp;· professional work</em><i class="pm" aria-hidden="true"></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-assembly-fixture" data-img="img/card_fixture.webp?v=2"><img class="th" src="img/card_fixture.webp?v=2" alt="" loading="lazy"><span>Cleanroom Assembly Fixture</span><em>Manufacturing&nbsp;· professional work</em><i class="pm" aria-hidden="true"></i></button></h2>
   <div class="ip" id="p-assembly-fixture" role="region" aria-label="Cleanroom Assembly Fixture" hidden>
  <div class="ipi">
 <div class="product">
  <div class="view"><img src="img/fixture_c.webp" alt="Cleanroom assembly fixture"></div>
- <dl class="results"><div><dt>molded parts per cycle</dt><dd>4</dd></div><div><dt>measured cycle time</dt><dd>&lt;10 s</dd></div></dl>
+ <dl class="results"><div><dt>molded parts per cycle</dt><dd>4</dd></div><div><dt>measured cycle time</dt><dd>&lt;10<small> s</small></dd></div></dl>
 </div>
  <div class="brief"><div class="story"><h3>The problem</h3><p>An intradermal drug delivery device had to be assembled in a cleanroom without electronics, to keep equipment qualification (IQ/OQ) simple.</p></div><div class="story"><h3>What I did</h3><p>I designed a semi-automatic fixture that needs no electricity. One handle stroke moves both carriages through a Watt’s linkage, then pneumatic switches sequence the last step.</p></div>
  </div>
@@ -313,9 +323,15 @@ p,li{text-wrap:pretty}
 </div>
   </div></div>
  </div>
- <div class="it" id="smart-planter">
+</div>
+<div class="num "><b>&lt;10<small> s</small></b><span>measured cycle time, 4 molded parts per cycle</span></div>
+<ol class="peek"><li><div class="pic"><img src="img/fh1_r.webp" alt="" loading="lazy"></div><i>1</i><p>The handle turns a Watt’s linkage. Slots guide both carriages as they move together.</p></li><li><div class="pic"><img src="img/fh2_r.webp" alt="" loading="lazy"></div><i>2</i><p>At the end of the stroke, the center piston extends.</p></li><li><div class="pic"><img src="img/fh3_r.webp" alt="" loading="lazy"></div><i>3</i><p>The backboard carriage moves down to finish assembly.</p></li></ol>
+</section>
+<section class="pj planter" id="see-planter">
+<header class="hd2"><div><span class="cap">Consumer electronics · independent project</span><p class="h">Self-Watering Smart Planter</p></div><button type="button" class="btn open" data-open="smart-planter" aria-label="Open Self-Watering Smart Planter">Open project</button></header>
+<div class="lead"> <div class="it" id="smart-planter">
   <h2 class="ih">
- <button class="ib" aria-expanded="false" aria-controls="p-smart-planter" data-img="img/card_pot.webp?v=2"><img class="th" data-fly="img/fly_pot.webp" src="img/card_pot.webp?v=2" alt="" loading="lazy"><span>Self-Watering Smart Planter</span><em>Consumer electronics&nbsp;· independent project</em><i class="pm" aria-hidden="true"></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-smart-planter" data-img="img/card_pot.webp?v=3"><img class="th" data-fly="img/fly_pot.webp?v=2" src="img/card_pot.webp?v=3" alt="" loading="lazy"><span>Self-Watering Smart Planter</span><em>Consumer electronics&nbsp;· independent project</em><i class="pm" aria-hidden="true"></i></button></h2>
   <div class="ip" id="p-smart-planter" role="region" aria-label="Self-Watering Smart Planter" hidden>
  <div class="ipi">
  <div class="render-stage">
@@ -331,9 +347,9 @@ p,li{text-wrap:pretty}
    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
   </button>
  </div>
- <dl class="results"><div><dt>estimated battery life</dt><dd>6+ months</dd></div><div><dt>between refills</dt><dd>1–7 weeks</dd></div></dl>
+ <dl class="results"><div><dt>estimated battery life</dt><dd>6+<small> months</small></dd></div><div><dt>between refills</dt><dd>1–7<small> weeks</small></dd></div></dl>
  </div>
- <div class="brief"><p>The planter waters by weight, using three load cells. I designed the enclosure, two&#8209;layer ESP32&#8209;C3 board, firmware and web app.</p></div>
+ <div class="brief pair"><div class="story"><h3>What I did</h3><p>The planter waters by weight, using three load cells. I designed the enclosure, two&#8209;layer ESP32&#8209;C3 board, firmware and web app.</p><a class="try-demo" href="https://smart-pot-v1.web.app/?demo=1" target="_blank" rel="noopener">Try demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="app-demo"><div class="phone"><img src="img/smartpot-garden.webp?v=2" width="786" height="1412" loading="lazy" alt="SmartPot garden showing healthy Monstera, a refill reminder for Basil and a low battery on Peace lily."></div></div></div>
  <div class="gal">
  <div class="hd">
  <h3>Inside the build</h3></div>
@@ -347,24 +363,22 @@ p,li{text-wrap:pretty}
  <figure>
  <div class="im ph"><img loading="lazy" src="img/pot_io.webp" data-full="img/full/pot_io.webp" alt="Planter I/O panel close-up"></div>
  <figcaption>I/O panel</figcaption></figure></div></div>
- <section class="app-demo" aria-labelledby="app-title">
-  <div class="app-intro">
-   <h3 id="app-title">Planter app</h3>
-   <a class="try-demo" href="https://smart-pot-v1.web.app/?demo=1" target="_blank" rel="noopener">Try demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-  </div>
-  <img class="app-still" src="img/smartpot-garden.webp?v=2" width="786" height="1412" loading="lazy" alt="SmartPot garden showing healthy Monstera, a refill reminder for Basil and a low battery on Peace lily.">
- </section>
   </div></div>
  </div>
- <div class="it" id="drones">
+<div class="phone"><img src="img/smartpot-garden.webp?v=2" width="786" height="1412" loading="lazy" alt="Planter app"></div></div>
+<div class="nums"><div class="num "><b>6+<small> months</small></b><span>estimated battery life</span></div><div class="num "><b>1–7<small> weeks</small></b><span>between refills</span></div></div>
+</section>
+<section class="pj drone" id="see-drone">
+<header class="hd2"><div><span class="cap">Aerial systems · independent project</span><p class="h">FPV Drones</p></div><button type="button" class="btn open" data-open="drones" aria-label="Open FPV Drones">Open project</button></header>
+<div class="lead bars"><a class="bar d1" href="#five-inch" aria-label="Open 5-inch"><img src="img/pose_fin.webp" style="--w:0.815" alt="" loading="lazy"><div class="num "><b>~8<small> min</small></b><span><strong>5-inch</strong>1 km range</span></div></a><a class="bar d2" href="#skyhopper" aria-label="Open Skyhopper"><img src="img/pose_sky.webp" style="--w:0.917" alt="" loading="lazy"><div class="num "><b>~15<small> min</small></b><span><strong>Skyhopper</strong>2 km range</span></div></a><div class="d3"> <div class="it" id="drones">
   <h2 class="ih">
- <button class="ib" aria-expanded="false" aria-controls="p-drones" data-img="img/card_drones.webp?v=3"><img class="th" data-fly="img/fly_drones.webp" src="img/card_drones.webp?v=3" alt="" loading="lazy"><span>FPV Drones</span><em>Aerial systems&nbsp;· independent project</em><i class="pm" aria-hidden="true"></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-drones" data-img="img/card_drones.webp?v=4"><img class="th" data-fly="img/fly_drones.webp?v=2" src="img/card_drones.webp?v=4" alt="" loading="lazy"><span>FPV Drones</span><em>Aerial systems&nbsp;· independent project</em><i class="pm" aria-hidden="true"></i></button></h2>
   <div class="ip" id="p-drones" role="region" aria-label="FPV Drones" hidden>
  <div class="ipi">
 <div class="builds" id="compare-builds" role="tablist" aria-label="FPV drone builds">
- <button type="button" id="tab-five-inch" role="tab" aria-selected="false" aria-controls="five-inch" tabindex="-1"><span class="pic"><img src="img/tli_fin.webp?v=3" alt="" style="--s:0.82"></span><span class="txt"><small>1st build</small><strong>5-inch</strong><span class="spec"><span><b>~8 min</b> flight<span class="wide"> time</span></span> <span><b>1 km</b> range</span></span></span></button>
- <button type="button" id="tab-skyhopper" role="tab" aria-selected="false" aria-controls="skyhopper" tabindex="-1"><span class="pic"><img src="img/tli_sky.webp?v=3" alt="" style="--s:0.89"></span><span class="txt"><small>2nd build</small><strong>Skyhopper</strong><span class="spec"><span><b>~15 min</b> flight<span class="wide"> time</span></span> <span><b>2 km</b> range</span></span></span></button>
- <button type="button" id="tab-falcon" role="tab" aria-selected="true" aria-controls="falcon" tabindex="0"><span class="pic"><img src="img/tli_fal.webp?v=2" alt="" style="--s:1"></span><span class="txt"><small>3rd build</small><strong>Falcon</strong><span class="spec"><span><b>20 min</b> flight<span class="wide"> time</span></span> <span><b>3 km</b> range</span></span></span></button>
+ <button type="button" id="tab-five-inch" role="tab" aria-selected="false" aria-controls="five-inch" tabindex="-1"><span class="pic"><img src="img/pose_fin.webp" alt="" style="--s:0.815"></span><span class="txt"><small>1st build</small><strong>5-inch</strong><span class="spec"><span><b>~8 min</b> flight<span class="wide"> time</span></span> <span><b>1 km</b> range</span></span></span></button>
+ <button type="button" id="tab-skyhopper" role="tab" aria-selected="false" aria-controls="skyhopper" tabindex="-1"><span class="pic"><img src="img/pose_sky.webp" alt="" style="--s:0.917"></span><span class="txt"><small>2nd build</small><strong>Skyhopper</strong><span class="spec"><span><b>~15 min</b> flight<span class="wide"> time</span></span> <span><b>2 km</b> range</span></span></span></button>
+ <button type="button" id="tab-falcon" role="tab" aria-selected="true" aria-controls="falcon" tabindex="0"><span class="pic"><img src="img/pose_fal.webp" alt="" style="--s:1"></span><span class="txt"><small>3rd build</small><strong>Falcon</strong><span class="spec"><span><b>20 min</b> flight<span class="wide"> time</span></span> <span><b>3 km</b> range</span></span></span></button>
  </div>
  <div id="five-inch" class="chapter" role="tabpanel" aria-labelledby="tab-five-inch" hidden> <div class="render-stage">
  <div class="orbit" id="finXa" data-reach="220.2 266.5" data-home="230.478 119.808 370.53 165.72 0" data-pose="img/pose_fin.webp" data-portrait="-1.09 -16.58 1" data-angle="38 22" data-model="five-inch" data-closed="models/five-inch-closed.webp?v=2" data-open="models/five-inch-open.webp?v=2">
@@ -380,13 +394,12 @@ p,li{text-wrap:pretty}
   </button>
  </div>
  </div>
- <div class="brief"><p>I prototyped the two-piece carbon fiber frame in printed PET-CF, then integrated the motors, speed controllers, flight controller, Crossfire receiver and GPS. A 4S 1350 mAh pack straps to the top plate.</p></div> <div class="gal">
+ <div class="brief pair"><div class="story"><h3>What I did</h3><p>I prototyped the two-piece carbon fiber frame in printed PET-CF, then integrated the motors, speed controllers, flight controller, Crossfire receiver and GPS. A 4S 1350 mAh pack straps to the top plate.</p></div><figure>
+ <div class="im ph"><img src="img/5in_photo.jpg" alt="The 5-inch drone held in hand"></div>
+ <figcaption>Built and flown</figcaption></figure></div> <div class="gal">
  <div class="hd">
  <h3>Inside the build</h3></div>
   <div class="rail">
- <figure>
- <div class="im ph"><img src="img/5in_photo.jpg" alt="The 5-inch drone held in hand"></div>
- <figcaption>Built and flown</figcaption></figure>
  <figure>
  <div class="im"><img loading="lazy" src="img/fin_open.webp?v=3" data-full="img/full/fin_open.webp?v=3" alt="5-inch drone with the top plate removed"></div>
  <figcaption>Top plate off</figcaption></figure>
@@ -407,13 +420,12 @@ p,li{text-wrap:pretty}
   </button>
  </div>
  </div>
- <div class="brief"><p>I built a 7-inch frame with printed PET-CF and PETG parts and replaceable carbon fiber arms. A hinged shell gives access to the electronics without removing screws. The same 4S 1350 mAh pack as the 5-inch straps on above the shell, and the drone flies about twice as long.</p></div> <div class="gal">
+ <div class="brief pair"><div class="story"><h3>What I did</h3><p>I built a 7-inch frame with printed PET-CF and PETG parts and replaceable carbon fiber arms. A hinged shell gives access to the electronics without removing screws. The same 4S 1350 mAh pack as the 5-inch straps on above the shell, and the drone flies about twice as long.</p></div><figure>
+ <div class="im ph"><img src="img/sky_photo.jpg" alt="Skyhopper held in hand"></div>
+ <figcaption>Built and flown</figcaption></figure></div> <div class="gal">
  <div class="hd">
  <h3>Inside the build</h3></div>
   <div class="rail">
- <figure>
- <div class="im ph"><img src="img/sky_photo.jpg" alt="Skyhopper held in hand"></div>
- <figcaption>Built and flown</figcaption></figure>
  <figure>
  <div class="im"><img loading="lazy" src="img/sky_hinge.webp?v=3" data-full="img/full/sky_hinge.webp?v=3" alt="Skyhopper with the shell hinged open"></div>
  <figcaption>Shell hinged open</figcaption></figure>
@@ -434,13 +446,12 @@ p,li{text-wrap:pretty}
   </button>
  </div>
  </div>
- <div class="brief"><p>I enclosed the battery and electronics in a printed PETG shell for this 7-inch drone. I used motor and propeller data to size the 6S Li-ion pack and speed controllers. The finished drone weighs 1,385 g and flew for a measured 20 minutes.</p></div> <div class="gal">
+ <div class="brief pair"><div class="story"><h3>What I did</h3><p>I enclosed the battery and electronics in a printed PETG shell for this 7-inch drone. I used motor and propeller data to size the 6S Li-ion pack and speed controllers. The finished drone weighs 1,385 g and flew for a measured 20 minutes.</p><a class="maker" href="https://makerworld.com/en/models/3228849" target="_blank" rel="noopener">Get Falcon on MakerWorld<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><figure>
+ <div class="im ph"><img src="img/fal_front_v.jpg" alt="Falcon built, on a bench"></div>
+ <figcaption>Built and flown</figcaption></figure></div> <div class="gal">
  <div class="hd">
  <h3>Inside the build</h3></div>
   <div class="rail">
- <figure>
- <div class="im ph"><img src="img/fal_front_v.jpg" alt="Falcon built, on a bench"></div>
- <figcaption>Built and flown</figcaption></figure>
  <figure>
  <div class="im"><img loading="lazy" src="img/fal_lid.webp?v=2" data-full="img/full/fal_lid.webp?v=2" alt="Falcon lid opening on its tab"></div>
  <figcaption>Tab-and-screw lid</figcaption></figure>
@@ -450,9 +461,11 @@ p,li{text-wrap:pretty}
  <figure>
  <div class="im"><img loading="lazy" src="img/fal_cross.webp?v=2" data-full="img/full/fal_cross.webp?v=2" alt="Falcon cross-section"></div>
  <figcaption>Section view</figcaption></figure></div></div>
- <p class="more"><a class="maker" href="https://makerworld.com/en/models/3228849" target="_blank" rel="noopener">Get Falcon on MakerWorld<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p></div>
+</div>
   </div></div>
  </div>
+<div class="num "><b>20<small> min</small></b><span><strong>Falcon</strong>3 km range</span></div></div></div>
+</section>
  <section class="others" id="other-projects" aria-labelledby="others-title"><h2 id="others-title">Other work</h2>
 <div class="other">  <figure>
  <div class="im"><img loading="lazy" src="img/mixer_c.webp" alt="Desktop magnetic mixer"></div>
@@ -474,20 +487,20 @@ p,li{text-wrap:pretty}
  <div class="about">
   <div class="me"><img src="img/headshot_cut.webp" alt="Taylor Gabaldon"></div>
   <div class="bio">
-   <h2>About <em>me</em></h2>
+   <h2>About me</h2>
    <p class="quote">&ldquo;I am passionate about delivering robust technical solutions that do not compromise on end-user experience or visual refinement.&rdquo;</p>
   </div>
  </div>
  <div class="cols">
-    <div><h3>Experience</h3><ul class="xp">
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/medline.webp" alt=""></i><div>Design Engineer<small>Medline</small></div><span>2025 – Present</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Lead design for new and existing products across Urology, Primary Care, Anesthesia, Personal Care and R&amp;O.</li><li>Conduct interviews and field visits to identify difficulties people encounter when using medical devices.</li><li>Build master surface models and design parts for injection molding, blow molding, vacuum casting, sheet metal fabrication, metal casting and machining.</li><li>Use FEA and Moldflow to compare designs and build working prototypes with MJF, SLS, FDM and SLA printing.</li><li>Trace user needs through design inputs and outputs. Prepare risk questionnaires, aFMEAs, dFMEAs and pFMEAs.</li><li>Develop test methods, build fixtures and analyze feasibility data in Minitab to set verification acceptance criteria.</li><li>Plan and conduct verification and validation testing to ASTM and ISO standards.</li><li>Work with domestic and international suppliers on product development.</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/sanner.webp" alt=""></i><div>Design Engineer<small>Sanner (formerly Gilero)</small></div><span>2022 – 2025</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Designed mechanical and electromechanical components and fixtures for Class I–III medical devices.</li><li>Used FEA and topology optimization to refine critical parts. Designed components for machining, injection molding, 3D printing, sheet metal fabrication and vacuum casting.</li><li>Fabricated metal, plastic and wood parts in-house using lathes, mills, CNC routers and five-axis CNC machines.</li><li>Analyzed experimental data in Python, LabVIEW and MATLAB.</li><li>Documented user and product requirements, FMEAs and traceability matrices in design history files.</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/wellair.webp" alt=""></i><div>R&amp;D Engineer<small>WellAir</small></div><span>2021 – 2022</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Created CAD models and engineering drawings for hundreds of product components.</li><li>Designed test fixtures in SOLIDWORKS, developed test methods and wrote engineering reports.</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/410medical.webp" alt=""></i><div>R&amp;D Intern<small>410 Medical</small></div><span>2021</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Characterized the thermal performance of LifeFlow-compatible products and wrote engineering evaluations.</li><li>Programmed an Arduino Uno to collect sensor data and control motors in test fixtures.</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/ncstate_unc.webp" alt=""></i><div>Graduate Researcher<small>NC State / UNC</small></div><span>2019 – 2020</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Used FEA to analyze cell movement, modeled optical reflections in COMSOL and tested photolithography methods in Dr. Wesley Legant’s lab.</li><li>Studied survival after cryoablation and interleukin-12 treatment in Dr. David Zaharoff’s lab.</li><li>Studied lung repair in pulmonary fibrosis using lung spheroid cell secretome and exosomes in Dr. Ke Cheng’s lab.</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/sandia.webp" alt=""></i><div>Student Research Intern<small>Sandia National Laboratories</small></div><span>2017 – 2019</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Led long-term studies of mechanical degradation in epoxy formulations.</li><li>Wrote Python scripts to process and analyze large datasets.</li></ul></details></li>
+    <div><h2>Experience</h2><ul class="xp jobs">
+     <li class="lgi xd"><details open><summary><i class="lg im" aria-hidden="true"><img src="img/logo/medline.webp" alt=""></i><div><b>Medline</b><small>Design Engineer</small></div><span>2025 – Present</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Lead design for new and existing products across Urology, Primary Care, Anesthesia, Personal Care and R&amp;O.</li><li>Conduct interviews and field visits to identify difficulties people encounter when using medical devices.</li><li>Build master surface models and design parts for injection molding, blow molding, vacuum casting, sheet metal fabrication, metal casting and machining.</li><li>Use FEA and Moldflow to compare designs and build working prototypes with MJF, SLS, FDM and SLA printing.</li><li>Trace user needs through design inputs and outputs. Prepare risk questionnaires, aFMEAs, dFMEAs and pFMEAs.</li><li>Develop test methods, build fixtures and analyze feasibility data in Minitab to set verification acceptance criteria.</li><li>Plan and conduct verification and validation testing to ASTM and ISO standards.</li><li>Work with domestic and international suppliers on product development.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/sanner.webp" alt=""></i><div><b>Sanner (formerly Gilero)</b><small>Design Engineer</small></div><span>2022 – 2025</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Designed mechanical and electromechanical components and fixtures for Class I–III medical devices.</li><li>Used FEA and topology optimization to refine critical parts. Designed components for machining, injection molding, 3D printing, sheet metal fabrication and vacuum casting.</li><li>Fabricated metal, plastic and wood parts in-house using lathes, mills, CNC routers and five-axis CNC machines.</li><li>Analyzed experimental data in Python, LabVIEW and MATLAB.</li><li>Documented user and product requirements, FMEAs and traceability matrices in design history files.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/wellair.webp" alt=""></i><div><b>WellAir</b><small>R&amp;D Engineer</small></div><span>2021 – 2022</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Created CAD models and engineering drawings for hundreds of product components.</li><li>Designed test fixtures in SOLIDWORKS, developed test methods and wrote engineering reports.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/410medical.webp" alt=""></i><div><b>410 Medical</b><small>R&amp;D Intern</small></div><span>2021</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Characterized the thermal performance of LifeFlow-compatible products and wrote engineering evaluations.</li><li>Programmed an Arduino Uno to collect sensor data and control motors in test fixtures.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/ncstate_unc.webp" alt=""></i><div><b>NC State / UNC</b><small>Graduate Researcher</small></div><span>2019 – 2020</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Used FEA to analyze cell movement, modeled optical reflections in COMSOL and tested photolithography methods in Dr. Wesley Legant’s lab.</li><li>Studied survival after cryoablation and interleukin-12 treatment in Dr. David Zaharoff’s lab.</li><li>Studied lung repair in pulmonary fibrosis using lung spheroid cell secretome and exosomes in Dr. Ke Cheng’s lab.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/sandia.webp" alt=""></i><div><b>Sandia National Laboratories</b><small>Student Research Intern</small></div><span>2017 – 2019</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Led long-term studies of mechanical degradation in epoxy formulations.</li><li>Wrote Python scripts to process and analyze large datasets.</li></ul></details></li>
     </ul>
-    <h3>Education</h3><ul class="xp">
+    <div class="cred"><div><h3>Education</h3><ul class="xp">
      <li class="lgi"><i class="lg im" aria-hidden="true"><img src="img/logo/ncstate.webp" alt=""></i><div>M.S. Biomedical Engineering<small>North Carolina State University<br>Medical&nbsp;Device&nbsp;Development<br>GPA 4.0, summa cum laude</small></div><span>2020 – 2021</span></li>
      <li class="lgi"><i class="lg im" aria-hidden="true"><img src="img/logo/unm.webp" alt=""></i><div>B.S. Chemical Engineering<small>University of New Mexico<br>Bioengineering<br>GPA 3.97, summa cum laude</small></div><span>2015 – 2019</span></li>
     </ul></div>
@@ -497,25 +510,26 @@ p,li{text-wrap:pretty}
      <div><dt>Electrical</dt><dd>Electrical system design, PCB design, soldering</dd></div>
      <div><dt>Programming</dt><dd>C++ (Arduino), Python, MATLAB, JavaScript, Firebase, Git and GitHub</dd></div>
     </dl>
-    <h3>Certifications</h3><ul class="xp">
+    </div><div><h3>Certifications</h3><ul class="xp">
      <li class="lgi"><i class="lg im" aria-hidden="true"><img src="img/logo/solidworks.webp" alt=""></i><div>CSWP<small>Certified SOLIDWORKS Professional<br>C&#8209;RF5B3CNE2J</small></div><span></span></li>
      <li class="lgi"><i class="lg im" aria-hidden="true"><img src="img/logo/solidworks.webp" alt=""></i><div>CSWP&#8209;SU<small>SOLIDWORKS Surfacing Professional<br>C&#8209;V9MUBGN5P7</small></div><span></span></li>
     </ul>
     <h3>Awards</h3><ul class="xp">
      <li><div>Smart bag valve mask<small>First in category and $15,000 in funding, NC&nbsp;State&nbsp;eGames</small></div><span>2022</span></li>
-    </ul></div>
+    </ul></div></div></div>
  </div>
 </div></section>
 
 <section class="contact" id="contact"><div class="w">
- <h2>Get in <em>touch</em></h2>
+ <h2>Get in touch</h2>
  <div class="btns"><a class="btn main" href="mailto:taylor.gabaldon@gmail.com" draggable="false">taylor.gabaldon@gmail.com</a><a class="btn q" href="https://www.linkedin.com/in/taylor-gabaldon-729202137/" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="btn q" href="Taylor%20Gabaldon%20-%20Resume.pdf" target="_blank" rel="noopener">Resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
 </div></section>
 </main>
 
-<link rel="stylesheet" href="directions.css?v=3">
+<link rel="stylesheet" href="directions.css?v=4">
+<link rel="stylesheet" href="look.css?v=1">
 <script src="motion.js?v=4"></script>
-<script src="directions.js?v=3"></script>
+<script src="directions.js?v=4"></script>
 <script>
 {
 const projects = [...document.querySelectorAll('#acc .it')];
@@ -635,6 +649,7 @@ function openHash() {
   if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(settle), {once: true});
 }
 addEventListener('hashchange', openHash);
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.open).querySelector('.ib').click()));
 if (location.hash) requestAnimationFrame(openHash);
 
 // The first step shows from the start, so the diagram is never empty and needs no reset.
@@ -820,7 +835,7 @@ for(const rail of document.querySelectorAll('.rail')){
   if(im)im.focus({preventScroll:true});
  };
  lb.addEventListener('click',close);addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='Tab'){e.preventDefault();lc.focus()}});
- document.querySelectorAll('.rail .im img,.other .im img').forEach(im=>{im.tabIndex=0;im.setAttribute('role','button');
+ document.querySelectorAll('.rail .im img,.other .im img,.pair .im img').forEach(im=>{im.tabIndex=0;im.setAttribute('role','button');
   const open=()=>{last=im;const card=im.closest('.im'),ph=card.classList.contains('ph');li.classList.toggle('st',!ph);li.style.background=ph?'':getComputedStyle(card).backgroundImage;const fs=im.dataset.full,up=fs?2:1;li.src=im.currentSrc||im.src;size(im.naturalWidth*up,im.naturalHeight*up);if(fs){const f=new Image();f.src=fs;f.decode().then(()=>flight?.finished).catch(()=>{}).then(()=>{if(last===im&&lb.classList.contains('on'))li.src=fs}).catch(()=>{})};li.alt=im.alt;const c=im.closest('figure').querySelector('figcaption');lp.textContent=c?c.textContent:'';document.querySelectorAll('.im[style*=visibility]').forEach(c=>c.style.visibility='');lb.classList.add('on');Motion.lock(true);fly(true);card.style.visibility='hidden';lc.focus({preventScroll:true})};
   im._open=open;if(!im.closest('.rail'))im.addEventListener('click',open);im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
  // rails capture the mouse pointer for dragging, so find the photo under the click point
@@ -856,7 +871,7 @@ syncNav();
 </script>
 <script src="model3d.js?v=2"></script>
 <script src="orbit.js?v=19"></script>
-<script src="portfolio.js?v=5"></script>
+<script src="portfolio.js?v=6"></script>
 
 </body>
 </html>
