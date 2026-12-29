@@ -281,7 +281,8 @@ function travel(open){
     // The soft edge is absent while the card is a card, and gone again once the page fills the screen.
     const soft=Math.max(0,Math.min(1,t*7,(1-t)*6)),wide=c.w/innerWidth;
     outer.forEach((el,k)=>{el.style.opacity=soft;el.style.transform='translate('+c.x+'px,'+(k?c.y+c.h-EDGE/3:c.y-EDGE*2/3)+'px) scaleX('+wide+')'});
-    inner.forEach((el,k)=>{el.style.opacity=soft;el.style.transform='translateY('+(k?c.y+c.h-EDGE:c.y)+'px)'});
+    // Inside, it stays until the card has closed, so no sliver of the page shows beside the panel.
+    inner.forEach((el,k)=>{el.style.opacity=Math.min(1,(1-t)*6);el.style.transform='translateY('+(k?c.y+c.h-EDGE:c.y)+'px)'});
     fly(t);
   }));
   // The picture underneath is decoded by the time the travelling one lets go.
