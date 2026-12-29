@@ -33,6 +33,8 @@ function mark(index){
     p.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
   }
 }
+// The copies made while a project is open need the pink bar's place written out from the start.
+mark(picked);
 const picture=()=>item.querySelector(':scope>.ih .ib .th');
 const shift=(el,x)=>el.style.transform=x?'translateX('+x+'px)':'';
 // Slides from the picked build to another one. x: how far a finger has already pulled the picture.
@@ -84,7 +86,8 @@ item.addEventListener('pointermove',e=>{
   picker.style.setProperty('--at',picked-drag.by/wide);
 });
 function drop(e){
-  if(drag?.id!==e.pointerId)return;
+  // A touch starts out held by the part under the finger, and letting go of that is not the end of the swipe.
+  if(drag?.id!==e.pointerId||e.type==='lostpointercapture'&&e.target!==item)return;
   const {on,by,trail,next,old}=drag;drag=null;
   if(!on)return;
   picker.classList.remove('held');
@@ -103,7 +106,7 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])item.addEve
 item.addEventListener('dragstart',e=>{if(!item.classList.contains('sheet'))e.preventDefault()});
 // The end of a swipe is not a tap. A real tap lands a slide that is still on its way first.
 item.addEventListener('click',e=>{
-  if(swiped){swiped=false;e.preventDefault();e.stopPropagation();return}
+  if(swiped&&e.isTrusted){swiped=false;e.preventDefault();e.stopPropagation();return}
   if(e.target.closest('.ib'))flight?.end();
 },{capture:true});
 
