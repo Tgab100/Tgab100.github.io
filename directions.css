@@ -2,10 +2,12 @@
 .actor{position:fixed;left:0;top:0;pointer-events:none;transform-origin:0 0;max-width:none}
 .actor-stage{position:fixed;pointer-events:none;border-radius:var(--panel-radius);
  background:radial-gradient(71% 74% at 50% 45%,#fff 2%,var(--soft) 58%,var(--tint) 118%)}
-.orbit .held{position:absolute;inset:auto;object-fit:fill;max-width:none;pointer-events:none;z-index:1;opacity:1;visibility:visible!important;transition:opacity var(--base) var(--enter)}
-.orbit.ready .held{opacity:0}
+.orbit .held{position:absolute;inset:auto;object-fit:fill;max-width:none;pointer-events:none;z-index:1;opacity:1!important;visibility:visible!important;transition:opacity var(--base) var(--enter)}
+.orbit.ready .held{opacity:0!important}
 .orbit:has(.held)::after{display:none}
-.in-flight{opacity:0!important;transition:none!important}
+/* Hidden without touching opacity, because the pictures fade whenever their opacity changes. */
+.in-flight{visibility:hidden!important}
+.orbit:has(.held) canvas{animation:none!important}
 
 /* Project as its own page */
 :is(html[data-open=grow],html[data-open=slide]) .all{visibility:hidden}
@@ -47,3 +49,11 @@ body{padding-bottom:76px;background:white}
 :is(html[data-open=grow],html[data-open=slide]) .ib[aria-expanded=false] .pm::before{width:18px;height:2px;margin:-1px 0 0 -9px;transform:none}
 :is(html[data-open=grow],html[data-open=slide]) .ib[aria-expanded=false] .pm::after{
  width:9px;height:9px;margin:-4.5px 0 0 -1px;background:none;border:solid var(--ink);border-width:2px 2px 0 0;border-radius:1px;transform:rotate(45deg)}
+
+/* The circle never changes colour or spins on its way between card and page. */
+.ib .pm,.ib[aria-expanded=true] .pm{background:white}
+.ib .pm::before,.ib .pm::after,.ib[aria-expanded=true] .pm::before,.ib[aria-expanded=true] .pm::after{background-color:var(--ink)}
+:is(html[data-open=grow],html[data-open=slide]) .ib .pm::before,:is(html[data-open=grow],html[data-open=slide]) .ib .pm::after{transition:none}
+/* Experience rows use the same quiet circle: only + turns to −. */
+.xd summary .pm,.xd summary:hover .pm,.xd details[open] .pm{background:white;border-color:var(--control-border)}
+.xd summary .pm::before,.xd summary .pm::after,.xd summary:hover .pm::before,.xd summary:hover .pm::after,.xd details[open] .pm::before,.xd details[open] .pm::after{background:var(--ink)}
