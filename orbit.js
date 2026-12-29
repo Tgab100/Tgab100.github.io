@@ -57,19 +57,20 @@ function cameraTrack(path,parts,homePitch){
 // Where each name's line touches its part, in the assembled model's millimeters: a spot that can be seen
 // at the starting tilt with a clear way out to the side. A part without one here uses its own middle.
 const SPOTS={
-  falcon:{'Lid':[-25.9,55.9,54.1],'6S battery':[-30.6,34.1,40.7],'Power connector':[-7.1,6.6,120],'Propeller':[185.9,17.9,-58.8],
-    'Motor':[147.9,10.7,-40.7],'Camera':[-11.8,23.5,-98.5],'Bottom housing':[-35.3,-7.1,-16.5],'Left housing':[-35.8,29.4,25.9]},
-  skyhopper:{'Top shell':[-25.9,36.5,2.4],'Propeller':[157.6,33.1,-63.5],'Motor':[147.9,24.8,-68.9],'Rear arm':[-77.4,8.6,77.4],'Camera':[-11.8,25.9,-93.8]},
-  'five-inch':{'Top plate':[16.5,32.6,-25.9],'Propeller':[101.2,29.5,-101.2],'Motor':[-101.2,18.6,72.9],'Flight controller':[2.4,17.2,-2.4],
-    'Baseplate':[30.6,2.4,-21.2],'Camera':[11.8,22.3,91.8]},
-  'smart-pot':{'Pump':[-76,31.8,25],'Drain plate':[-7.1,-7.7,-16.5],'Carrier pot':[-82.4,129.4,-49.4]},
+  falcon:{'Lid':[-21.2,55.9,44.7],'6S battery':[-30.6,29.4,31.3],'Power connector':[-7.1,6.6,115.3],'Propeller':[181.2,17.9,-54.1],
+    'Motor':[152.6,15.4,-45.4],'Camera':[-7.1,21.2,-98.5],'Bottom housing':[-7.1,-7.1,-2.4],'Left housing':[-35.8,34.1,77.6]},
+  skyhopper:{'Top shell':[-21.2,41.2,-11.8],'Propeller':[157.6,28.4,-63.5],'Motor':[152.6,24.8,-73.6],'Rear arm':[-82.1,8.6,82.1],'Camera':[-2.4,21.2,-98.5]},
+  'five-inch':{'Top plate':[11.8,32.6,35.3],'Propeller':[101.2,29.5,-101.2],'Motor':[-105.9,18.6,77.6],'Flight controller':[2.4,17.2,2.4],
+    'Baseplate':[21.2,7.1,68.2],'Camera':[7.1,22.3,91.8]},
+  'smart-pot':{'Outer shell':[-63.5,70.3,-77.6],'Controller':[11.8,101.2,-74],'Electrical box cover':[-2.4,54.1,-91.6],'Carrier pot':[-63.5,124.7,-68.2],
+    'Load cell':[-76,101.5,-30.5],'Drain plate':[-35.3,-3,-21.2],'Water basin':[44.7,-62.2,54.1],'Pump':[-76,41.2,20.3],'Battery':[-59.8,58.8,-59.8]},
 };
 // On a phone the names stand above and below, so some parts have a clearer way out at another spot.
 // A fourth number of -1 keeps that name above the model.
 const SPOTS_ROWS={
-  falcon:{'6S battery':[-2.4,38.8,-25.2],'Left housing':[-35.8,10.6,115.3]},
-  skyhopper:{'Propeller':[181.2,33.1,-58.8,-1],'Top shell':[-25.9,27.1,44.7]},
-  'five-inch':{'Camera':[11.8,22.3,91.8,-1],'Baseplate':[16.5,7.1,-2.4]},
+  falcon:{'6S battery':[11.8,38.8,-25.2],'Bottom housing':[7.1,-21.2,35.3],'Left housing':[-35.8,15.3,63.5]},
+  skyhopper:{'Propeller':[195.3,33.1,-54.1,-1],'Top shell':[-25.9,27.1,35.3],'Motor':[162.1,24.8,-78.4],'Rear arm':[-119.7,8.6,110.3]},
+  'five-inch':{'Camera':[-2.4,22.3,96.5,-1],'Baseplate':[16.5,7.1,30.6],'Top plate':[-7.1,32.6,-11.8],'Motor':[-115.3,18.6,82.4]},
 };
 // Part names stand around the model, each joined to its part by a thin line, the way a drawing calls
 // out parts. Beside it in two columns, or above and below it in two rows when the model fills the width.
@@ -265,15 +266,11 @@ function setup(root) {
     panY=clamp(y,-.44,.44);
   }
 
-  // The model turns a little as it comes apart, so the eye reads the depth between the parts,
-  // and turns back as it goes together. It is added to the person's own angle, never mixed into it.
-  const SWING=26;
-  const facing=()=>yaw/radians+SWING*(engine?.amount||0);
   function request(){
     if(visible && engine && !frame) frame=requestAnimationFrame(()=>{
       frame=0;
       if(!engine)return;
-      engine.st.az=facing();engine.st.el=pitch/radians;
+      engine.st.az=yaw/radians;engine.st.el=pitch/radians;
       engine.request();
     });
   }
@@ -317,9 +314,15 @@ function setup(root) {
   const reach=root.dataset.reach.split(' ').map(Number);
   // The exploded view: as large as it can be with its names around it.
   function plan(w,h){
-    const {top,bottom}=room(w,h),phone=w<700,rows=phone&&reach[1]<reach[0]*1.3,edge=phone?8:24;
+    const {top,bottom,view}=room(w,h),phone=w<700,rows=phone&&reach[1]<reach[0]*1.3,edge=phone?8:24;
     const beside=rows?8:phone?92:170,above=rows?26:4;
-    return {rows,top,bottom,edge,scale:Math.min((w/2-beside)/reach[0],((h-top-bottom)/2-above)/reach[1])};
+    const high=(h-top-bottom)/2-above,scale=Math.min((w/2-beside)/reach[0],high/reach[1]);
+    // The parts leave from where the model sits, at the angle it has. It only sinks or rises as far as it
+    // must for the opened model to fit. All in px, up from the middle of the stage.
+    const first=track[0],last=track.at(-1),closed=.5*fit*Math.min(w/first[3],h*view/first[4]);
+    const spare=Math.max(0,high-reach[1]*scale),rise=Math.cos(start[1]*radians)*(last[1]-first[1])*scale;
+    const from=-photoY*closed,to=clamp(from,-spare-rise,spare-rise);
+    return {rows,top,bottom,edge,scale,closed,from,to,middle:to+rise};
   }
   // Reserve space for controls using only the viewport and assembly progress.
   // Dragging the part never changes zoom, even if the projected bounds change.
@@ -327,24 +330,17 @@ function setup(root) {
     const {w,h,progress,path,parts}=view3d;
     lastFrame=view3d;
     track??=cameraTrack(path,parts,start[1]*radians);
-    const i=Math.min(Math.floor(progress),path.steps.length-1),t=progress-i;
-    const y=track[i][1]+(track[i+1][1]-track[i][1])*t;
-    const {top,bottom,view}=room(w,h);
-    // The height that centres the starting view stays the same all the way round, so the model never rises,
-    // dips or slides as it turns. Only coming apart changes it.
-    const nearHome=Math.max(0,1-progress);
-    const blend=nearHome*nearHome*(3-2*nearHome);
+    const part=progress/path.steps.length,{top,bottom,scale:open,closed,from,to}=plan(w,h);
     // From the closed size to the open size in even steps, so the pull back never pumps.
-    const closed=.5*fit*Math.min(w/track[0][3],h*view/track[0][4]),part=progress/path.steps.length;
-    const scale=zoom*closed*Math.pow(plan(w,h).scale/closed,part);
-    return {center:[pivot[0],y,pivot[1]],scale,x:panX*w,
-      y:-((top-bottom)/(2*h)+panY)*h-photoY*scale*blend};
+    const size=closed*Math.pow(open/closed,part),scale=zoom*size;
+    // Turning never changes the height or the size, so the model stays level on its axis like on a turntable.
+    const y=track[0][1]+(track.at(-1)[1]-track[0][1])*part;
+    const up=from+(to-from)*part+Math.cos(start[1]*radians)*(y-track[0][1])*size;
+    return {center:[pivot[0],y,pivot[1]],scale,x:panX*w,y:(bottom-top)/2-panY*h+up*zoom};
   }
   function drawn(){
     // Names arrive as the parts come to rest, and leave before they set off again.
     callouts(target===1&&engine.amount>.93);
-    const az=facing();
-    if(Math.abs(engine.st.az-az)>1e-4){engine.st.az=az;engine.request()}
     root.classList.toggle('exploding',engine.amount>0);
     root.classList.toggle('zoomed',zoom>1.01);
     root.classList.toggle('panned',!!(panX||panY));
@@ -364,7 +360,7 @@ function setup(root) {
     // Four assemblies share this page, so each keeps a modest drawing buffer.
     engine=Model3D.createEngine(canvas,data,buffer,()=>{},()=>{},options);
     callouts=makeCallouts(root,engine,data.labels,(w,h)=>{
-      const {rows,scale,top,bottom,edge}=plan(w,h),middle=h/2+(top-bottom)/2;
+      const {rows,scale,top,bottom,edge,middle:up}=plan(w,h),middle=h/2+(top-bottom)/2-up*zoom;
       if(!rows)return {rows,edge:Math.max(edge,w/2-reach[0]*scale*zoom-170),lo:controls.offsetHeight?26:76,hi:h-bottom-4};
       // Tipped toward the eye, a flat model stands taller.
       const tall=reach[1]+Math.max(0,reach[0]-reach[1])*Math.abs(Math.sin(pitch-start[1]*radians));
@@ -453,6 +449,8 @@ function setup(root) {
     if(model){start3d();request()}
   });
   function toggle(){
+    // A model still coasting from a flick stops where it is, so its parts leave from there.
+    if(!goal)stopCamera();
     target=1-target;
     explode.setAttribute('aria-pressed',String(!!target));
     surface.setAttribute('aria-pressed',String(!!target));
