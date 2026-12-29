@@ -63,7 +63,7 @@
 .it.sheet .ipi{padding-bottom:0}
 
 /* From the last project the way leads back up the list. */
-.next.back .pm{transform:rotate(-90deg)}
+:is(.next,.words).back .pm{transform:rotate(-90deg)}
 
 /* A closed card shows an arrow, because it opens a page. */
 .acc .ib[aria-expanded=false] .pm::before{width:18px;height:2px;margin:-1px 0 0 -9px;transform:none}
