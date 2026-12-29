@@ -100,7 +100,8 @@ html.viewing,html.viewing body{overflow:hidden;overscroll-behavior:none}
 .gal .hd{margin-bottom:22px}
 .gallery-controls{display:flex;gap:8px}
 .gallery-controls button[aria-disabled=true]{cursor:default;opacity:.45}
-.rail{gap:var(--gap)}
+/* Snap to the page margin. A percentage here would measure the rail itself and snap to the screen edge. */
+.rail{gap:var(--gap);scroll-padding-inline:max(clamp(24px,5vw,76px),50vw - 620px)}
 .rail figure{flex-basis:min(520px,84%)}
 .rail .im img{transition:scale .55s cubic-bezier(.2,.75,.2,1)}
 @media(hover:hover){.rail .im:hover img{scale:1.045}}
