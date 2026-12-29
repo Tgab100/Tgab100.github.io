@@ -202,6 +202,14 @@ function finishClose(p){
   item.querySelectorAll('.held,.next').forEach(el=>el.remove());
   item.querySelectorAll('.orbit').forEach(el=>el.rest?.());
   state(item,false);
+  // A picture that drifts with the scroll loses its place for one frame when it is put back, because its
+  // scroll animation starts over. Until that runs again it keeps the place it had.
+  const drift=getComputedStyle(real).translate;
+  if(drift&&drift!=='none'){
+    real.style.translate=drift;
+    let n=4;const free=()=>--n?requestAnimationFrame(free):real.style.translate='';
+    requestAnimationFrame(free);
+  }
   copy.replaceWith(real);
   slot.remove();
   document.querySelector('.nav')?.classList.remove('over');
@@ -429,5 +437,5 @@ addEventListener('DOMContentLoaded',()=>{
     if(img.complete&&img.naturalWidth)sprite(img);
   }
 });
-return {project,row,link};
+return {project,row,link,prepare:sprite};
 })();

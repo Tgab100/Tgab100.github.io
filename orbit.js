@@ -82,7 +82,7 @@ function makeCallouts(root,engine,labels,area){
   layer.hidden=true;
   root.append(layer);
   const AWAY=130;
-  let hiddenAt=0,last=0,fresh=true,sizes=null,measured='';
+  let arriving=0,hiddenAt=0,last=0,fresh=true,sizes=null,measured='';
   // The nearest places to where the names want to be that leave a clear gap between them.
   function spread(list,rows,lo,hi){
     const size=n=>rows?n.width+16:n.height+5,groups=[];
@@ -165,7 +165,11 @@ function makeCallouts(root,engine,labels,area){
       });
     }
     fresh=false;
-    if(show&&layer.classList.contains('off')){layer.offsetWidth;layer.classList.remove('off')}
+    if(show&&layer.classList.contains('off')){
+      layer.offsetWidth;layer.classList.remove('off');
+      // Only while they arrive: a moved element would play its entrance again.
+      layer.classList.add('arriving');clearTimeout(arriving);arriving=setTimeout(()=>layer.classList.remove('arriving'),700);
+    }
     if(moving||hiddenAt)engine.request();
   };
 }
