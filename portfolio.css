@@ -16,38 +16,25 @@ button,a{-webkit-tap-highlight-color:transparent}
 .nav a{color:var(--ink);font-weight:500}
 .nav .brand{padding:0;gap:11px;letter-spacing:-.02em}
 .nav .brand::before{content:"";width:34px;height:34px;background:center/contain no-repeat url("logo.svg")}
-.grid-head{margin-block:clamp(40px,4.4vw,76px) clamp(38px,4vw,65px)}
-.grid-head h1{margin-block:0 14px;font:700 clamp(44px,5.6vw,80px)/1 var(--sans);letter-spacing:-.05em;word-spacing:.035em}
-/* The serif is Taylor's signature, so it appears on the name and nowhere else. */
-.grid-head h1 em{font:italic 1.03em/.9 var(--serif);color:inherit;letter-spacing:-.055em}
+.grid-head{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:28px;align-items:end;margin-block:clamp(46px,5vw,90px) clamp(38px,4vw,65px)}
+/* The name, About me and Get in touch share one voice: big, tight, with a violet serif word. */
+.grid-head h1,#about h2,.contact h2{margin:0;font:700 clamp(52px,6.7vw,110px)/1 var(--sans);letter-spacing:-.05em;word-spacing:.035em}
+.grid-head h1 em,#about h2 em,.contact h2 em{font:italic 1.03em/.9 var(--serif);color:var(--blue);letter-spacing:-.055em}
 .grid-head b{display:block;font-weight:600;font-size:clamp(22px,2vw,28px);line-height:1.25;letter-spacing:-.025em}
-#about h2,.contact h2{margin:0;font:600 clamp(32px,3.6vw,48px)/1.05 var(--sans);letter-spacing:-.04em}
-#about h2 em,.contact h2 em{font:inherit;color:inherit}
-/* Preview switch: today's violet name. */
-.keep-name .grid-head h1 em{color:var(--blue)}
 .grid-head h1{white-space:nowrap}
 .years{max-width:none;margin:9px 0 0;font-size:clamp(15px,1.1vw,16px);font-weight:500;color:var(--mut);line-height:1.45}
 .orbit-reset[hidden]{display:none}
 .proj h2 span{color:var(--blue)}
 .ihd{padding:0 0 22px;align-items:center}
-/* Read out, not shown: the projects speak for themselves. */
-.ihd{justify-content:flex-end}
-.ihd .lab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ihd .lab{font-size:var(--section-size);letter-spacing:var(--track);color:var(--ink);font-weight:600}
 .proj h2{font-size:clamp(46px,5.5vw,78px);letter-spacing:-.055em;font-weight:600;line-height:1}
 .acc,.it{border:0}
 .it{margin-bottom:var(--gap)}
-/* Softened so the product has the most contrast on the panel. .keep-colors is the preview switch for the live ones. */
-#drones{--tint:#b6a6ff;--soft:#ebe6ff}
-#syringe-pumps{--tint:#ffb58d;--soft:#ffe8d1}
-#smart-planter{--tint:#dff193;--soft:#f3facf}
-#assembly-fixture{--tint:#a8e2fe;--soft:#dff7ff}
-#other-projects{--tint:#ffb8d2;--soft:#ffecee}
-.keep-colors #drones{--tint:#9680ff;--soft:#e3dcff}
-.keep-colors #syringe-pumps{--tint:#ff955c;--soft:#ffdebd}
-.keep-colors #smart-planter{--tint:#d2eb64;--soft:#eef7ba}
-.keep-colors #assembly-fixture{--tint:#83d5fd;--soft:#d1f3ff}
-.keep-colors #other-projects{--tint:#ff9abf;--soft:#ffe4e7}
+#drones{--tint:#9680ff;--soft:#e3dcff}
+#syringe-pumps{--tint:#ff955c;--soft:#ffdebd}
+#smart-planter{--tint:#d2eb64;--soft:#eef7ba}
+#assembly-fixture{--tint:#83d5fd;--soft:#d1f3ff}
+#other-projects{--tint:#ff9abf;--soft:#ffe4e7}
 .ib{position:relative;isolation:isolate;overflow:hidden;--model-center:68% 50%;border-radius:var(--panel-radius);padding:24px clamp(26px,4vw,60px);grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 56px;grid-template-rows:1fr auto auto 1fr;column-gap:22px;row-gap:10px;min-height:clamp(200px,18vw,268px)}
 /* Center the category and title together, including single-line titles. */
 @media(min-width:701px){
@@ -93,8 +80,8 @@ html.viewing,html.viewing body{overscroll-behavior:none}
 .lb-x p{color:#fff}
 /* The introduction and biography share the same type pairing. */
 #about{background:white;border:0;padding-block:clamp(60px,6vw,100px) clamp(72px,8vw,112px)}
-.about{display:grid;grid-template-columns:clamp(180px,15vw,208px) 1fr;align-items:center;gap:clamp(36px,6vw,92px);margin:0}
-.me{width:100%;aspect-ratio:1;border-radius:var(--panel-radius);background:#eceaf1}
+.about{display:grid;grid-template-columns:clamp(208px,21vw,304px) 1fr;align-items:center;gap:clamp(36px,6vw,92px);margin:0}
+.me{width:100%;aspect-ratio:1;border-radius:var(--panel-radius);background:linear-gradient(150deg,#e3dcff,#9680ff)}
 .quote{font-size:clamp(21px,2vw,30px);font-weight:400;letter-spacing:-.03em;color:var(--ink);max-width:48ch;line-height:1.38;margin:24px 0 0}
 .cols{margin-top:clamp(42px,5vw,72px);grid-template-columns:1.12fr 1fr;gap:clamp(44px,7vw,110px)}
 .cols h3{font-size:var(--section-size);font-weight:600;line-height:1.2;letter-spacing:var(--track);color:var(--ink);margin:0 0 20px}
@@ -111,7 +98,7 @@ html.viewing,html.viewing body{overscroll-behavior:none}
 @media(max-width:860px){.about{grid-template-columns:180px 1fr}}
 @media(max-width:700px){
  .about{grid-template-columns:1fr;gap:22px}
- .me{width:120px}
+ .me{width:150px}
  .quote{margin-top:16px}
 }
 @media(max-width:480px){
@@ -131,12 +118,10 @@ body{font-size:var(--body-size)}
 .xp .lgi>div,.xd summary div{font-weight:600}
 .xp .lgi small{font-weight:400}
 .xp .xb li{color:var(--ink)}
-.contact{padding:0;border-top:1px solid var(--line)}
+.contact{padding:0;border:0;background:var(--blue);color:white}
 .contact .w{padding-block:clamp(52px,6vw,90px)}
-/* Preview switch: today's violet band. */
-.keep-band .contact{border:0;background:var(--blue);color:white}
-.keep-band .contact h2{color:white}
-.keep-band .contact :focus-visible{outline-color:white}
+.contact h2,.contact h2 em{color:white}
+.contact :focus-visible{outline-color:white}
 @media(max-width:480px){
  .ib{overflow-wrap:anywhere}
 }
@@ -156,8 +141,8 @@ body{font-size:var(--body-size)}
  .orbit{height:min(78vw,62svh)}
 }
 @media(max-width:700px){
- .grid-head{margin-block:30px}
- .grid-head h1{font-size:clamp(35px,11.6vw,56px);margin-bottom:12px}
+ .grid-head{display:block;margin-block:30px}
+ .grid-head h1,#about h2,.contact h2{font-size:clamp(35px,11.6vw,60px);margin-bottom:14px}
  .ihd{padding:0 0 14px}
  .w{padding-inline:19px}
  .nav .brand{gap:6px;font-size:16px}

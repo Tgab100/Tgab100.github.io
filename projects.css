@@ -1,5 +1,5 @@
 /* Fold the cover into a short header while the project is open. */
-.ib[aria-expanded=true]{background:var(--soft);grid-template-columns:1fr auto;grid-template-rows:auto auto;min-height:0;gap:6px 16px;padding:clamp(12px,1.2vw,18px) clamp(20px,2.4vw,36px)}
+.ib[aria-expanded=true]{background:linear-gradient(100deg,var(--tint),var(--soft) 72%);grid-template-columns:1fr auto;grid-template-rows:auto auto;min-height:0;gap:6px 16px;padding:clamp(12px,1.2vw,18px) clamp(20px,2.4vw,36px)}
 .ib[aria-expanded=true] .th{display:none}
 .ib[aria-expanded=true] span{font-size:clamp(27px,3vw,42px);max-width:none}
 .ib[aria-expanded=true] .pm{grid-area:1/2/3;align-self:center}
