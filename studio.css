@@ -2,13 +2,17 @@
    Loaded last. One light, four control looks, one type scale.
    Colour:  each project owns one light. Pink opens, closes or starts something. White marks the picked choice and tools.
    Layers:  light, shade, product, words, controls. */
+@font-face{font-family:"Host Grotesk";src:url(fonts/host-grotesk.woff2) format("woff2");font-weight:300 800;font-display:swap}
+/* Stands in with the same width and height until the font is there, so no line moves when it arrives */
+@font-face{font-family:"Host Standby";font-weight:300 500;src:local("Arial"),local("Liberation Sans");size-adjust:103.7%;ascent-override:97.9%;descent-override:30.4%;line-gap-override:0%}
+@font-face{font-family:"Host Standby";font-weight:600 800;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:96.2%;ascent-override:105.5%;descent-override:32.7%;line-gap-override:0%}
 :root{
  --sheet:11 10 16;
  color-scheme:dark;
  --bg:#0b0a10;--bg2:#0b0a10;--night:#0b0a10;--ink:#fff;--mut:#bdbac9;--line:#ffffff2b;
  --pink:#ff3db0;--on-pink:#1a0511;--yellow:#f6ff45;--paper:#efedf4;--dark:#0b0a10;
  --blue:var(--pink);--acc:var(--pink);--action:var(--pink);--on:#fff;--hover:#e3dfee;--control-border:transparent;
- --sans:"Host Grotesk","Segoe UI",Arial,sans-serif;--track:-.04em;
+ --sans:"Host Grotesk","Host Standby","Segoe UI",Arial,sans-serif;--track:-.04em;
  --pad:clamp(20px,2.8vw,48px);
  --display:clamp(76px,8.6vw,136px);--title:clamp(42px,6.2vw,104px);--head:clamp(38px,4.4vw,68px);--lead:clamp(27px,3.7vw,58px);--section-size:clamp(24px,2.2vw,32px);
  --body-size:clamp(17px,1.2vw,19px);--caption-size:16px;--control-size:16px;--panel-radius:0px;--inner-radius:20px;--button-size:52px
@@ -55,9 +59,12 @@ h2,h3{font-weight:600}
 .grid-head.hero h1{margin:0;font:600 var(--display)/.9 var(--sans);letter-spacing:-.06em;white-space:normal;word-spacing:0}
 .slab p{margin:0;font-size:clamp(20px,1.8vw,27px);line-height:1.28;letter-spacing:-.025em;color:#fff}
 .grid-head .slab b{display:inline;font:inherit;font-weight:600;letter-spacing:inherit}
-.xray{position:absolute;z-index:2;left:-7%;bottom:4%;width:min(64%,1060px);aspect-ratio:1600/706;touch-action:pan-y;--lens-edge:#fff;cursor:crosshair}
+/* A picture and nothing more: touches and the mouse go straight through it to the page */
+.xray{position:absolute;z-index:2;left:-7%;bottom:4%;width:min(64%,1060px);aspect-ratio:1600/706;pointer-events:none;-webkit-user-select:none;user-select:none;transition:opacity .35s}
 .xray::before{content:"";position:absolute;inset:52% 12% -14%;background:radial-gradient(closest-side,#2b075066,#2b075000)}
-.xray canvas{position:absolute;inset:0;width:100%;height:100%}
+.xray img{position:absolute;inset:0;width:100%;height:100%}
+/* A picture that arrives late fades in, instead of appearing all at once */
+.late{opacity:0!important}
 
 /* Stages */
 #work{padding:0}
@@ -86,8 +93,6 @@ h2,h3{font-weight:600}
 .ib[data-p=planter]{--model-center:64% 34%;--t:12%;--r:4%;--b:27%;--l:34%}
 .ib[data-p=drones]{--model-center:64% 42%;--t:4%;--r:1%;--b:10%;--l:32%}
 
-/* With no number under it, the name shares its line with the button */
-.ib[data-p=drones][aria-expanded=false] .pm{grid-area:3/2}
 
 /* Pink opens. The same circle on a project, a job and the address. */
 .ib .pm,.ib[aria-expanded=false] .pm{border:0}
@@ -99,24 +104,16 @@ h2,h3{font-weight:600}
 .acc .ib[aria-expanded=false] .pm::before{display:none}
 .ib[aria-expanded=true] .pm b{display:none}
 
-/* The drones card: three names, one lit */
-.picker{position:absolute;z-index:3;left:var(--pad);top:calc(var(--pad) + 6px);display:grid;--step:clamp(14px,1.4vw,24px);gap:var(--step);padding-left:26px}
-.picker::before,.picker::after{content:"";position:absolute;left:0;top:0;width:6px;border-radius:9px}
-.picker::before{height:100%;background:#ffffff59}
-.picker::after{height:calc((100% + var(--step))/3 - var(--step));background:var(--pink);transform:translateY(calc(var(--at,2)*(100% + var(--step))));transition:transform .44s cubic-bezier(.32,.72,0,1)}
-.picker button{display:grid;grid-template-columns:clamp(120px,12vw,190px) auto;column-gap:18px;align-items:center;align-content:center;min-height:48px;padding:0;border:0;background:none;color:#fff;text-align:left;font-family:var(--sans);cursor:pointer;touch-action:manipulation}
-.picker img{grid-row:1/3;width:100%;height:clamp(76px,7.4vw,118px);object-fit:contain;pointer-events:none;background:radial-gradient(closest-side,#fff,#e3dbffe6 45%,#b9a3ff80 75%,#7a58f500)}
-.picker b{align-self:end;font-size:clamp(28px,2.7vw,44px);font-weight:600;letter-spacing:-.05em;line-height:1}
-.picker small{align-self:start;margin-top:6px;font-size:18px;font-weight:500;letter-spacing:-.015em;white-space:nowrap}
-.picker i{font-style:normal}.picker i+i{margin-left:10px}
-@media(hover:hover){.picker button:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}}
-.words .picker{pointer-events:none}
-/* A sideways swipe picks the next drone; up and down still scrolls the page */
-.it[data-p=drones]:not(.sheet)>.ih .ib,.picker,.builds{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
-.it[data-p=drones] .th,.picker img,.builds img{-webkit-user-drag:none}
-.it[data-p=drones]:not(.sheet)>.ih .th{will-change:transform}      /* keeps its own layer, or Safari drops the picture for a frame when a swipe catches the last one */
-.picker.pulled::after{transition:none}
-.sheet>.picker{display:none}
+/* A sideways swipe on the row picks the next drone; up and down still scrolls the page */
+.builds{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
+.builds img{-webkit-user-drag:none}
+/* The two pumps share one stage. The one that isn't picked stays laid out but unseen, so its picture is ready
+   the moment a swipe or a tap brings it in. */
+#p-syringe-pumps>.ipi>[role=tabpanel][hidden]{display:block;position:absolute;left:0;width:100%;z-index:1;margin:0;visibility:hidden;pointer-events:none}
+#p-syringe-pumps .product .view{overflow:hidden;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
+#p-syringe-pumps .product .view img{-webkit-user-drag:none;will-change:transform}
+#p-syringe-pumps .product .view img.passing{visibility:visible}
+#p-syringe-pumps .product .results{z-index:2}
 
 /* Smaller pieces of work share one light */
 .others{margin:0;padding:clamp(72px,8vw,128px) var(--pad) 0}
@@ -303,18 +300,7 @@ h2,h3{font-weight:600}
  .ib[data-p=pump]{--t:5%;--r:-7%;--b:40%;--l:-1%}
  .ib[data-p=fixture]{--t:4%;--r:4%;--b:38%;--l:4%}
  .ib[data-p=planter]{--t:7%;--r:6%;--b:40%;--l:6%}
- .ib[data-p=drones]{--t:2%;--r:-4%;--b:40%;--l:-4%}
- #work .it[data-p=drones]>.ih .ib[aria-expanded=false],#work .it.slot[data-p=drones] .ib{height:650px;--b:48%}
- .words .ib[data-p=drones],.words .ib[data-p=drones][aria-expanded=false]{height:100%;--b:48%}
- .picker{left:20px;right:20px;top:auto;bottom:138px;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;padding:16px 0 0}
- .picker::before,.picker::after{height:5px}
- .picker::before{width:100%}
- .picker::after{width:calc((100% - 24px)/3);transform:translateX(calc(var(--at,2)*(100% + 12px)))}
- .picker button{display:block}
- .picker img{display:block;height:74px;margin-bottom:8px}
- .picker b{display:block;font-size:clamp(18px,5.4vw,22px)}
- .picker small{display:block;font-size:15px;margin-top:5px}
- .picker i+i{margin-left:5px}
+ .ib[data-p=drones]{--t:5%;--r:-5%;--b:41%;--l:-5%}
  .other{grid-template-columns:1fr 1fr;gap:0 12px}
  .other strong{font-size:17px}
  .about{grid-template-columns:1fr;gap:32px}
@@ -355,9 +341,6 @@ h2,h3{font-weight:600}
 
 @media(max-width:360px){
  .contact .btn.main{font-size:16px;padding-left:18px}.go{width:48px;height:48px;flex:none}
- .picker i{display:block}.picker i+i{margin:0}
- .ib[data-p=drones][aria-expanded=false] .pm{padding:0 54px 0 0;width:54px}
- .ib[data-p=drones][aria-expanded=false] .pm b{display:none}
 }
 
 /* Scrolling: products stay still in their light. Only the quote answers the scroll. */

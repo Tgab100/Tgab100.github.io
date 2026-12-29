@@ -14,8 +14,9 @@
  .orbit-tools button,.orbit-reset,.pm,.xd summary,.builds button){
  transition:color var(--fast),background-color var(--fast),border-color var(--fast),opacity var(--fast)
 }
-/* Pressed: the same slight tint everywhere, which is the only feedback a phone gets. */
-:is(.ib,.builds button,.btn,.maker,.try-demo,.all,.nav ul a,.choices button,.effects button,.steps button,.step-reset,
+/* Pressed: the same slight tint on every button, which is the only feedback a phone gets.
+   Not on the project cards and drone tabs: a finger rests on those to scroll or swipe, and they must not dim. */
+:is(.btn,.maker,.try-demo,.all,.nav ul a,.choices button,.effects button,.steps button,.step-reset,
  .orbit-tools button):active{filter:brightness(.93)}
 
 /* Project cards */

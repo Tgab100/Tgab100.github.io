@@ -22,9 +22,8 @@
 <link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon-precomposed.png?v=5">
 <link rel="manifest" href="site.webmanifest?v=5">
 <meta name="theme-color" content="#0b0a10">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/falcon_cutout.webp" as="image" fetchpriority="high">
 
 <style>
 :root{color-scheme:light;--bg:#fff;--bg2:#f4f7fd;--ink:#102144;--mut:#526180;--line:#dbe3ef;--acc:#204ce1;--stage:#d8eaff}
@@ -178,7 +177,7 @@ p,li{text-wrap:pretty}
 <link rel="stylesheet" href="portfolio.css?v=12">
 <link rel="stylesheet" href="projects.css?v=17">
 <link rel="stylesheet" href="controls.css?v=4">
-<link rel="stylesheet" href="motion.css?v=8">
+<link rel="stylesheet" href="motion.css?v=9">
 <style>
 .story h3{margin:18px 0 4px;font-size:16px;font-weight:600;line-height:1.55;letter-spacing:0;color:var(--mut)}
 .story h3:first-child{margin-top:0}
@@ -187,8 +186,8 @@ p,li{text-wrap:pretty}
 .contact .btns{margin-top:28px}
 @media(min-width:941px){.brief:has(.story){align-items:start}}
 </style>
-<link rel="stylesheet" href="directions.css?v=8">
-<link rel="stylesheet" href="studio.css?v=8">
+<link rel="stylesheet" href="directions.css?v=9">
+<link rel="stylesheet" href="studio.css?v=9">
 </head>
 <body id="top">
 <nav class="nav" aria-label="Sections"><div class="w">
@@ -200,14 +199,15 @@ p,li{text-wrap:pretty}
  <i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i>
  <div class="slab"><h1>Taylor Gabaldon</h1>
   <p><b>MedTech Design Engineer</b><br>7+ years of mechanical and electrical design experience.</p></div>
- <div class="xray" role="img" aria-label="Falcon drone. Its shell turns clear to show the battery and electronics." data-solid="img/falcon_solid.webp" data-clear="img/falcon_clear.webp" data-path=".56,.44 .47,.62 .38,.78 .47,.66 .60,.46 .68,.30"><canvas></canvas></div>
+ <div class="xray"><img src="img/falcon_cutout.webp" width="1600" height="706" fetchpriority="high" draggable="false" alt="Falcon drone, with a circle of its shell cut away to show the battery and electronics"></div>
+ <script>{const x=document.querySelector('.xray'),i=x.firstChild,on=()=>x.classList.remove('late');if(!i.complete){x.classList.add('late');i.onload=i.onerror=on}}</script>
 </header>
 <section id="work" aria-label="Projects">
  <div class="ihd"><h2 class="lab">Selected work</h2><button class="all" id="all" aria-pressed="false">Expand all</button></div>
  <div class="acc" id="acc">
  <div class="it" id="syringe-pumps" data-p="pump" data-wide>
   <h2 class="ih">
- <button class="ib" aria-expanded="false" aria-controls="p-syringe-pumps" data-p="pump" data-img="img/card_syringe.webp"><img class="th" src="img/card_syringe.webp" alt="" loading="lazy"><span>Handheld Syringe Pumps</span><em>Drug delivery&nbsp;· professional work</em><small class="fact"><b>100 µL</b> dose per actuation</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-syringe-pumps" data-p="pump" data-img="img/card_syringe.webp"><img class="th" src="img/card_syringe.webp" alt="" decoding="async"><span>Handheld Syringe Pumps</span><em>Drug delivery&nbsp;· professional work</em><small class="fact"><b>100 µL</b> dose per actuation</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
   <div class="ip" id="p-syringe-pumps" role="region" aria-label="Handheld Syringe Pumps" hidden>
  <div class="ipi">
 <div class="choices" role="tablist" aria-label="Pump mechanism">
@@ -215,12 +215,12 @@ p,li{text-wrap:pretty}
  <button type="button" id="tab-button" role="tab" aria-selected="false" aria-controls="button" tabindex="-1">Button concept</button></div>
  <div id="lever" class="chapter" role="tabpanel" aria-labelledby="tab-lever">
  <div class="product">
- <div class="view"><img src="img/lever_p.webp" alt="Lever-operated pump"></div>
+ <div class="view"><img fetchpriority="low" src="img/lever_p.webp" alt="Lever-operated pump"></div>
  <dl class="results"><div><dt>dose per actuation</dt><dd>100 µL</dd></div></dl>
 </div></div>
  <div id="button" class="chapter" role="tabpanel" aria-labelledby="tab-button" hidden>
  <div class="product">
- <div class="view"><img src="img/button_p.webp" alt="Button-operated pump"></div>
+ <div class="view"><img fetchpriority="low" src="img/button_p.webp" alt="Button-operated pump"></div>
  <dl class="results"><div><dt>dose per actuation</dt><dd>100 µL</dd></div></dl>
 </div></div>
  <div class="brief"><div class="story"><h3>The problem</h3><p>Many infusion devices are hard to dose accurately and can’t be reused.</p></div><div class="story"><h3>What I did</h3><p>I designed two fully reusable concepts for injection molding, one with a lever and one with a button. I used nonlinear FEA to refine the PC-ABS ratchet and pawl.</p></div>
@@ -237,9 +237,9 @@ p,li{text-wrap:pretty}
  <div class="diagram-stage">
   <div class="diagram-art">
    <div class="view">
- <div class="hc lvr" style="--r:3.6993;--px:.30" role="img" aria-label="Lever squeezed, engaging a tooth on the ratchet wheel"><img src="img/lv2_t_k.webp" alt=""><svg id="s-l1" viewBox="0 0 934 252" aria-hidden="true"><defs><marker id="l1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="18.7" markerHeight="18.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M293,237 Q258,185 263,117" marker-end="url(#l1)"/></svg></div>
- <div class="hc lvr" style="--r:3.0465;--px:1" role="img" aria-label="Ratchet wheel turning and pushing the rack forward"><img src="img/lv1_t_k.webp" alt=""><svg id="s-l2" viewBox="0 0 934 307" aria-hidden="true"><defs><marker id="l2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="19.1" markerHeight="19.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M425,151 Q433,96 483,89" marker-end="url(#l2)"/><path class="ar" d="M588,126 L912,126" marker-end="url(#l2)"/></svg></div>
- <div class="hc lvr" style="--r:3.1589;--px:.5" role="img" aria-label="Lid open, releasing the pawl"><img src="img/lv3_t_k.webp" alt=""><svg id="s-l3" viewBox="0 0 934 296" aria-hidden="true"><defs><marker id="l3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="18.7" markerHeight="18.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M767,98 L655,98" marker-end="url(#l3)"/><path class="ar" d="M407,151 A56,56 0 0,1 373,111" marker-end="url(#l3)"/></svg></div></div>
+ <div class="hc lvr" style="--r:3.6993;--px:.30" role="img" aria-label="Lever squeezed, engaging a tooth on the ratchet wheel"><img fetchpriority="low" src="img/lv2_t_k.webp" alt=""><svg id="s-l1" viewBox="0 0 934 252" aria-hidden="true"><defs><marker id="l1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="18.7" markerHeight="18.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M293,237 Q258,185 263,117" marker-end="url(#l1)"/></svg></div>
+ <div class="hc lvr" style="--r:3.0465;--px:1" role="img" aria-label="Ratchet wheel turning and pushing the rack forward"><img fetchpriority="low" src="img/lv1_t_k.webp" alt=""><svg id="s-l2" viewBox="0 0 934 307" aria-hidden="true"><defs><marker id="l2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="19.1" markerHeight="19.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M425,151 Q433,96 483,89" marker-end="url(#l2)"/><path class="ar" d="M588,126 L912,126" marker-end="url(#l2)"/></svg></div>
+ <div class="hc lvr" style="--r:3.1589;--px:.5" role="img" aria-label="Lid open, releasing the pawl"><img fetchpriority="low" src="img/lv3_t_k.webp" alt=""><svg id="s-l3" viewBox="0 0 934 296" aria-hidden="true"><defs><marker id="l3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="18.7" markerHeight="18.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M767,98 L655,98" marker-end="url(#l3)"/><path class="ar" d="M407,151 A56,56 0 0,1 373,111" marker-end="url(#l3)"/></svg></div></div>
    <button type="button" class="step-reset" hidden aria-label="Play">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path class="again" d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/><path class="play" d="M8 5l11 7-11 7z"/></svg>
    </button>
@@ -263,13 +263,13 @@ p,li{text-wrap:pretty}
   <div class="diagram-art">
    <div class="view">
  <div class="hc bp" style="--r:var(--press-ratio,1.1197)" role="img" aria-label="Ratchet and pawl before and after a press">
- <div class="sec"><img src="img/bt_sec_k.webp" alt=""><svg id="s-b3" viewBox="0 0 185 853" aria-hidden="true"><defs><marker id="b3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="27.4" markerHeight="27.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="b3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="27.4" markerHeight="27.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M118,4 L118,82" marker-end="url(#b3)"/></svg></div>
- <div class="win w1"><img src="img/bt_c1.webp" alt=""></div><span class="pl p1">Before a press</span>
- <div class="win w2"><img src="img/bt_c2.webp" alt=""><svg id="s-b2" viewBox="0 0 940 403" aria-hidden="true"><defs><marker id="b2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="35.5" markerHeight="35.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="b2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="35.5" markerHeight="35.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M380,200 L380,318" marker-end="url(#b2)"/><path class="ar" d="M860,200 L860,318" marker-end="url(#b2)"/></svg></div><span class="pl p2">After a press</span></div>
- <div class="hc bfr" style="--r:0.5851" role="img" aria-label="Dose delivered"><img src="img/bt_f1_k.webp" alt=""><svg id="s-f1" viewBox="0 0 433 740" aria-hidden="true"><defs><marker id="f1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.7" markerHeight="23.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs></svg></div>
- <div class="hc bfr" style="--r:0.5545" role="img" aria-label="Rotate to unlock"><img src="img/bt_f2_k.webp" alt=""><svg id="s-f2" viewBox="0 0 402 725" aria-hidden="true"><defs><marker id="f2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.3" markerHeight="23.3" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M142.7,115.0 L139.8,113.5 L137.3,111.9 L135.3,110.2 L133.7,108.6 L132.7,106.9 L132.1,105.2 L132.0,103.4 L132.4,101.7 L133.3,100.0 L134.7,98.3 L136.6,96.7 L138.9,95.1 L141.7,93.5 L144.9,92.0 L148.5,90.6 L152.5,89.3 L156.9,88.0 L161.7,86.9 L166.7,85.9 L172.0,84.9 L177.6,84.1 L183.3,83.5 L189.3,82.9 L195.4,82.5 L201.6,82.2 L207.8,82.0 L214.1,82.0 L220.4,82.1 L226.6,82.4 L232.7,82.7 L238.7,83.3 L244.5,83.9 L250.2,84.7 L255.6,85.5 L260.7,86.5 L265.5,87.7 L270.0,88.9 L274.2,90.2 L277.9,91.5 L281.3,93.0" marker-end="url(#f2)"/></svg></div>
- <div class="hc bfr" style="--r:0.5085" role="img" aria-label="Reset plate to initial position"><img src="img/bt_f3_k.webp" alt=""><svg id="s-f3" viewBox="0 0 361 710" aria-hidden="true"><defs><marker id="f3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="22.8" markerHeight="22.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M195,694 L195,602" marker-end="url(#f3)"/></svg></div>
- <div class="hc bfr" style="--r:0.5208" role="img" aria-label="Rotate to continue second dose"><img src="img/bt_f4_k.webp" alt=""><svg id="s-f4" viewBox="0 0 375 720" aria-hidden="true"><defs><marker id="f4" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.1" markerHeight="23.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f4p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M263.3,123.0 L266.2,121.5 L268.7,119.9 L270.7,118.2 L272.3,116.6 L273.3,114.9 L273.9,113.2 L274.0,111.4 L273.6,109.7 L272.7,108.0 L271.3,106.3 L269.4,104.7 L267.1,103.1 L264.3,101.5 L261.1,100.0 L257.5,98.6 L253.5,97.3 L249.1,96.0 L244.3,94.9 L239.3,93.9 L234.0,92.9 L228.4,92.1 L222.7,91.5 L216.7,90.9 L210.6,90.5 L204.4,90.2 L198.2,90.0 L191.9,90.0 L185.6,90.1 L179.4,90.4 L173.3,90.7 L167.3,91.3 L161.5,91.9 L155.8,92.7 L150.4,93.5 L145.3,94.5 L140.5,95.7 L136.0,96.9 L131.8,98.2 L128.1,99.5 L124.7,101.0" marker-end="url(#f4)"/></svg></div></div>
+ <div class="sec"><img fetchpriority="low" src="img/bt_sec_k.webp" alt=""><svg id="s-b3" viewBox="0 0 185 853" aria-hidden="true"><defs><marker id="b3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="27.4" markerHeight="27.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="b3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="27.4" markerHeight="27.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M118,4 L118,82" marker-end="url(#b3)"/></svg></div>
+ <div class="win w1"><img fetchpriority="low" src="img/bt_c1.webp" alt=""></div><span class="pl p1">Before a press</span>
+ <div class="win w2"><img fetchpriority="low" src="img/bt_c2.webp" alt=""><svg id="s-b2" viewBox="0 0 940 403" aria-hidden="true"><defs><marker id="b2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="35.5" markerHeight="35.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="b2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="35.5" markerHeight="35.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M380,200 L380,318" marker-end="url(#b2)"/><path class="ar" d="M860,200 L860,318" marker-end="url(#b2)"/></svg></div><span class="pl p2">After a press</span></div>
+ <div class="hc bfr" style="--r:0.5851" role="img" aria-label="Dose delivered"><img fetchpriority="low" src="img/bt_f1_k.webp" alt=""><svg id="s-f1" viewBox="0 0 433 740" aria-hidden="true"><defs><marker id="f1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.7" markerHeight="23.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs></svg></div>
+ <div class="hc bfr" style="--r:0.5545" role="img" aria-label="Rotate to unlock"><img fetchpriority="low" src="img/bt_f2_k.webp" alt=""><svg id="s-f2" viewBox="0 0 402 725" aria-hidden="true"><defs><marker id="f2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.3" markerHeight="23.3" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M142.7,115.0 L139.8,113.5 L137.3,111.9 L135.3,110.2 L133.7,108.6 L132.7,106.9 L132.1,105.2 L132.0,103.4 L132.4,101.7 L133.3,100.0 L134.7,98.3 L136.6,96.7 L138.9,95.1 L141.7,93.5 L144.9,92.0 L148.5,90.6 L152.5,89.3 L156.9,88.0 L161.7,86.9 L166.7,85.9 L172.0,84.9 L177.6,84.1 L183.3,83.5 L189.3,82.9 L195.4,82.5 L201.6,82.2 L207.8,82.0 L214.1,82.0 L220.4,82.1 L226.6,82.4 L232.7,82.7 L238.7,83.3 L244.5,83.9 L250.2,84.7 L255.6,85.5 L260.7,86.5 L265.5,87.7 L270.0,88.9 L274.2,90.2 L277.9,91.5 L281.3,93.0" marker-end="url(#f2)"/></svg></div>
+ <div class="hc bfr" style="--r:0.5085" role="img" aria-label="Reset plate to initial position"><img fetchpriority="low" src="img/bt_f3_k.webp" alt=""><svg id="s-f3" viewBox="0 0 361 710" aria-hidden="true"><defs><marker id="f3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="22.8" markerHeight="22.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M195,694 L195,602" marker-end="url(#f3)"/></svg></div>
+ <div class="hc bfr" style="--r:0.5208" role="img" aria-label="Rotate to continue second dose"><img fetchpriority="low" src="img/bt_f4_k.webp" alt=""><svg id="s-f4" viewBox="0 0 375 720" aria-hidden="true"><defs><marker id="f4" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.1" markerHeight="23.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f4p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M263.3,123.0 L266.2,121.5 L268.7,119.9 L270.7,118.2 L272.3,116.6 L273.3,114.9 L273.9,113.2 L274.0,111.4 L273.6,109.7 L272.7,108.0 L271.3,106.3 L269.4,104.7 L267.1,103.1 L264.3,101.5 L261.1,100.0 L257.5,98.6 L253.5,97.3 L249.1,96.0 L244.3,94.9 L239.3,93.9 L234.0,92.9 L228.4,92.1 L222.7,91.5 L216.7,90.9 L210.6,90.5 L204.4,90.2 L198.2,90.0 L191.9,90.0 L185.6,90.1 L179.4,90.4 L173.3,90.7 L167.3,91.3 L161.5,91.9 L155.8,92.7 L150.4,93.5 L145.3,94.5 L140.5,95.7 L136.0,96.9 L131.8,98.2 L128.1,99.5 L124.7,101.0" marker-end="url(#f4)"/></svg></div></div>
    <button type="button" class="step-reset" hidden aria-label="Play">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path class="again" d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/><path class="play" d="M8 5l11 7-11 7z"/></svg>
    </button>
@@ -282,11 +282,11 @@ p,li{text-wrap:pretty}
  </div>
  <div class="it" id="assembly-fixture" data-p="fixture">
   <h2 class="ih">
- <button class="ib" aria-expanded="false" aria-controls="p-assembly-fixture" data-p="fixture" data-img="img/card_fixture.webp"><img class="th" src="img/card_fixture.webp" alt="" loading="lazy"><span>Cleanroom Assembly Fixture</span><em>Manufacturing&nbsp;· professional work</em><small class="fact"><b>&lt;10 s</b> measured cycle time</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-assembly-fixture" data-p="fixture" data-img="img/card_fixture.webp"><img class="th" src="img/card_fixture.webp" alt="" decoding="async"><span>Cleanroom Assembly Fixture</span><em>Manufacturing&nbsp;· professional work</em><small class="fact"><b>&lt;10 s</b> measured cycle time</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
   <div class="ip" id="p-assembly-fixture" role="region" aria-label="Cleanroom Assembly Fixture" hidden>
  <div class="ipi">
 <div class="product">
- <div class="view"><img src="img/fixture_c.webp" alt="Cleanroom assembly fixture"></div>
+ <div class="view"><img fetchpriority="low" src="img/fixture_c.webp" alt="Cleanroom assembly fixture"></div>
  <dl class="results"><div><dt>molded parts per cycle</dt><dd>4</dd></div><div><dt>measured cycle time</dt><dd>&lt;10 s</dd></div></dl>
 </div>
  <div class="brief"><div class="story"><h3>The problem</h3><p>An intradermal drug delivery device had to be assembled in a cleanroom without electronics, to keep equipment qualification (IQ/OQ) simple.</p></div><div class="story"><h3>What I did</h3><p>I designed a semi-automatic fixture that needs no electricity. One handle stroke moves both carriages through a Watt’s linkage, then pneumatic switches sequence the last step.</p></div>
@@ -302,9 +302,9 @@ p,li{text-wrap:pretty}
  <div class="diagram-stage">
   <div class="diagram-art">
    <div class="view">
- <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Handle turning the Watt&#39;s linkage"><img src="img/fh1_r.webp" alt=""><svg id="s-m1" viewBox="0 0 1040 364" aria-hidden="true"><defs><marker id="m1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20.8" markerHeight="20.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="42" markerHeight="42" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M50,175 L250,175" marker-end="url(#m1)"/><path class="ar" d="M995,128 L800,128" marker-end="url(#m1)"/><path class="ar" d="M262,232 A225,225 0 0,0 390,345" marker-end="url(#m1)"/></svg></div>
- <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Center piston extending"><img src="img/fh2_r.webp" alt=""><svg id="s-m2" viewBox="0 0 1040 364" aria-hidden="true"><defs><marker id="m2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20.8" markerHeight="20.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="42" markerHeight="42" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M585,215 L585,62" marker-end="url(#m2)"/></svg></div>
- <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Backboard carriage moving down"><img src="img/fh3_r.webp" alt=""><svg id="s-m3" viewBox="0 0 560 196" aria-hidden="true"><defs><marker id="m3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="11.2" markerHeight="11.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23" markerHeight="23" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M225,6 L225,92" marker-end="url(#m3)"/></svg></div></div>
+ <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Handle turning the Watt&#39;s linkage"><img fetchpriority="low" src="img/fh1_r.webp" alt=""><svg id="s-m1" viewBox="0 0 1040 364" aria-hidden="true"><defs><marker id="m1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20.8" markerHeight="20.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="42" markerHeight="42" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M50,175 L250,175" marker-end="url(#m1)"/><path class="ar" d="M995,128 L800,128" marker-end="url(#m1)"/><path class="ar" d="M262,232 A225,225 0 0,0 390,345" marker-end="url(#m1)"/></svg></div>
+ <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Center piston extending"><img fetchpriority="low" src="img/fh2_r.webp" alt=""><svg id="s-m2" viewBox="0 0 1040 364" aria-hidden="true"><defs><marker id="m2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20.8" markerHeight="20.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="42" markerHeight="42" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M585,215 L585,62" marker-end="url(#m2)"/></svg></div>
+ <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Backboard carriage moving down"><img fetchpriority="low" src="img/fh3_r.webp" alt=""><svg id="s-m3" viewBox="0 0 560 196" aria-hidden="true"><defs><marker id="m3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="11.2" markerHeight="11.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23" markerHeight="23" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M225,6 L225,92" marker-end="url(#m3)"/></svg></div></div>
    <button type="button" class="step-reset" hidden aria-label="Play">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path class="again" d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/><path class="play" d="M8 5l11 7-11 7z"/></svg>
    </button>
@@ -316,7 +316,7 @@ p,li{text-wrap:pretty}
  </div>
  <div class="it" id="smart-planter" data-p="planter">
   <h2 class="ih">
- <button class="ib" aria-expanded="false" aria-controls="p-smart-planter" data-p="planter" data-img="img/card_pot.webp?v=2"><img class="th" data-fly="img/fly_pot.webp" src="img/card_pot.webp?v=2" alt="" loading="lazy"><span>Self-Watering Smart Planter</span><em>Consumer electronics&nbsp;· independent project</em><small class="fact"><b>6+ months</b> estimated battery life</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-smart-planter" data-p="planter" data-img="img/card_pot.webp?v=2"><img class="th" data-fly="img/fly_pot.webp" src="img/card_pot.webp?v=2" alt="" decoding="async"><span>Self-Watering Smart Planter</span><em>Consumer electronics&nbsp;· independent project</em><small class="fact"><b>6+ months</b> estimated battery life</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
   <div class="ip" id="p-smart-planter" role="region" aria-label="Self-Watering Smart Planter" hidden>
  <div class="ipi">
  <div class="render-stage">
@@ -359,18 +359,13 @@ p,li{text-wrap:pretty}
  </div>
  <div class="it" id="drones" data-p="drones" data-wide>
   <h2 class="ih">
- <button class="ib" aria-expanded="false" aria-controls="p-drones" data-p="drones" data-img="img/card_drones.webp?v=3"><img class="th" data-fly="img/lit_fal_fly.webp" src="img/lit_fal.webp" alt="" loading="lazy"><span>FPV Drones</span><em>Aerial systems&nbsp;· independent project</em><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
-  <div class="picker" role="group" aria-label="Pick a drone">
-   <button type="button" data-build="fin" data-tab="tab-five-inch" aria-pressed="false"><img src="img/pick_fin.webp" width="520" height="188" alt=""><b>5-inch</b><small><i>~8&nbsp;min</i> <i>1&nbsp;km</i></small></button>
-   <button type="button" data-build="sky" data-tab="tab-skyhopper" aria-pressed="false"><img src="img/pick_sky.webp" width="520" height="363" alt=""><b>Skyhopper</b><small><i>~15&nbsp;min</i> <i>2&nbsp;km</i></small></button>
-   <button type="button" data-build="fal" data-tab="tab-falcon" aria-pressed="true"><img src="img/pick_fal.webp" width="520" height="221" alt=""><b>Falcon</b><small><i>20&nbsp;min</i> <i>3&nbsp;km</i></small></button>
-  </div>
+ <button class="ib" aria-expanded="false" aria-controls="p-drones" data-p="drones" data-img="img/card_drones.webp?v=3"><img class="th" data-fly="img/lit_fal_fly.webp" src="img/lit_fal.webp" alt="" decoding="async"><span>FPV Drones</span><em>Aerial systems&nbsp;· independent project</em><small class="fact"><b>20 min</b> Falcon flight time</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
   <div class="ip" id="p-drones" role="region" aria-label="FPV Drones" hidden>
  <div class="ipi">
 <div class="builds" id="compare-builds" role="tablist" aria-label="FPV drone builds">
- <button type="button" id="tab-five-inch" role="tab" aria-selected="false" aria-controls="five-inch" tabindex="-1"><span class="pic"><img src="img/tli_fin.webp?v=3" alt="" style="--s:0.82"></span><span class="txt"><small>1st build</small><strong>5-inch</strong><span class="spec"><span><b>~8 min</b> flight<span class="wide"> time</span></span> <span><b>1 km</b> range</span></span></span></button>
- <button type="button" id="tab-skyhopper" role="tab" aria-selected="false" aria-controls="skyhopper" tabindex="-1"><span class="pic"><img src="img/tli_sky.webp?v=3" alt="" style="--s:0.89"></span><span class="txt"><small>2nd build</small><strong>Skyhopper</strong><span class="spec"><span><b>~15 min</b> flight<span class="wide"> time</span></span> <span><b>2 km</b> range</span></span></span></button>
- <button type="button" id="tab-falcon" role="tab" aria-selected="true" aria-controls="falcon" tabindex="0"><span class="pic"><img src="img/tli_fal.webp?v=2" alt="" style="--s:1"></span><span class="txt"><small>3rd build</small><strong>Falcon</strong><span class="spec"><span><b>20 min</b> flight<span class="wide"> time</span></span> <span><b>3 km</b> range</span></span></span></button>
+ <button type="button" id="tab-five-inch" role="tab" aria-selected="false" aria-controls="five-inch" tabindex="-1"><span class="pic"><img fetchpriority="low" src="img/tli_fin.webp?v=3" alt="" style="--s:0.82"></span><span class="txt"><small>1st build</small><strong>5-inch</strong><span class="spec"><span><b>~8 min</b> flight<span class="wide"> time</span></span> <span><b>1 km</b> range</span></span></span></button>
+ <button type="button" id="tab-skyhopper" role="tab" aria-selected="false" aria-controls="skyhopper" tabindex="-1"><span class="pic"><img fetchpriority="low" src="img/tli_sky.webp?v=3" alt="" style="--s:0.89"></span><span class="txt"><small>2nd build</small><strong>Skyhopper</strong><span class="spec"><span><b>~15 min</b> flight<span class="wide"> time</span></span> <span><b>2 km</b> range</span></span></span></button>
+ <button type="button" id="tab-falcon" role="tab" aria-selected="true" aria-controls="falcon" tabindex="0"><span class="pic"><img fetchpriority="low" src="img/tli_fal.webp?v=2" alt="" style="--s:1"></span><span class="txt"><small>3rd build</small><strong>Falcon</strong><span class="spec"><span><b>20 min</b> flight<span class="wide"> time</span></span> <span><b>3 km</b> range</span></span></span></button>
  </div>
  <div id="five-inch" class="chapter" role="tabpanel" aria-labelledby="tab-five-inch" hidden> <div class="render-stage">
  <div class="orbit" id="finXa" data-reach="219.4 256.5" data-pivot="0 -10.55" data-home="230.478 119.808 370.53 165.72 0" data-pose="img/pose_fin.webp" data-portrait="-4.85 -15.46 1" data-angle="38 22" data-model="five-inch" data-closed="models/five-inch-closed.webp?v=2" data-open="models/five-inch-open.webp?v=2">
@@ -478,7 +473,7 @@ p,li{text-wrap:pretty}
 <!-- About -->
 <section class="proj" id="about"><div class="w">
  <div class="about">
-  <div class="me"><img src="img/headshot_cut.webp" alt="Taylor Gabaldon"></div>
+  <div class="me"><img loading="lazy" src="img/headshot_cut.webp" alt="Taylor Gabaldon"></div>
   <div class="bio">
    <h2>About me</h2>
    <p class="quote"><i style="--n:0">I</i> <i style="--n:1">am</i> <i style="--n:2">passionate</i> <i style="--n:3">about</i> <i style="--n:4">delivering</i> <i style="--n:5">robust</i> <i style="--n:6">technical</i> <i style="--n:7">solutions</i> <i style="--n:8">that</i> <i style="--n:9">do</i> <i style="--n:10">not</i> <i style="--n:11">compromise</i> <i style="--n:12">on</i> <i style="--n:13">end-user</i> <i style="--n:14">experience</i> <i style="--n:15">or</i> <i style="--n:16">visual</i> <i style="--n:17">refinement.</i></p>
@@ -520,7 +515,7 @@ p,li{text-wrap:pretty}
 </main>
 
 <script src="motion.js?v=4"></script>
-<script src="directions.js?v=13"></script>
+<script src="directions.js?v=14"></script>
 <script src="rows.js?v=1"></script>
 <script>
 {
@@ -570,14 +565,7 @@ const panelOf = tab => document.getElementById(tab.getAttribute('aria-controls')
 function handOver(from, to, way) {
   if (Motion.still.matches || !from.getClientRects().length) return null;
   const picture = from.querySelector('.product .view img'), orbit = from.querySelector('.orbit');
-  if (picture) {
-    const copy = picture.cloneNode();
-    return () => {
-      const view = to.querySelector('.product .view');
-      copy.className = 'leaving'; view.append(copy);
-      Motion.slide(copy, view.querySelector('img'), way).then(() => copy.remove());
-    };
-  }
+  if (picture) return () => from.closest('.it').glide?.(picture, to.querySelector('.product .view img'), way);
   if (orbit) return () => {
     document.querySelectorAll('.build-leaving').forEach(p => { p.classList.remove('build-leaving'); p.style.top = ''; p.hidden = true; });
     const next = to.querySelector('.orbit'), was = to.offsetTop;
@@ -865,8 +853,7 @@ syncNav();
 <script src="model3d.js?v=2"></script>
 <script src="orbit.js?v=25"></script>
 <script src="portfolio.js?v=5"></script>
-<script src="xray.js?v=1"></script>
-<script src="studio.js?v=6"></script>
+<script src="studio.js?v=7"></script>
 
 </body>
 </html>

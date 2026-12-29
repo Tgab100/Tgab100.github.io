@@ -31,7 +31,7 @@ const boxes=new Map();
 // Left, top, right and bottom of each model picture's product, as shares of the file, see-through propeller
 // tips included and shadow left out. They must be exact, or the picture lands at another size than the
 // 3D model and snaps when the model takes over. Measure them again if a picture changes.
-const MODELS={lit_fin:[.1294,.2976,.87,.7706],lit_sky:[.0833,.0175,.9167,.9397],lit_fal:[.0456,.2548,.9544,.8127],card_pot:[.1573,.069,.8427,.8179]};
+const MODELS={lit_fal:[.0456,.2548,.9544,.8127],card_pot:[.1573,.069,.8427,.8179]};
 function solid(img){
   const key=img.currentSrc||img.src,known=MODELS[key.match(/([^/]+)\.webp/)?.[1]];
   if(known)return known;
@@ -61,15 +61,17 @@ function landing(item){
   const shown=(from,s)=>[...from.querySelectorAll(s)].find(el=>el.getClientRects().length);
   const chapter=item.querySelector('.chapter:not([hidden])')||item;
   const orbit=shown(chapter,'.orbit');
+  // The card shows one build. From another one nothing travels: its stage turns into the card.
+  const build=window.homeBuild?.[item.id],other=build&&chapter.id!==build;
   if(orbit){
+    if(other)return {stage:orbit};
     // Only a model at its home view matches the picture. Turned, zoomed or exploded, it fades instead.
     if(!orbit.homeBox)return {stage:orbit};
     const box=()=>{const r=rect(orbit),b=orbit.homeBox();return {x:r.x+orbit.clientLeft+b.x,y:r.y+orbit.clientTop+b.y,w:b.w,h:b.h}};
     return orbit.matches('.moved,.exploding,.stills')?{stage:orbit,rest:box}:{stage:orbit,orbit,box};
   }
   const picture=shown(chapter,'.product .view img');
-  // The card shows the lever pump, so nothing travels to the button pump.
-  if(picture?.naturalWidth&&chapter.id!=='button')return {stage:picture.parentElement,picture,box:()=>product(picture)};
+  if(picture?.naturalWidth&&!other)return {stage:picture.parentElement,picture,box:()=>product(picture)};
   return {stage:picture?.parentElement};
 }
 
@@ -84,7 +86,16 @@ function sprite(img){
     el=document.createElement('div');
     for(const from of [src,img.dataset.fly]){
       if(!from)continue;
-      const pic=new Image();pic.alt='';pic.decoding='sync';pic.src=from;pic.decode?.().catch(()=>{});el.append(pic);
+      const pic=new Image();pic.alt='';pic.decoding='sync';pic.src=from;el.append(pic);
+      // Still on its way when the card is tapped: it fades in where the product is by then.
+      const late=!pic.complete;
+      (pic.decode?.()??Promise.resolve()).then(()=>{if(late&&el.isConnected&&!M.still.matches)pic.animate([{opacity:0},{opacity:1}],{duration:250})},()=>{});
+    }
+    // Until the picture without the shadow has arrived, the one with it stays.
+    const bare=el.children[1];
+    if(bare&&!(bare.complete&&bare.naturalWidth)){
+      el.dataset.waiting='';
+      bare.decode().then(()=>setTimeout(()=>delete el.dataset.waiting,250),()=>{});
     }
     sprites.set(src,el);
   }
@@ -107,7 +118,6 @@ function actor(img,parent){
   },hold(orbit){
     // Stay as the model's picture until the real one has been drawn underneath, then go in one frame.
     const r=el.getBoundingClientRect(),o=orbit.getBoundingClientRect();
-    if(shadow)shadow.style.opacity=0;
     el.className='held';
     el.style.cssText='left:'+(r.left-o.left-orbit.clientLeft)+'px;top:'+(r.top-o.top-orbit.clientTop)+'px;width:'+r.width+'px;height:'+r.height+'px';
     orbit.querySelector('.orbit-surface').append(el);
@@ -143,7 +153,6 @@ function openPage(item,start,centered){
   slot.removeAttribute('id');slot.className='it slot';slot.inert=true;slot.style.cssText='--tint:'+getComputedStyle(item).getPropertyValue('--tint')+';--soft:'+getComputedStyle(item).getPropertyValue('--soft');
   head.querySelector('.ib').removeAttribute('aria-controls');
   slot.append(head);
-  const extra=item.querySelector(':scope>.picker');if(extra)slot.append(extra.cloneNode(true));
   // The list keeps the picture that is already on screen, and the page takes the copy.
   const copy=head.querySelector('.th');real.replaceWith(copy);head.querySelector('.ib').prepend(real);
   item.before(slot);
@@ -208,6 +217,8 @@ function finishClose(p){
   item.querySelectorAll('.held,.next').forEach(el=>el.remove());
   item.querySelectorAll('.orbit').forEach(el=>el.rest?.());
   state(item,false);
+  const build=window.homeBuild?.[item.id],tab=build&&document.querySelector('[role=tab][aria-controls='+build+']');
+  if(tab?.getAttribute('aria-selected')==='false')tab.click();
   // A picture that drifts with the scroll loses its place for one frame when it is put back, because its
   // scroll animation starts over. Until that runs again it keeps the place it had.
   const drift=getComputedStyle(real).translate;
@@ -236,8 +247,6 @@ function words(card){
   copy.querySelector('.th').style.visibility='hidden';
   box.className=card.closest('.next.back')?'words back':'words';box.style.width=r.w+'px';box.style.height=r.h+'px';box.inert=true;
   box.append(copy);
-  // Buttons that stand on the card but outside its own button go with the words.
-  const extra=!card.closest('.next')&&card.closest('.it')?.querySelector(':scope>.picker');if(extra)box.append(extra.cloneNode(true));
   return box;
 }
 function travel(open){
@@ -277,7 +286,7 @@ function travel(open){
   const a=start?start.product:product(thumb);
   const at=!away&&(target.box||target.rest),b=at?at():{x:stage.x+stage.w/2-a.w/2,y:stage.y+stage.h/2-a.h/2,w:a.w,h:a.h};
   const fly=pic.fly(a,b),glow=getComputedStyle(button).getPropertyValue('--model-center').match(/[\d.]+/g).map(Number);
-  if(pic.shadow&&target.box&&!away)fade(pic.shadow,1,0,.35,.9);
+  if(pic.shadow&&target.box&&!away&&!('waiting' in pic.el.dataset))fade(pic.shadow,1,0,.35,.9);
   // An open or turned model turns into its closed picture as it sets off, so the product is never missing.
   // Closing, the whole page first turns into the card's own colored panel, wherever it was left, and only that panel shrinks.
   if(!open)fade(bg,1,0,1-WASH,1);

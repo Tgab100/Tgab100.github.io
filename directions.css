@@ -6,7 +6,7 @@
  background:radial-gradient(71% 74% at var(--model-center,50% 45%),#fff 2%,var(--soft) 58%,var(--tint) 118%)}
 .orbit .held{position:absolute;inset:auto;pointer-events:none;z-index:1}
 .orbit .held img{opacity:1!important}
-.orbit .held img:first-child:not(:only-child){opacity:0!important}
+.orbit .held:not([data-waiting]) img:first-child:not(:only-child){opacity:0!important}
 .orbit:has(.held)::after{display:none}
 /* Hidden without touching opacity, because the pictures fade whenever their opacity changes. */
 .in-flight,.covered,.covered *{visibility:hidden!important}
