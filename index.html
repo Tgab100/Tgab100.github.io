@@ -192,6 +192,8 @@ p,li{text-wrap:pretty}
 .story h4{margin:18px 0 4px;font-size:16px;font-weight:600;color:var(--blue)}
 .story h4:first-child{margin-top:0}
 .story p{margin:0}
+.story{flex:1}
+@media(min-width:941px){.brief:has(.story){align-items:start}}
 </style>
 </head>
 <body id="top">
@@ -223,7 +225,6 @@ p,li{text-wrap:pretty}
  <button type="button" id="tab-button" role="tab" aria-selected="false" aria-controls="button" tabindex="-1">Button concept</button></div>
  <div id="lever" class="chapter" role="tabpanel" aria-labelledby="tab-lever">
  <div class="how" data-step="lever">
- <h3>Lever mechanism</h3>
  <div class="diagram-stage">
   <div class="diagram-art">
    <div class="view"><img class="on overview" src="img/lever_p.webp" alt="Lever-operated pump">
@@ -245,7 +246,6 @@ p,li{text-wrap:pretty}
 </div></div>
  <div id="button" class="chapter" role="tabpanel" aria-labelledby="tab-button" hidden>
  <div class="how" data-step="button">
- <h3>Button mechanism</h3>
  <div class="diagram-stage">
   <div class="diagram-art">
    <div class="view"><img class="on overview" src="img/button_p.webp" alt="Button-operated pump">
@@ -272,7 +272,7 @@ p,li{text-wrap:pretty}
  </div>
  <p class="step-caption" aria-live="polite"></p>
 </div></div>
- <div class="brief"><div class="story"><h4>The problem</h4><p>Many infusion devices are hard to dose accurately and can’t be reused.</p><h4>What I did</h4><p>I designed a lever concept and a button concept for injection molding, with poka-yoke features. I ran nonlinear FEA on the PC-ABS ratchet and pawl to refine both parts.</p><h4>The result</h4><p>Two fully reusable concepts that deliver a set dose of 100 µL per actuation.</p></div>
+ <div class="brief"><div class="story"><h4>The problem</h4><p>Many infusion devices are hard to dose accurately and can’t be reused.</p></div><div class="story"><h4>What I did</h4><p>I designed two fully reusable concepts for injection molding, one with a lever and one with a button. I used nonlinear FEA to refine the PC-ABS ratchet and pawl.</p></div>
  </div>
   </div></div>
  </div>
@@ -282,7 +282,6 @@ p,li{text-wrap:pretty}
   <div class="ip" id="p-assembly-fixture" role="region" aria-label="Cleanroom Assembly Fixture" hidden>
  <div class="ipi">
 <div class="how" data-step="fixture">
- <h3>Assembly sequence</h3>
  <div class="diagram-stage">
   <div class="diagram-art">
    <div class="view"><img class="on overview" src="img/fixture_c.webp" alt="Cleanroom assembly fixture">
@@ -302,7 +301,7 @@ p,li{text-wrap:pretty}
  </div>
  <p class="step-caption" aria-live="polite"></p>
 </div>
- <div class="brief"><div class="story"><h4>The problem</h4><p>Four parts had to go together in a complex assembly, without electronics, to keep equipment qualification (IQ/OQ) simple.</p><h4>What I did</h4><p>I designed a semi-automatic cleanroom fixture that assembles an intradermal drug delivery device. A Watt’s linkage moves both carriages with one handle stroke. Pneumatic switches sequence the last step.</p><h4>The result</h4><p>It assembles 4 injection-molded components per cycle in under 10 seconds (measured) and needs no electricity.</p></div>
+ <div class="brief"><div class="story"><h4>The problem</h4><p>A four-part intradermal drug delivery device had to be assembled in a cleanroom without electronics, to keep equipment qualification (IQ/OQ) simple.</p></div><div class="story"><h4>What I did</h4><p>I designed a semi-automatic fixture that needs no electricity. One handle stroke moves both carriages through a Watt’s linkage, then pneumatic switches sequence the last step.</p></div>
  </div>
   </div></div>
  </div>

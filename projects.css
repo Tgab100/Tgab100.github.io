@@ -304,7 +304,7 @@
 @media(hover:hover){.how .step-reset:hover{background:var(--blue);color:white}}
 /* Leave room for the centered step controls when both metrics are overlaid. */
 @media(min-width:941px) and (max-width:1100px){
- .how[data-step="fixture"] .results{gap:10px;padding:12px;max-width:calc(50% - 110px)}
+ .how[data-step="fixture"] .results{gap:10px;padding:12px;max-width:calc(50% - 165px)}
  .how[data-step="fixture"] .results div+div{padding-left:10px}
 }
 .how .step-caption{
@@ -312,8 +312,7 @@
  margin:0 auto;padding:0 8px;min-height:64px;display:grid;place-items:center
 }
 .how:not(.show-step) .step-caption{font-size:15px;color:var(--mut);font-weight:400}
-.how:not(.show-step) .step-caption:before{content:"Select a number to see how it works."}
-html[data-touch] .how:not(.show-step) .step-caption:before{content:"Swipe the picture or tap a number."}
+.how .steps::before{content:"How it works";padding:0 8px 0 16px;font-size:15px;font-weight:600;white-space:nowrap}
 @container diagram (max-width:740px){
  .diagram-art .view{height:auto;aspect-ratio:1.15}
  .how[data-step="button"] .view{aspect-ratio:.94}
@@ -321,6 +320,9 @@ html[data-touch] .how:not(.show-step) .step-caption:before{content:"Swipe the pi
  .diagram-art .hc{top:calc(50% - 30px);width:min(93cqw,calc((100cqh - 86px)*var(--r)))}
  .how .step-reset{right:10px;top:10px;width:40px;height:40px}
  .how .steps{bottom:11px;gap:2px}
+ /* The label doesn't fit beside five steps on a phone, so it sits under the picture. */
+ .how .steps::before{content:none}
+ .how:not(.show-step) .step-caption:before{content:"Tap a number to see how it works."}
 }
 @media(max-width:940px){
  /* Reserve the same space for the overview metrics and the step description. */
