@@ -1,19 +1,18 @@
-document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
- if(link.hash===location.hash)window.dispatchEvent(new Event('hashchange'));
+const placeOf=el=>Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+el.getBoundingClientRect().top-64));
+document.querySelectorAll('.nav a[href^="#"],a.btn[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
+ const target=document.getElementById(link.hash.slice(1));
+ if(!target||target.closest('.it'))return;
+ event.preventDefault();
+ if(link.hash!==location.hash)history.pushState(null,'',link.hash);
+ Motion.go(placeOf(target));
+}));
+document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
+ if(!event.defaultPrevented&&link.hash===location.hash)window.dispatchEvent(new Event('hashchange'));
 }));
 
-const jumpTop = document.querySelector('.jump-top');
-function syncJumpTop() {
-  const hide = window.scrollY < Math.min(500, innerHeight * .65);
-  if (jumpTop.hidden !== hide) jumpTop.hidden = hide;
-}
-window.addEventListener('scroll', syncJumpTop, {passive: true});
-window.addEventListener('resize', syncJumpTop);
-window.addEventListener('pageshow', syncJumpTop);
-jumpTop.addEventListener('click', event => {
+// The logo is the way back to the top, so it also clears a project from the address.
+document.querySelector('.brand').addEventListener('click', event => {
   event.preventDefault();
   if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);
-  window.scrollTo({top:0,behavior:'auto'});
-  document.querySelector('.brand').focus({preventScroll:true});
+  Motion.go(0);
 });
-syncJumpTop();

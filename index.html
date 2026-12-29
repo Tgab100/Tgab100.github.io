@@ -3,33 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taylor Gabaldon</title>
+<title>Taylor Gabaldon, MedTech Design Engineer</title>
 <meta name="description" content="MedTech Design Engineer with 7+ years of mechanical and electrical design experience.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tgab100.github.io/">
 <meta property="og:title" content="Taylor Gabaldon, MedTech Design Engineer">
 <meta property="og:description" content="MedTech Design Engineer with 7+ years of mechanical and electrical design experience.">
-<meta property="og:image" content="https://tgab100.github.io/img/medtech-card.jpg">
+<meta property="og:image" content="https://tgab100.github.io/img/share-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Taylor Gabaldon, MedTech Design Engineer, alongside a render of the Falcon drone">
+<meta property="og:image:alt" content="Taylor Gabaldon, MedTech Design Engineer">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico?v=4" sizes="16x16 32x32 48x48">
-<link rel="icon" href="favicon-16.png?v=4" sizes="16x16" type="image/png">
-<link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png">
-<link rel="icon" href="favicon.svg?v=4" sizes="any" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
-<link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon-precomposed.png?v=4">
-<link rel="manifest" href="site.webmanifest?v=4">
-<meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico?v=5" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon-16.png?v=5" sizes="16x16" type="image/png">
+<link rel="icon" href="favicon-32.png?v=5" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.svg?v=5" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
+<link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon-precomposed.png?v=5">
+<link rel="manifest" href="site.webmanifest?v=5">
+<meta name="theme-color" content="#0b0a10">
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/card_syringe.webp" as="image" type="image/webp" fetchpriority="high">
 
 <style>
 :root{color-scheme:light;--bg:#fff;--bg2:#f4f7fd;--ink:#102144;--mut:#526180;--line:#dbe3ef;--acc:#204ce1;--stage:#d8eaff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{display:block;max-width:100%}
 h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
@@ -39,14 +38,14 @@ p,li{text-wrap:pretty}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(12,14,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav{position:sticky;top:0;z-index:20;background:rgba(12,14,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
 .nav.s{border-color:var(--line)}
 .nav .w{display:flex;justify-content:space-between;align-items:center;height:60px}
 .nav b{font-weight:600;letter-spacing:-.01em}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;text-decoration:none;color:var(--mut);font-size:15px}
 .nav a:hover,.nav a.on{color:var(--ink)}
-@media(max-width:480px){.nav b{font-size:15px}.nav ul{gap:0}.nav a{padding:0 8px;font-size:14px}.nav ul li:last-child a{padding-right:0}}
+@media(max-width:480px){.nav b{font-size:15px}.nav ul{gap:0}.nav a{padding:0 8px;font-size:14px}}
 
 /* project list (accordion) */
 .ihd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(48px,7vw,96px) 0 14px}
@@ -58,14 +57,12 @@ p,li{text-wrap:pretty}
 .ih{margin:0;font-size:inherit;letter-spacing:0}
 .ib{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:20px;align-items:center;width:100%;padding:22px 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .ib .th{display:none}
-.ib span{font-size:clamp(28px,4.2vw,56px);font-weight:500;letter-spacing:-.035em;line-height:1.05;transition:color .2s,transform .25s cubic-bezier(.2,0,0,1)}
+.ib span{font-size:clamp(28px,4.2vw,56px);font-weight:500;letter-spacing:-.035em;line-height:1.05}
 .ib em{font-style:normal;color:var(--mut);font-size:15px;white-space:nowrap}
-.pm{position:relative;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;transition:border-color .2s,transform .3s cubic-bezier(.2,0,0,1)}
+.pm{position:relative;width:44px;height:44px;border:1px solid var(--line);border-radius:50%}
 .pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:var(--ink);border-radius:1px}
-.pm::after{transform:rotate(90deg);transition:transform .3s cubic-bezier(.2,0,0,1)}
+.pm::after{transform:rotate(90deg)}
 .ib[aria-expanded=true] .pm{border-color:var(--acc)}.ib[aria-expanded=true] .pm::after{transform:rotate(0)}
-.ib:hover span{color:var(--acc);transform:translateX(8px)}
-.ib[aria-expanded=true]:hover span{transform:none}
 .ipi{padding:0 0 clamp(64px,8vw,112px)}
 .ipi>*:first-child{margin-top:12px}
 @media(max-width:900px){.ib em{display:none}.ib{grid-template-columns:64px minmax(0,1fr) 44px;gap:14px}.ib .th{display:block;width:64px;height:48px;object-fit:contain;border-radius:10px;background:radial-gradient(60% 60% at 50% 50%,#1e221f,#141816)}}
@@ -104,7 +101,7 @@ p,li{text-wrap:pretty}
 /* stepper */
 .how .view{position:relative;overflow:hidden;aspect-ratio:var(--ar,2.6)}
 .how .view{container-type:size}
-.how .view>*{position:absolute;opacity:0;transition:opacity .35s cubic-bezier(.2,0,0,1)}
+.how .view>*{position:absolute;opacity:0}
 .how .view>img{inset:0;width:100%;height:100%;object-fit:contain}
 .how .view>.on{opacity:1}
 .hc{left:50%;top:50%;translate:-50% -50%;width:min(100cqw,calc(100cqh*var(--r)));aspect-ratio:var(--r)}
@@ -131,14 +128,12 @@ p,li{text-wrap:pretty}
 .other img{max-height:100%;max-width:100%;object-fit:contain}
 .other figcaption{margin-top:10px;font-size:15px}
 .rail .im img,.other .im img{cursor:pointer}
-.lb-x{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 24px 32px;background:rgba(8,10,9,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
-.lb-x.on{opacity:1;visibility:visible;transition:opacity .18s}
-.lb-x img{box-sizing:border-box;max-width:min(1400px,100%,var(--nw,9999px));max-height:min(calc(100svh - 140px),var(--nh,9999px));object-fit:contain;border-radius:12px}
+.lb-x{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 24px 32px;background:rgba(8,10,9,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden}
+.lb-x.on{opacity:1;visibility:visible}
+.lb-x img{box-sizing:border-box;width:min(var(--nw,100%),1400px,100%,calc((100svh - 140px)*var(--r,1.5)));aspect-ratio:var(--r,1.5);object-fit:contain;border-radius:12px}
 .lb-x img.st{padding:clamp(16px,5%,56px)}
 .lb-x p{margin:0;color:var(--mut);font-size:15px}
 .lb-x button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:400 24px/1 var(--sans);cursor:pointer}
-@media(prefers-reduced-motion:reduce){.lb-x,.lb-x.on{transition:none}}
-@media(pointer:coarse){.lb-x button:not(:focus-visible){width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}}
 
 @media(max-width:860px){.other{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* about */
@@ -147,7 +142,7 @@ p,li{text-wrap:pretty}
 .me img{width:100%}
 .quote{font-size:clamp(20px,2.2vw,26px);line-height:1.35;letter-spacing:-.015em;margin:0 0 32px;max-width:36ch}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-.cols h4{margin:0 0 10px;font-size:14px;font-weight:500;color:var(--mut)}
+.cols h3{margin:0 0 10px;font-size:14px;font-weight:500;color:var(--mut)}
 .xp{list-style:none;margin:0;padding:0}
 .xp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
 .xp li small{display:block;color:var(--mut);font-size:14px}
@@ -178,85 +173,82 @@ p,li{text-wrap:pretty}
 .btn.main{background:var(--acc);color:#141414}
 .btn.q{border:1px solid var(--line)}
 .btn.q:hover{border-color:var(--mut)}
-.addr{display:block;margin-top:18px;color:var(--mut);font-size:14px}
-.addr span{white-space:nowrap}
-/* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.05,.7,.1,1),transform .7s cubic-bezier(.05,.7,.1,1)}
-.rv.in{opacity:1;transform:none}
-
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.how .view>*{transition:none}.ib span, .ip.resizing{transition:none;animation:none}}
 </style>
-<link rel="stylesheet" href="portfolio.css?v=5">
-<link rel="stylesheet" href="projects.css?v=8">
+<link rel="stylesheet" href="portfolio.css?v=12">
+<link rel="stylesheet" href="projects.css?v=17">
+<link rel="stylesheet" href="controls.css?v=4">
+<link rel="stylesheet" href="motion.css?v=10">
 <style>
-.story h4{margin:18px 0 4px;font-size:16px;font-weight:600;color:var(--blue)}
-.story h4:first-child{margin-top:0}
+.story h3{margin:18px 0 4px;font-size:16px;font-weight:600;line-height:1.55;letter-spacing:0;color:var(--mut)}
+.story h3:first-child{margin-top:0}
 .story p{margin:0}
+.story{flex:1}
+.contact .btns{margin-top:28px}
+@media(min-width:941px){.brief:has(.story){align-items:start}}
 </style>
+<link rel="stylesheet" href="directions.css?v=9">
+<link rel="stylesheet" href="studio.css?v=14">
 </head>
 <body id="top">
 <nav class="nav" aria-label="Sections"><div class="w">
- <a class="brand" href="#top" aria-label="Taylor Gabaldon home"><b>Design portfolio</b></a>
- <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></li></ul>
+ <a class="brand" href="#top" aria-label="Taylor Gabaldon home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#fff" width="40" height="40" aria-hidden="true"> <g transform="translate(-1 -2) scale(1.02)"><path fill-rule="evenodd" d="M4 28C17 26 26 20 31 8H40L34 25H67C72 25 76 27 78 31L80 26L95 25L81 74C76 94 56 102 41 92C31 85 36 70 47 74C54 77 50 86 43 85C41 94 61 94 66 71L68 62C52 77 38 73 41 56C21 80 1 73 9 51L16 31H3ZM32 31L24 55C21 66 35 58 44 43Q48 35 55 31ZM74 35C74 27 64 29 58 44C50 64 58 68 68 54C70 51 73 41 74 35Z"/></g> </svg></a>
+ <ul><li><a href="#about">About</a></li><li><a href="Taylor%20Gabaldon%20-%20Resume.pdf" target="_blank" rel="noopener">Resume<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 <main>
-<header class="grid-head w">
- <h1>Taylor <em>Gabaldon</em></h1>
- <div>
-  <b>MedTech Design Engineer</b>
-  <ul class="key-skills" aria-label="Selected skills">
-   <li>SOLIDWORKS</li><li>GD&amp;T</li><li>Nonlinear FEA</li>
-   <li>Tolerance analysis</li><li>Injection molding</li>
-  </ul>
- </div>
+<header class="grid-head hero">
+ <i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i>
+ <div class="slab"><h1>Taylor Gabaldon</h1>
+  <p><b>MedTech Design Engineer</b><br>7+ years of mechanical and electrical design experience.</p></div>
 </header>
-<section id="work" class="w" aria-label="Projects">
+<section id="work" aria-label="Projects">
  <div class="ihd"><h2 class="lab">Selected work</h2><button class="all" id="all" aria-pressed="false">Expand all</button></div>
  <div class="acc" id="acc">
- <div class="it" id="syringe-pumps">
+ <div class="it" id="syringe-pumps" data-p="pump" data-wide>
   <h2 class="ih">
- <button class="ib" aria-expanded="false" data-number="01" aria-controls="p-syringe-pumps" data-img="img/card_syringe.webp"><img class="th" src="img/card_syringe.webp" alt="" loading="lazy"><span>Handheld Syringe Pumps</span><em data-count="01">Drug delivery</em><i class="pm" aria-hidden="true"></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-syringe-pumps" data-p="pump" data-img="img/card_syringe.webp"><img class="th" src="img/card_syringe.webp" alt="" decoding="sync" onload="performance.getEntriesByType('paint').length&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&this.animate([{opacity:0},{opacity:1}],300)"><span>Handheld Syringe Pumps</span><em>Drug delivery&nbsp;· professional work</em><small class="fact"><b>100 µL</b> dose per actuation</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
   <div class="ip" id="p-syringe-pumps" role="region" aria-label="Handheld Syringe Pumps" hidden>
  <div class="ipi">
 <div class="choices" role="tablist" aria-label="Pump mechanism">
  <button type="button" id="tab-lever" role="tab" aria-selected="true" aria-controls="lever" tabindex="0">Lever concept</button>
  <button type="button" id="tab-button" role="tab" aria-selected="false" aria-controls="button" tabindex="-1">Button concept</button></div>
  <div id="lever" class="chapter" role="tabpanel" aria-labelledby="tab-lever">
- <div class="how" data-step="lever">
- <h3>Lever mechanism</h3>
- <div class="diagram-stage">
-  <div class="diagram-art">
-   <div class="view"><img class="on overview" src="img/lever_p.webp" alt="Lever-operated pump">
- <div class="hc lvr" style="--r:3.6993;--px:.30" role="img" aria-label="Lever squeezed, engaging a tooth on the ratchet wheel"><img src="img/lv2_t_k.webp" alt=""><svg id="s-l1" viewBox="0 0 934 252" aria-hidden="true"><defs><marker id="l1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="18.7" markerHeight="18.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="18.7" markerHeight="18.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M293,237 Q258,185 263,117" marker-end="url(#l1)"/></svg></div>
- <div class="hc lvr" style="--r:3.0465;--px:1" role="img" aria-label="Ratchet wheel turning and pushing the rack forward"><img src="img/lv1_t_k.webp" alt=""><svg id="s-l2" viewBox="0 0 934 307" aria-hidden="true"><defs><marker id="l2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="19.1" markerHeight="19.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20.6" markerHeight="20.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M425,151 Q433,96 483,89" marker-end="url(#l2)"/><path class="ar" d="M588,126 L912,126" marker-end="url(#l2)"/></svg></div>
- <div class="hc lvr" style="--r:3.1589;--px:.5" role="img" aria-label="Lid open, releasing the pawl"><img src="img/lv3_t_k.webp" alt=""><svg id="s-l3" viewBox="0 0 934 296" aria-hidden="true"><defs><marker id="l3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="18.7" markerHeight="18.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="19.9" markerHeight="19.9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M767,98 L655,98" marker-end="url(#l3)"/><path class="ar" d="M407,151 A56,56 0 0,1 373,111" marker-end="url(#l3)"/></svg></div></div>
+ <div class="product">
+ <div class="view"><img fetchpriority="low" src="img/lever_p.webp" alt="Lever-operated pump"></div>
+ <dl class="results"><div><dt>dose per actuation</dt><dd>100 µL</dd></div></dl>
+</div></div>
+ <div id="button" class="chapter" role="tabpanel" aria-labelledby="tab-button" hidden>
+ <div class="product">
+ <div class="view"><img fetchpriority="low" src="img/button_p.webp" alt="Button-operated pump"></div>
+ <dl class="results"><div><dt>dose per actuation</dt><dd>100 µL</dd></div></dl>
+</div></div>
+ <div class="brief"><div class="story"><h3>The problem</h3><p>Many infusion devices are hard to dose accurately and can’t be reused.</p></div><div class="story"><h3>What I did</h3><p>I designed two fully reusable concepts for injection molding, one with a lever and one with a button. I used nonlinear FEA to refine the PC-ABS ratchet and pawl.</p></div>
+ </div>
+<div class="chapter" data-part-of="lever">
+<div class="how" data-step="lever">
+ <div class="hd"><h3>How the lever works</h3>
    <ol class="steps" aria-label="Lever mechanism steps">
     <li><button type="button" data-caption="Squeeze the lever to engage a ratchet tooth."><span>1</span></button></li>
     <li><button type="button" data-caption="The wheel turns and advances the rack one tooth."><span>2</span></button></li>
     <li><button type="button" data-caption="Open the lid to release the pawl and reset."><span>3</span></button></li>
    </ol>
-   <button type="button" class="step-reset" hidden aria-label="Reset to overview" title="Reset to overview">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
-   </button>
-  </div>
-  <dl class="results"><div><dt>per actuation</dt><dd>100 µL</dd></div></dl>
  </div>
- <p class="step-caption" aria-live="polite"></p>
-</div></div>
- <div id="button" class="chapter" role="tabpanel" aria-labelledby="tab-button" hidden>
- <div class="how" data-step="button">
- <h3>Button mechanism</h3>
  <div class="diagram-stage">
   <div class="diagram-art">
-   <div class="view"><img class="on overview" src="img/button_p.webp" alt="Button-operated pump">
- <div class="hc bp" style="--r:var(--press-ratio,1.1197)" role="img" aria-label="Ratchet and pawl before and after a press">
- <div class="sec"><img src="img/bt_sec_k.webp" alt=""><svg id="s-b3" viewBox="0 0 185 853" aria-hidden="true"><defs><marker id="b3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="27.4" markerHeight="27.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="b3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="27.4" markerHeight="27.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M118,4 L118,82" marker-end="url(#b3)"/></svg></div>
- <div class="win w1"><img src="img/bt_c1.webp" alt=""></div><span class="pl p1">Before a press</span>
- <div class="win w2"><img src="img/bt_c2.webp" alt=""><svg id="s-b2" viewBox="0 0 940 403" aria-hidden="true"><defs><marker id="b2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="35.5" markerHeight="35.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="b2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="35.5" markerHeight="35.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M380,200 L380,318" marker-end="url(#b2)"/><path class="ar" d="M860,200 L860,318" marker-end="url(#b2)"/></svg></div><span class="pl p2">After a press</span></div>
- <div class="hc bfr" style="--r:0.5851" role="img" aria-label="Dose delivered"><img src="img/bt_f1_k.webp" alt=""><svg id="s-f1" viewBox="0 0 433 740" aria-hidden="true"><defs><marker id="f1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.7" markerHeight="23.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.7" markerHeight="23.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs></svg></div>
- <div class="hc bfr" style="--r:0.5545" role="img" aria-label="Rotate to unlock"><img src="img/bt_f2_k.webp" alt=""><svg id="s-f2" viewBox="0 0 402 725" aria-hidden="true"><defs><marker id="f2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.3" markerHeight="23.3" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.3" markerHeight="23.3" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M142.7,115.0 L139.8,113.5 L137.3,111.9 L135.3,110.2 L133.7,108.6 L132.7,106.9 L132.1,105.2 L132.0,103.4 L132.4,101.7 L133.3,100.0 L134.7,98.3 L136.6,96.7 L138.9,95.1 L141.7,93.5 L144.9,92.0 L148.5,90.6 L152.5,89.3 L156.9,88.0 L161.7,86.9 L166.7,85.9 L172.0,84.9 L177.6,84.1 L183.3,83.5 L189.3,82.9 L195.4,82.5 L201.6,82.2 L207.8,82.0 L214.1,82.0 L220.4,82.1 L226.6,82.4 L232.7,82.7 L238.7,83.3 L244.5,83.9 L250.2,84.7 L255.6,85.5 L260.7,86.5 L265.5,87.7 L270.0,88.9 L274.2,90.2 L277.9,91.5 L281.3,93.0" marker-end="url(#f2)"/></svg></div>
- <div class="hc bfr" style="--r:0.5085" role="img" aria-label="Reset plate to initial position"><img src="img/bt_f3_k.webp" alt=""><svg id="s-f3" viewBox="0 0 361 710" aria-hidden="true"><defs><marker id="f3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="22.8" markerHeight="22.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="22.8" markerHeight="22.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M195,694 L195,602" marker-end="url(#f3)"/></svg></div>
- <div class="hc bfr" style="--r:0.5208" role="img" aria-label="Rotate to continue second dose"><img src="img/bt_f4_k.webp" alt=""><svg id="s-f4" viewBox="0 0 375 720" aria-hidden="true"><defs><marker id="f4" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.1" markerHeight="23.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f4p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.1" markerHeight="23.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M263.3,123.0 L266.2,121.5 L268.7,119.9 L270.7,118.2 L272.3,116.6 L273.3,114.9 L273.9,113.2 L274.0,111.4 L273.6,109.7 L272.7,108.0 L271.3,106.3 L269.4,104.7 L267.1,103.1 L264.3,101.5 L261.1,100.0 L257.5,98.6 L253.5,97.3 L249.1,96.0 L244.3,94.9 L239.3,93.9 L234.0,92.9 L228.4,92.1 L222.7,91.5 L216.7,90.9 L210.6,90.5 L204.4,90.2 L198.2,90.0 L191.9,90.0 L185.6,90.1 L179.4,90.4 L173.3,90.7 L167.3,91.3 L161.5,91.9 L155.8,92.7 L150.4,93.5 L145.3,94.5 L140.5,95.7 L136.0,96.9 L131.8,98.2 L128.1,99.5 L124.7,101.0" marker-end="url(#f4)"/></svg></div></div>
+   <div class="view">
+ <div class="hc lvr" style="--r:3.6993;--px:.30" role="img" aria-label="Lever squeezed, engaging a tooth on the ratchet wheel"><img fetchpriority="low" src="img/lv2_t_k.webp" alt=""><svg id="s-l1" viewBox="0 0 934 252" aria-hidden="true"><defs><marker id="l1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="18.7" markerHeight="18.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M293,237 Q258,185 263,117" marker-end="url(#l1)"/></svg></div>
+ <div class="hc lvr" style="--r:3.0465;--px:1" role="img" aria-label="Ratchet wheel turning and pushing the rack forward"><img fetchpriority="low" src="img/lv1_t_k.webp" alt=""><svg id="s-l2" viewBox="0 0 934 307" aria-hidden="true"><defs><marker id="l2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="19.1" markerHeight="19.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M425,151 Q433,96 483,89" marker-end="url(#l2)"/><path class="ar" d="M588,126 L912,126" marker-end="url(#l2)"/></svg></div>
+ <div class="hc lvr" style="--r:3.1589;--px:.5" role="img" aria-label="Lid open, releasing the pawl"><img fetchpriority="low" src="img/lv3_t_k.webp" alt=""><svg id="s-l3" viewBox="0 0 934 296" aria-hidden="true"><defs><marker id="l3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="18.7" markerHeight="18.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="l3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="38" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M767,98 L655,98" marker-end="url(#l3)"/><path class="ar" d="M407,151 A56,56 0 0,1 373,111" marker-end="url(#l3)"/></svg></div></div>
+   <button type="button" class="step-reset" hidden aria-label="Play">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path class="again" d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/><path class="play" d="M8 5l11 7-11 7z"/></svg>
+   </button>
+  </div>
+ </div>
+ <p class="step-caption" aria-live="polite"></p>
+</div>
+</div>
+<div class="chapter" data-part-of="button" hidden>
+<div class="how" data-step="button">
+ <div class="hd"><h3>How the button works</h3>
    <ol class="steps" aria-label="Button mechanism steps">
     <li><button type="button" data-caption="Press to advance the plate one tooth and lock it in place."><span>1</span></button></li>
     <li><button type="button" data-caption="The pump delivers the dose."><span>2</span></button></li>
@@ -264,55 +256,69 @@ p,li{text-wrap:pretty}
     <li><button type="button" data-caption="Return the plate to its starting position."><span>4</span></button></li>
     <li><button type="button" data-caption="Rotate again to prepare the next dose."><span>5</span></button></li>
    </ol>
-   <button type="button" class="step-reset" hidden aria-label="Reset to overview" title="Reset to overview">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
-   </button>
-  </div>
-  <dl class="results"><div><dt>per actuation</dt><dd>100 µL</dd></div></dl>
  </div>
- <p class="step-caption" aria-live="polite"></p>
-</div></div>
- <div class="brief"><div class="story"><h4>The problem</h4><p>Many infusion devices are hard to dose accurately and can’t be reused.</p><h4>What I did</h4><p>I designed a lever concept and a button concept for injection molding, with poka-yoke features. I ran nonlinear FEA on the PC-ABS ratchet and pawl to refine both parts.</p><h4>The result</h4><p>Two fully reusable concepts that deliver a set dose of 100 µL per actuation.</p></div>
- </div>
-  </div></div>
- </div>
- <div class="it" id="assembly-fixture">
-  <h2 class="ih">
- <button class="ib" aria-expanded="false" data-number="02" aria-controls="p-assembly-fixture" data-img="img/card_fixture.webp"><img class="th" src="img/card_fixture.webp" alt="" loading="lazy"><span>Cleanroom Assembly Fixture</span><em data-count="02">Manufacturing</em><i class="pm" aria-hidden="true"></i></button></h2>
-  <div class="ip" id="p-assembly-fixture" role="region" aria-label="Cleanroom Assembly Fixture" hidden>
- <div class="ipi">
-<div class="how" data-step="fixture">
- <h3>Assembly sequence</h3>
  <div class="diagram-stage">
   <div class="diagram-art">
-   <div class="view"><img class="on overview" src="img/fixture_c.webp" alt="Cleanroom assembly fixture">
- <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Handle turning the Watt&#39;s linkage"><img src="img/fh1_r.webp" alt=""><svg id="s-m1" viewBox="0 0 1040 364" aria-hidden="true"><defs><marker id="m1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20.8" markerHeight="20.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="29.1" markerHeight="29.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M50,175 L250,175" marker-end="url(#m1)"/><path class="ar" d="M995,128 L800,128" marker-end="url(#m1)"/><path class="ar" d="M262,232 A225,225 0 0,0 390,345" marker-end="url(#m1)"/></svg></div>
- <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Center piston extending"><img src="img/fh2_r.webp" alt=""><svg id="s-m2" viewBox="0 0 1040 364" aria-hidden="true"><defs><marker id="m2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20.8" markerHeight="20.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="29.1" markerHeight="29.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M585,215 L585,62" marker-end="url(#m2)"/></svg></div>
- <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Backboard carriage moving down"><img src="img/fh3_r.webp" alt=""><svg id="s-m3" viewBox="0 0 560 196" aria-hidden="true"><defs><marker id="m3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="11.2" markerHeight="11.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="15.7" markerHeight="15.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M225,6 L225,92" marker-end="url(#m3)"/></svg></div></div>
+   <div class="view">
+ <div class="hc bp" style="--r:var(--press-ratio,1.1197)" role="img" aria-label="Ratchet and pawl before and after a press">
+ <div class="sec"><img fetchpriority="low" src="img/bt_sec_k.webp" alt=""><svg id="s-b3" viewBox="0 0 185 853" aria-hidden="true"><defs><marker id="b3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="27.4" markerHeight="27.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="b3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="27.4" markerHeight="27.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M118,4 L118,82" marker-end="url(#b3)"/></svg></div>
+ <div class="win w1"><img fetchpriority="low" src="img/bt_c1.webp" alt=""></div><span class="pl p1">Before a press</span>
+ <div class="win w2"><img fetchpriority="low" src="img/bt_c2.webp" alt=""><svg id="s-b2" viewBox="0 0 940 403" aria-hidden="true"><defs><marker id="b2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="35.5" markerHeight="35.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="b2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="35.5" markerHeight="35.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M380,200 L380,318" marker-end="url(#b2)"/><path class="ar" d="M860,200 L860,318" marker-end="url(#b2)"/></svg></div><span class="pl p2">After a press</span></div>
+ <div class="hc bfr" style="--r:0.5851" role="img" aria-label="Dose delivered"><img fetchpriority="low" src="img/bt_f1_k.webp" alt=""><svg id="s-f1" viewBox="0 0 433 740" aria-hidden="true"><defs><marker id="f1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.7" markerHeight="23.7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs></svg></div>
+ <div class="hc bfr" style="--r:0.5545" role="img" aria-label="Rotate to unlock"><img fetchpriority="low" src="img/bt_f2_k.webp" alt=""><svg id="s-f2" viewBox="0 0 402 725" aria-hidden="true"><defs><marker id="f2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.3" markerHeight="23.3" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M142.7,115.0 L139.8,113.5 L137.3,111.9 L135.3,110.2 L133.7,108.6 L132.7,106.9 L132.1,105.2 L132.0,103.4 L132.4,101.7 L133.3,100.0 L134.7,98.3 L136.6,96.7 L138.9,95.1 L141.7,93.5 L144.9,92.0 L148.5,90.6 L152.5,89.3 L156.9,88.0 L161.7,86.9 L166.7,85.9 L172.0,84.9 L177.6,84.1 L183.3,83.5 L189.3,82.9 L195.4,82.5 L201.6,82.2 L207.8,82.0 L214.1,82.0 L220.4,82.1 L226.6,82.4 L232.7,82.7 L238.7,83.3 L244.5,83.9 L250.2,84.7 L255.6,85.5 L260.7,86.5 L265.5,87.7 L270.0,88.9 L274.2,90.2 L277.9,91.5 L281.3,93.0" marker-end="url(#f2)"/></svg></div>
+ <div class="hc bfr" style="--r:0.5085" role="img" aria-label="Reset plate to initial position"><img fetchpriority="low" src="img/bt_f3_k.webp" alt=""><svg id="s-f3" viewBox="0 0 361 710" aria-hidden="true"><defs><marker id="f3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="22.8" markerHeight="22.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M195,694 L195,602" marker-end="url(#f3)"/></svg></div>
+ <div class="hc bfr" style="--r:0.5208" role="img" aria-label="Rotate to continue second dose"><img fetchpriority="low" src="img/bt_f4_k.webp" alt=""><svg id="s-f4" viewBox="0 0 375 720" aria-hidden="true"><defs><marker id="f4" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23.1" markerHeight="23.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="f4p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M263.3,123.0 L266.2,121.5 L268.7,119.9 L270.7,118.2 L272.3,116.6 L273.3,114.9 L273.9,113.2 L274.0,111.4 L273.6,109.7 L272.7,108.0 L271.3,106.3 L269.4,104.7 L267.1,103.1 L264.3,101.5 L261.1,100.0 L257.5,98.6 L253.5,97.3 L249.1,96.0 L244.3,94.9 L239.3,93.9 L234.0,92.9 L228.4,92.1 L222.7,91.5 L216.7,90.9 L210.6,90.5 L204.4,90.2 L198.2,90.0 L191.9,90.0 L185.6,90.1 L179.4,90.4 L173.3,90.7 L167.3,91.3 L161.5,91.9 L155.8,92.7 L150.4,93.5 L145.3,94.5 L140.5,95.7 L136.0,96.9 L131.8,98.2 L128.1,99.5 L124.7,101.0" marker-end="url(#f4)"/></svg></div></div>
+   <button type="button" class="step-reset" hidden aria-label="Play">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path class="again" d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/><path class="play" d="M8 5l11 7-11 7z"/></svg>
+   </button>
+  </div>
+ </div>
+ <p class="step-caption" aria-live="polite"></p>
+</div>
+</div>
+  </div></div>
+ </div>
+ <div class="it" id="assembly-fixture" data-p="fixture">
+  <h2 class="ih">
+ <button class="ib" aria-expanded="false" aria-controls="p-assembly-fixture" data-p="fixture" data-img="img/card_fixture.webp"><img class="th" src="img/card_fixture.webp" alt="" decoding="async"><span>Cleanroom Assembly Fixture</span><em>Manufacturing&nbsp;· professional work</em><small class="fact"><b>&lt;10 s</b> measured cycle time</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
+  <div class="ip" id="p-assembly-fixture" role="region" aria-label="Cleanroom Assembly Fixture" hidden>
+ <div class="ipi">
+<div class="product">
+ <div class="view"><img fetchpriority="low" src="img/fixture_c.webp" alt="Cleanroom assembly fixture"></div>
+ <dl class="results"><div><dt>molded parts per cycle</dt><dd>4</dd></div><div><dt>measured cycle time</dt><dd>&lt;10 s</dd></div></dl>
+</div>
+ <div class="brief"><div class="story"><h3>The problem</h3><p>An intradermal drug delivery device had to be assembled in a cleanroom without electronics, to keep equipment qualification (IQ/OQ) simple.</p></div><div class="story"><h3>What I did</h3><p>I designed a semi-automatic fixture that needs no electricity. One handle stroke moves both carriages through a Watt’s linkage, then pneumatic switches sequence the last step.</p></div>
+ </div>
+<div class="how" data-step="fixture">
+ <div class="hd"><h3>How it works</h3>
    <ol class="steps" aria-label="Assembly sequence steps">
     <li><button type="button" data-caption="The handle turns a Watt’s linkage. Slots guide both carriages as they move together."><span>1</span></button></li>
     <li><button type="button" data-caption="At the end of the stroke, the center piston extends."><span>2</span></button></li>
     <li><button type="button" data-caption="The backboard carriage moves down to finish assembly."><span>3</span></button></li>
    </ol>
-   <button type="button" class="step-reset" hidden aria-label="Reset to overview" title="Reset to overview">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+ </div>
+ <div class="diagram-stage">
+  <div class="diagram-art">
+   <div class="view">
+ <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Handle turning the Watt&#39;s linkage"><img fetchpriority="low" src="img/fh1_r.webp" alt=""><svg id="s-m1" viewBox="0 0 1040 364" aria-hidden="true"><defs><marker id="m1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20.8" markerHeight="20.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m1p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="42" markerHeight="42" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M50,175 L250,175" marker-end="url(#m1)"/><path class="ar" d="M995,128 L800,128" marker-end="url(#m1)"/><path class="ar" d="M262,232 A225,225 0 0,0 390,345" marker-end="url(#m1)"/></svg></div>
+ <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Center piston extending"><img fetchpriority="low" src="img/fh2_r.webp" alt=""><svg id="s-m2" viewBox="0 0 1040 364" aria-hidden="true"><defs><marker id="m2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20.8" markerHeight="20.8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m2p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="42" markerHeight="42" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M585,215 L585,62" marker-end="url(#m2)"/></svg></div>
+ <div class="hc fxr" style="--r:2.8571" role="img" aria-label="Backboard carriage moving down"><img fetchpriority="low" src="img/fh3_r.webp" alt=""><svg id="s-m3" viewBox="0 0 560 196" aria-hidden="true"><defs><marker id="m3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="11.2" markerHeight="11.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker><marker id="m3p" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="23" markerHeight="23" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker></defs><path class="ar" d="M225,6 L225,92" marker-end="url(#m3)"/></svg></div></div>
+   <button type="button" class="step-reset" hidden aria-label="Play">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path class="again" d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/><path class="play" d="M8 5l11 7-11 7z"/></svg>
    </button>
   </div>
-  <dl class="results"><div><dt>molded parts per cycle</dt><dd>4</dd></div><div><dt>measured cycle time</dt><dd>&lt;10 s</dd></div></dl>
  </div>
  <p class="step-caption" aria-live="polite"></p>
 </div>
- <div class="brief"><div class="story"><h4>The problem</h4><p>Four parts had to go together in a complex assembly, without electronics, to keep equipment qualification (IQ/OQ) simple.</p><h4>What I did</h4><p>I designed a semi-automatic cleanroom fixture that assembles an intradermal drug delivery device. A Watt’s linkage moves both carriages with one handle stroke. Pneumatic switches sequence the last step.</p><h4>The result</h4><p>It assembles 4 injection-molded components per cycle in under 10 seconds (measured) and needs no electricity.</p></div>
- </div>
   </div></div>
  </div>
- <div class="it" id="smart-planter">
+ <div class="it" id="smart-planter" data-p="planter">
   <h2 class="ih">
- <button class="ib" aria-expanded="false" data-number="03" aria-controls="p-smart-planter" data-img="img/card_pot.webp"><img class="th" src="img/card_pot.webp" alt="" loading="lazy"><span>Self-Watering Smart Planter</span><em data-count="03">Consumer electronics</em><i class="pm" aria-hidden="true"></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-smart-planter" data-p="planter" data-img="img/card_pot.webp?v=2"><img class="th" data-fly="img/fly_pot.webp" src="img/card_pot.webp?v=2" alt="" decoding="async"><span>Self-Watering Smart Planter</span><em>Consumer electronics&nbsp;· independent project</em><small class="fact"><b>6+ months</b> estimated battery life</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
   <div class="ip" id="p-smart-planter" role="region" aria-label="Self-Watering Smart Planter" hidden>
  <div class="ipi">
  <div class="render-stage">
- <div class="orbit" id="potXa" data-angle="220 19" data-model="smart-pot" data-closed="models/smart-pot-closed.webp?v=2" data-open="models/smart-pot-open.webp?v=2">
+ <div class="orbit" id="potXa" data-reach="236.8 392.9" data-pivot="0 0" data-home="157.94 159.022 209.02 257.07 1.83" data-angle="220 19" data-model="smart-pot" data-closed="models/smart-pot-closed.webp?v=2" data-open="models/smart-pot-open.webp?v=2">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Smart planter. Toggle exploded view.">
    <img src="models/smart-pot-closed.webp?v=2" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -326,57 +332,41 @@ p,li{text-wrap:pretty}
  </div>
  <dl class="results"><div><dt>estimated battery life</dt><dd>6+ months</dd></div><div><dt>between refills</dt><dd>1–7 weeks</dd></div></dl>
  </div>
- <div class="brief"><p>Three load cells weigh the planter to guide watering. I designed the two-layer ESP32-C3 board, wrote the firmware and built the web app.</p></div>
- <section class="app-demo" aria-labelledby="app-title">
-  <div class="app-intro">
-   <h3 id="app-title">SmartPot app</h3>
-   <a class="try-demo" href="https://smart-pot-v1.web.app/?demo=1" target="_blank" rel="noopener">Try demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-  </div>
-  <img class="app-still" src="img/smartpot-garden.webp?v=2" width="786" height="1412" loading="lazy" alt="SmartPot garden showing healthy Monstera, a refill reminder for Basil and a low battery on Peace lily.">
- </section>
+ <div class="brief"><p>The planter waters by weight, using three load cells. I designed the enclosure, two&#8209;layer ESP32&#8209;C3 board, firmware and web app.</p></div>
  <div class="gal">
  <div class="hd">
- <h3>Project views</h3>
- <div class="gallery-controls">
- <button data-r="-1" aria-label="Previous views"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
- <button data-r="1" aria-label="Next views"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+ <h3>Inside the build</h3></div>
   <div class="rail">
- <figure>
- <div class="im"><img loading="lazy" src="img/pot_front.webp?v=2" data-full="img/full/pot_front.webp?v=2" alt="Planter from the front"></div>
- <figcaption>Front</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/pot_rear.webp?v=2" data-full="img/full/pot_rear.webp?v=2" alt="Planter from the rear"></div>
- <figcaption>Rear</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/pot_high.webp" data-full="img/full/pot_high.webp" alt="Planter from above"></div>
- <figcaption>From above</figcaption></figure>
- <figure>
- <div class="im ph"><img loading="lazy" src="img/pot_io.webp" data-full="img/full/pot_io.webp" alt="Planter I/O panel close-up"></div>
- <figcaption>I/O panel</figcaption></figure>
  <figure>
  <div class="im"><img loading="lazy" src="img/pot_xray.webp" data-full="img/full/pot_xray.webp" alt="Planter with clear enclosure"></div>
  <figcaption>Outer shell made clear</figcaption></figure>
  <figure>
- <div class="im"><img loading="lazy" src="img/pot_open.webp" data-full="img/full/pot_open.webp" alt="Planter with the enclosure off, showing the control board cover, battery, pump and load cells"></div>
- <figcaption>Outer shell off</figcaption></figure>
- <figure>
  <div class="im"><img loading="lazy" src="img/pot_sec.webp" data-full="img/full/pot_sec.webp" alt="Planter section view"></div>
- <figcaption>Section view</figcaption></figure></div></div>
+ <figcaption>Section view</figcaption></figure>
+ <figure>
+ <div class="im ph"><img loading="lazy" src="img/pot_io.webp" data-full="img/full/pot_io.webp" alt="Planter I/O panel close-up"></div>
+ <figcaption>I/O panel</figcaption></figure></div></div>
+ <section class="app-demo" aria-labelledby="app-title">
+  <div class="app-intro">
+   <h3 id="app-title">Planter app</h3>
+   <a class="try-demo" href="https://smart-pot-v1.web.app/?demo=1" target="_blank" rel="noopener">Try demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  </div>
+  <img class="app-still" src="img/smartpot-garden.webp?v=2" width="786" height="1412" loading="lazy" alt="SmartPot garden showing healthy Monstera, a refill reminder for Basil and a low battery on Peace lily.">
+ </section>
   </div></div>
  </div>
- <div class="it" id="drones">
+ <div class="it" id="drones" data-p="drones" data-wide>
   <h2 class="ih">
- <button class="ib" aria-expanded="false" data-number="04" aria-controls="p-drones" data-img="img/card_drones.webp?v=2"><img class="th" src="img/card_drones.webp?v=2" alt="" loading="lazy"><span>FPV Drones</span><em data-count="04">Aerial systems</em><i class="pm" aria-hidden="true"></i></button></h2>
+ <button class="ib" aria-expanded="false" aria-controls="p-drones" data-p="drones" data-img="img/card_drones.webp?v=3"><img class="th" data-fly="img/lit_fal_fly.webp" src="img/lit_fal.webp" alt="" decoding="async"><span>FPV Drones</span><em>Aerial systems&nbsp;· independent project</em><small class="fact"><b>20 min</b> Falcon flight time</small><i class="pm" aria-hidden="true"><b>Open</b></i></button></h2>
   <div class="ip" id="p-drones" role="region" aria-label="FPV Drones" hidden>
  <div class="ipi">
-<div class="choices" role="tablist" aria-label="FPV drone builds">
- <button type="button" id="tab-compare-builds" role="tab" aria-selected="true" aria-controls="compare-builds" tabindex="0">Compare</button>
- <button type="button" id="tab-five-inch" role="tab" aria-selected="false" aria-controls="five-inch" tabindex="-1">5-inch</button>
- <button type="button" id="tab-skyhopper" role="tab" aria-selected="false" aria-controls="skyhopper" tabindex="-1">Skyhopper</button>
- <button type="button" id="tab-falcon" role="tab" aria-selected="false" aria-controls="falcon" tabindex="-1">Falcon</button>
+<div class="builds" id="compare-builds" role="tablist" aria-label="FPV drone builds">
+ <button type="button" id="tab-five-inch" role="tab" aria-selected="false" aria-controls="five-inch" tabindex="-1"><span class="pic"><img fetchpriority="low" src="img/tli_fin.webp?v=3" alt="" style="--s:0.82"></span><span class="txt"><small>1st build</small><strong>5-inch</strong><span class="spec"><span><b>~8 min</b> flight<span class="wide"> time</span></span> <span><b>1 km</b> range</span></span></span></button>
+ <button type="button" id="tab-skyhopper" role="tab" aria-selected="false" aria-controls="skyhopper" tabindex="-1"><span class="pic"><img fetchpriority="low" src="img/tli_sky.webp?v=3" alt="" style="--s:0.89"></span><span class="txt"><small>2nd build</small><strong>Skyhopper</strong><span class="spec"><span><b>~15 min</b> flight<span class="wide"> time</span></span> <span><b>2 km</b> range</span></span></span></button>
+ <button type="button" id="tab-falcon" role="tab" aria-selected="true" aria-controls="falcon" tabindex="0"><span class="pic"><img fetchpriority="low" src="img/tli_fal.webp?v=2" alt="" style="--s:1"></span><span class="txt"><small>3rd build</small><strong>Falcon</strong><span class="spec"><span><b>20 min</b> flight<span class="wide"> time</span></span> <span><b>3 km</b> range</span></span></span></button>
  </div>
  <div id="five-inch" class="chapter" role="tabpanel" aria-labelledby="tab-five-inch" hidden> <div class="render-stage">
- <div class="orbit" id="finXa" data-portrait="-1.09 -16.58 1" data-angle="38 22" data-model="five-inch" data-closed="models/five-inch-closed.webp?v=2" data-open="models/five-inch-open.webp?v=2">
+ <div class="orbit" id="finXa" data-reach="219.4 256.5" data-pivot="0 -10.55" data-home="230.478 119.808 370.53 165.72 0" data-pose="img/pose_fin.webp" data-portrait="-4.85 -15.46 1" data-angle="38 22" data-model="five-inch" data-closed="models/five-inch-closed.webp?v=2" data-open="models/five-inch-open.webp?v=2">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="5-inch FPV drone. Toggle exploded view.">
    <img src="models/five-inch-closed.webp?v=2" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -388,50 +378,22 @@ p,li{text-wrap:pretty}
    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
   </button>
  </div>
- <dl class="results"><div><dt>approx. flight time</dt><dd>8 min</dd></div><div><dt>range</dt><dd>1 km</dd></div></dl>
  </div>
- <div class="brief"><p>I prototyped the two-piece carbon fiber frame in printed PET-CF, then integrated the motors, electronic speed controllers, flight controller, Crossfire receiver and GPS. A hook-and-loop strap secures the Auline 4S 1350 mAh pack to the top plate.</p></div> <div class="gal">
+ <div class="brief"><p>I prototyped the two-piece carbon fiber frame in printed PET-CF, then integrated the motors, speed controllers, flight controller, Crossfire receiver and GPS. A 4S 1350 mAh pack straps to the top plate.</p></div> <div class="gal">
  <div class="hd">
- <h3>Project views</h3>
- <div class="gallery-controls">
- <button data-r="-1" aria-label="Previous views"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
- <button data-r="1" aria-label="Next views"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+ <h3>Inside the build</h3></div>
   <div class="rail">
  <figure>
- <div class="im ph"><img src="img/5in_photo.jpg" alt="The 5-inch drone held in hand"></div>
+ <div class="im ph"><img loading="lazy" src="img/5in_photo.jpg" alt="The 5-inch drone held in hand"></div>
  <figcaption>Built and flown</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fin_front.webp?v=3" data-full="img/full/fin_front.webp?v=3" alt="5-inch drone from the front"></div>
- <figcaption>Front</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fin_rear.webp?v=3" data-full="img/full/fin_rear.webp?v=3" alt="5-inch drone from the rear"></div>
- <figcaption>Rear</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fin_side.webp?v=3" data-full="img/full/fin_side.webp?v=3" alt="5-inch drone side view"></div>
- <figcaption>Side</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fin_top.webp?v=3" data-full="img/full/fin_top.webp?v=3" alt="5-inch drone top view"></div>
- <figcaption>Top view</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fin_under.webp?v=3" data-full="img/full/fin_under.webp?v=3" alt="5-inch drone underside"></div>
- <figcaption>Underside</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fin_det.webp?v=3" data-full="img/full/fin_det.webp?v=3" alt="5-inch drone camera close-up"></div>
- <figcaption>Camera and front</figcaption></figure>
  <figure>
  <div class="im"><img loading="lazy" src="img/fin_open.webp?v=3" data-full="img/full/fin_open.webp?v=3" alt="5-inch drone with the top plate removed"></div>
  <figcaption>Top plate off</figcaption></figure>
  <figure>
- <div class="im"><img loading="lazy" src="img/fin_open_t.webp?v=3" data-full="img/full/fin_open_t.webp?v=3" alt="5-inch drone with the top plate removed, from above"></div>
- <figcaption>Top plate off, from above</figcaption></figure>
- <figure>
  <div class="im"><img loading="lazy" src="img/fin_sec.webp?v=3" data-full="img/full/fin_sec.webp?v=3" alt="5-inch drone section view"></div>
- <figcaption>Section view</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fin_sec34.webp?v=3" data-full="img/full/fin_sec34.webp?v=3" alt="5-inch drone three-quarter section"></div>
- <figcaption>Section, three-quarter</figcaption></figure></div></div></div>
+ <figcaption>Section view</figcaption></figure></div></div></div>
  <div id="skyhopper" class="chapter" role="tabpanel" aria-labelledby="tab-skyhopper" hidden> <div class="render-stage">
- <div class="orbit" id="skyXa" data-portrait="-41.51 -12.29 1.17" data-angle="218 22" data-model="skyhopper" data-shell data-closed="models/skyhopper-closed.webp?v=2" data-open="models/skyhopper-open.webp?v=2">
+ <div class="orbit" id="skyXa" data-reach="263.3 272.3" data-pivot="0 31.75" data-home="315.196 208.48 416.73 322.71 0" data-pose="img/pose_sky.webp" data-portrait="-39.85 -11.4 1.1" data-angle="218 22" data-model="skyhopper" data-shell data-closed="models/skyhopper-closed.webp?v=2" data-open="models/skyhopper-open.webp?v=2">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Skyhopper. Toggle exploded view.">
    <img src="models/skyhopper-closed.webp?v=2" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -443,53 +405,22 @@ p,li{text-wrap:pretty}
    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
   </button>
  </div>
- <dl class="results"><div><dt>approx. flight time</dt><dd>15 min</dd></div><div><dt>range</dt><dd>2 km</dd></div></dl>
  </div>
- <div class="brief"><p>I built a 7-inch frame with printed PET-CF and PETG parts and replaceable carbon fiber arms. A hinged shell gives access to the electronics without removing screws. A hook-and-loop strap holds the Auline 4S 1350 mAh pack above the shell.</p></div> <div class="gal">
+ <div class="brief"><p>I built a 7-inch frame with printed PET-CF and PETG parts and replaceable carbon fiber arms. A hinged shell gives access to the electronics without removing screws. The same 4S 1350 mAh pack as the 5-inch straps on above the shell, and the drone flies about twice as long.</p></div> <div class="gal">
  <div class="hd">
- <h3>Project views</h3>
- <div class="gallery-controls">
- <button data-r="-1" aria-label="Previous views"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
- <button data-r="1" aria-label="Next views"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+ <h3>Inside the build</h3></div>
   <div class="rail">
  <figure>
- <div class="im ph"><img src="img/sky_photo.jpg" alt="Skyhopper held in hand"></div>
+ <div class="im ph"><img loading="lazy" src="img/sky_photo.jpg" alt="Skyhopper held in hand"></div>
  <figcaption>Built and flown</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/sky_front.webp?v=3" data-full="img/full/sky_front.webp?v=3" alt="Skyhopper from the front"></div>
- <figcaption>Front</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/sky_rear.webp?v=3" data-full="img/full/sky_rear.webp?v=3" alt="Skyhopper from the rear"></div>
- <figcaption>Rear</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/sky_side.webp?v=3" data-full="img/full/sky_side.webp?v=3" alt="Skyhopper side view"></div>
- <figcaption>Side</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/sky_top.webp?v=3" data-full="img/full/sky_top.webp?v=3" alt="Skyhopper top view"></div>
- <figcaption>Top view</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/sky_under.webp?v=3" data-full="img/full/sky_under.webp?v=3" alt="Skyhopper underside"></div>
- <figcaption>Underside</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/sky_open.webp?v=3" data-full="img/full/sky_open.webp?v=3" alt="Skyhopper with the shell removed"></div>
- <figcaption>Shell off</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/sky_open_t.webp?v=3" data-full="img/full/sky_open_t.webp?v=3" alt="Skyhopper with the shell removed, from above"></div>
- <figcaption>Shell off, from above</figcaption></figure>
  <figure>
  <div class="im"><img loading="lazy" src="img/sky_hinge.webp?v=3" data-full="img/full/sky_hinge.webp?v=3" alt="Skyhopper with the shell hinged open"></div>
  <figcaption>Shell hinged open</figcaption></figure>
  <figure>
- <div class="im"><img loading="lazy" src="img/sky_hinge_s.webp?v=3" data-full="img/full/sky_hinge_s.webp?v=3" alt="Skyhopper shell hinged open, side view"></div>
- <figcaption>Shell hinged, side</figcaption></figure>
- <figure>
  <div class="im"><img loading="lazy" src="img/sky_sec.webp?v=3" data-full="img/full/sky_sec.webp?v=3" alt="Skyhopper section view"></div>
- <figcaption>Section view</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/sky_sec34.webp?v=3" data-full="img/full/sky_sec34.webp?v=3" alt="Skyhopper three-quarter section"></div>
- <figcaption>Section, three-quarter</figcaption></figure></div></div></div>
- <div id="falcon" class="chapter" role="tabpanel" aria-labelledby="tab-falcon" hidden> <div class="render-stage">
- <div class="orbit" id="falXa" data-angle="218 22" data-model="falcon" data-shell data-portrait="-59.98 -29.53 1.14" data-closed="models/falcon-closed.webp?v=2" data-open="models/falcon-open.webp?v=2">
+ <figcaption>Section view</figcaption></figure></div></div></div>
+ <div id="falcon" class="chapter" role="tabpanel" aria-labelledby="tab-falcon"> <div class="render-stage">
+ <div class="orbit" id="falXa" data-reach="279.9 193.3" data-pivot="0 71.2" data-pose="img/pose_fal.webp" data-home="319.088 151.378 454.66 195.2 0" data-angle="218 22" data-model="falcon" data-shell data-portrait="-52.37 -26.41 1.06" data-closed="models/falcon-closed.webp?v=2" data-open="models/falcon-open.webp?v=2">
   <button type="button" class="orbit-surface" aria-pressed="false" aria-label="Falcon. Toggle exploded view.">
    <img src="models/falcon-closed.webp?v=2" loading="lazy" draggable="false" alt="">
    <canvas aria-hidden="true"></canvas>
@@ -501,82 +432,37 @@ p,li{text-wrap:pretty}
    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
   </button>
  </div>
- <dl class="results"><div><dt>measured flight time</dt><dd>20 min</dd></div><div><dt>range</dt><dd>3 km</dd></div></dl>
  </div>
- <div class="brief"><p>I enclosed the battery and electronics in a printed PETG shell for this 7-inch drone. I used motor and propeller data to size the 6S Li-ion pack and speed controllers. The finished drone weighs 1,385 g.</p><a class="maker" href="https://makerworld.com/en/models/3228849">Get Falcon on MakerWorld</a></div> <div class="gal">
+ <div class="brief"><p>I enclosed the battery and electronics in a printed PETG shell for this 7-inch drone. I used motor and propeller data to size the 6S Li-ion pack and speed controllers. The finished drone weighs 1,385 g and flew for a measured 20 minutes.</p></div> <div class="gal">
  <div class="hd">
- <h3>Project views</h3>
- <div class="gallery-controls">
- <button data-r="-1" aria-label="Previous views"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
- <button data-r="1" aria-label="Next views"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+ <h3>Inside the build</h3></div>
   <div class="rail">
  <figure>
- <div class="im ph"><img src="img/fal_front_v.jpg" alt="Falcon built, on a bench"></div>
+ <div class="im ph"><img loading="lazy" src="img/fal_front_v.jpg" alt="Falcon built, on a bench"></div>
  <figcaption>Built and flown</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fal_front.webp?v=2" data-full="img/full/fal_front.webp?v=2" alt="Falcon from the front"></div>
- <figcaption>Front</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fal_rear.webp?v=2" data-full="img/full/fal_rear.webp?v=2" alt="Falcon from the rear"></div>
- <figcaption>Rear</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fal_side.webp?v=2" data-full="img/full/fal_side.webp?v=2" alt="Falcon side view"></div>
- <figcaption>Side</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fal_top.webp?v=2" data-full="img/full/fal_top.webp?v=2" alt="Falcon top view"></div>
- <figcaption>Top view</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fal_under.webp?v=2" data-full="img/full/fal_under.webp?v=2" alt="Falcon underside"></div>
- <figcaption>Underside</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fal_nose.webp?v=2" data-full="img/full/fal_nose.webp?v=2" alt="Falcon nose close-up"></div>
- <figcaption>Nose</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fal_open.webp?v=2" data-full="img/full/fal_open.webp?v=2" alt="Falcon with the lid removed"></div>
- <figcaption>Lid off</figcaption></figure>
- <figure>
- <div class="im"><img loading="lazy" src="img/fal_open_t.webp?v=2" data-full="img/full/fal_open_t.webp?v=2" alt="Falcon with the lid removed, from above"></div>
- <figcaption>Lid off, from above</figcaption></figure>
  <figure>
  <div class="im"><img loading="lazy" src="img/fal_lid.webp?v=2" data-full="img/full/fal_lid.webp?v=2" alt="Falcon lid opening on its tab"></div>
  <figcaption>Tab-and-screw lid</figcaption></figure>
  <figure>
- <div class="im"><img loading="lazy" src="img/fal_lid_s.webp?v=2" data-full="img/full/fal_lid_s.webp?v=2" alt="Falcon lid tab, side view"></div>
- <figcaption>Lid tab, side</figcaption></figure>
- <figure>
  <div class="im"><img loading="lazy" src="img/fal_sec.webp?v=2" data-full="img/full/fal_sec.webp?v=2" alt="Falcon internal layout"></div>
  <figcaption>Internal layout</figcaption></figure>
  <figure>
- <div class="im"><img loading="lazy" src="img/fal_sec34.webp?v=2" data-full="img/full/fal_sec34.webp?v=2" alt="Falcon three-quarter section"></div>
- <figcaption>Section, three-quarter</figcaption></figure>
- <figure>
  <div class="im"><img loading="lazy" src="img/fal_cross.webp?v=2" data-full="img/full/fal_cross.webp?v=2" alt="Falcon cross-section"></div>
- <figcaption>Cross-section</figcaption></figure></div></div></div>
- <div id="compare-builds" class="chapter" role="tabpanel" aria-labelledby="tab-compare-builds">
- <div class="comparison">
- <h3>Three drone builds</h3><p>Select a build to rotate it, take it apart and explore its components.</p>
- <div class="compare-grid">
- <button type="button" data-build="five-inch"><span class="build-order">Build 01</span><img src="img/tli_fin.webp?v=3" alt=""><strong>5-inch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></strong><span>Flight time <b>~8 min</b></span><span>Range <b>1 km</b></span></button>
- <button type="button" data-build="skyhopper"><span class="build-order">Build 02</span><img src="img/tli_sky.webp?v=3" alt=""><strong>Skyhopper <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></strong><span>Flight time <b>~15 min</b></span><span>Range <b>2 km</b></span></button>
- <button type="button" data-build="falcon"><span class="build-order">Build 03</span><img src="img/tli_fal.webp?v=2" alt=""><strong>Falcon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></strong><span>Flight time <b>20 min</b></span><span>Range <b>3 km</b></span></button></div></div></div>
+ <figcaption>Section view</figcaption></figure></div></div>
+ <p class="more"><a class="maker" href="https://makerworld.com/en/models/3228849" target="_blank" rel="noopener">Get Falcon on MakerWorld<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p></div>
   </div></div>
  </div>
- <div class="it" id="other-projects">
-  <h2 class="ih">
- <button class="ib" aria-expanded="false" data-number="05" aria-controls="p-other-projects" data-img="img/card_other.webp"><img class="th" src="img/card_other.webp" alt="" loading="lazy"><span>Other Work</span><em data-count="05">Fixtures and tooling</em><i class="pm" aria-hidden="true"></i></button></h2>
-  <div class="ip" id="p-other-projects" role="region" aria-label="Other Work" hidden>
- <div class="ipi">
+ <section class="others" id="other-projects" aria-labelledby="others-title"><h2 id="others-title">Other work</h2>
 <div class="other">  <figure>
  <div class="im"><img loading="lazy" src="img/mixer_c.webp" alt="Desktop magnetic mixer"></div>
  <figcaption><strong>Desktop magnetic mixer</strong> Lab equipment</figcaption></figure>  <figure>
- <div class="im"><img loading="lazy" src="img/pressure_c.webp" alt="Pressure testing fixture"></div>
+ <div class="im"><img loading="lazy" src="img/pressure_c.webp" alt="Pressure test fixture"></div>
  <figcaption><strong>Pressure test fixture</strong> Machined tooling</figcaption></figure>  <figure>
  <div class="im"><img loading="lazy" src="img/dropper_c.webp" alt="Height-adjustable dropper"></div>
  <figcaption><strong>Height-adjustable dropper</strong> 3D printed assembly</figcaption></figure>  <figure>
  <div class="im wide"><img loading="lazy" src="img/tray_c.webp" alt="Thermoformed tray"></div>
  <figcaption><strong>Thermoformed tray</strong> Packaging and kitting</figcaption></figure></div>
-  </div></div>
- </div>
+ </section>
  </div>
 </section>
 
@@ -585,125 +471,146 @@ p,li{text-wrap:pretty}
 <!-- About -->
 <section class="proj" id="about"><div class="w">
  <div class="about">
-  <div class="me rv"><img src="img/headshot_cut.webp" alt="Taylor Gabaldon"></div>
-  <div class="rv bio">
-   <h2>About <em>me</em></h2>
-   <p class="quote">&ldquo;I am passionate about delivering robust technical solutions that do not compromise on end-user experience or visual refinement.&rdquo;</p>
+  <div class="me"><img loading="lazy" src="img/headshot.webp" alt="Taylor Gabaldon"></div>
+  <div class="bio">
+   <h2>About me</h2>
+   <p class="quote"><i style="--n:0">I</i> <i style="--n:1">am</i> <i style="--n:2">passionate</i> <i style="--n:3">about</i> <i style="--n:4">delivering</i> <i style="--n:5">robust</i> <i style="--n:6">technical</i> <i style="--n:7">solutions</i> <i style="--n:8">that</i> <i style="--n:9">do</i> <i style="--n:10">not</i> <i style="--n:11">compromise</i> <i style="--n:12">on</i> <i style="--n:13">end-user</i> <i style="--n:14">experience</i> <i style="--n:15">or</i> <i style="--n:16">visual</i> <i style="--n:17">refinement.</i></p>
   </div>
  </div>
- <div class="cols rv">
-    <div><h4>Experience</h4><ul class="xp">
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/medline.webp" alt=""></i><div>Design Engineer<small>Medline</small></div><span>2025 – Present</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Lead design efforts for new product development projects and product sustaining projects.</li><li>Design plastic (injection molding, blow, vacuum cast) and metal (sheet metal, cast, machined) components to create high-quality designs for multiple divisions (Urology, Primary Care, Anesthesia, Personal Care, R&amp;O).</li><li>Create master surfacing models for complex and visually appealing product designs.</li><li>Use FEA simulation, Moldflow, and 3D printing technologies (MJF, SLS, FDM, SLA) to make rapid design decisions and turn concepts into working prototypes.</li><li>Conduct clinical research (interviews, field visits) of products to better understand use-case and user pain points.</li><li>Create risk documentation (Risk questionnaire, aFMEA, dFMEA, and pFMEA) and User Needs, Design Inputs, Design Outputs, and Trace Matrices.</li><li>Develop test methods, design and manufacture test fixturing, carry out feasibility testing, and analyze data via Minitab to create verification acceptance criteria.</li><li>Design and carry out verification and validation efforts in accordance with ASTM/ISO standards.</li><li>Develop and maintain strong relationships with overseas and domestic vendors.</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/sanner.webp" alt=""></i><div>Design Engineer<small>Sanner (formerly Gilero)</small></div><span>2022 – 2025</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Design mechanical and electromechanical components and fixtures for use in the development of Class I–III medical devices.</li><li>Design components for machining, injection molding, 3D printing (FDM, SLA, SLS), sheet metal, and vacuum casting.</li><li>Use FEA and topology optimization to design critical mechanical components.</li><li>Use lathes, mills, CNC routers, and CNC 5-axis to fabricate metal, plastic, or wood parts in house.</li><li>Analyze experimental results using Python, LabView, or MATLAB.</li><li>Collaborate on DHF documentation (FMEAs, traceability matrix, user/product requirements).</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/wellair.webp" alt=""></i><div>R&amp;D Engineer<small>WellAir</small></div><span>2021 – 2022</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Used SOLIDWORKS to design test fixtures for new product testing and development.</li><li>Created CAD models and drawings for hundreds of product components.</li><li>Designed test methods and wrote engineering reports.</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/410medical.webp" alt=""></i><div>R&amp;D Intern<small>410 Medical</small></div><span>2021</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Performed thermal characterization studies for LifeFlow compatible products.</li><li>Wrote engineering evaluations for R&amp;D projects.</li><li>Used an Arduino Uno to collect sensor data and motor control for test fixtures.</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/ncstate_unc.webp" alt=""></i><div>Graduate Researcher<small>NC State / UNC</small></div><span>2019 – 2020</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Studied survival rates in bilateral murine models given intratumoral interleukin-12 after cryoablation (Dr. David Zaharoff&rsquo;s lab).</li><li>Produced lung spheroid cell secretome (LSC-Sec) and exosomes (LSC-Exo) to promote lung repair in pulmonary fibrosis (Dr. Ke Cheng&rsquo;s lab).</li><li>Used FEA to analyze cell movement, built a COMSOL model of optical reflections and tested photolithography methods for optimal structure formation (Dr. Wesley Legant&rsquo;s lab).</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/sandia.webp" alt=""></i><div>Student Research Intern<small>Sandia National Laboratories</small></div><span>2017 – 2019</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Led long-term studies to characterize mechanical degradation of epoxy formulations.</li><li>Developed Python scripts for processing and analysis of large datasets.</li></ul></details></li>
+ <div class="cols">
+    <div class="jobs"><h3>Experience</h3><ul class="xp">
+     <li class="lgi xd"><details open><summary><div><b>Medline</b><small>Design Engineer</small></div><span>2025 – Present</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Lead design for new and existing products across Urology, Primary Care, Anesthesia, Personal Care and R&amp;O.</li><li>Conduct interviews and field visits to identify difficulties people encounter when using medical devices.</li><li>Build master surface models and design parts for injection molding, blow molding, vacuum casting, sheet metal fabrication, metal casting and machining.</li><li>Use FEA and Moldflow to compare designs and build working prototypes with MJF, SLS, FDM and SLA printing.</li><li>Trace user needs through design inputs and outputs. Prepare risk questionnaires, aFMEAs, dFMEAs and pFMEAs.</li><li>Develop test methods, build fixtures and analyze feasibility data in Minitab to set verification acceptance criteria.</li><li>Plan and conduct verification and validation testing to ASTM and ISO standards.</li><li>Work with domestic and international suppliers on product development.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><div><b>Sanner (formerly Gilero)</b><small>Design Engineer</small></div><span>2022 – 2025</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Designed mechanical and electromechanical components and fixtures for Class I–III medical devices.</li><li>Used FEA and topology optimization to refine critical parts. Designed components for machining, injection molding, 3D printing, sheet metal fabrication and vacuum casting.</li><li>Fabricated metal, plastic and wood parts in-house using lathes, mills, CNC routers and five-axis CNC machines.</li><li>Analyzed experimental data in Python, LabVIEW and MATLAB.</li><li>Documented user and product requirements, FMEAs and traceability matrices in design history files.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><div><b>WellAir</b><small>R&amp;D Engineer</small></div><span>2021 – 2022</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Created CAD models and engineering drawings for hundreds of product components.</li><li>Designed test fixtures in SOLIDWORKS, developed test methods and wrote engineering reports.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><div><b>410 Medical</b><small>R&amp;D Intern</small></div><span>2021</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Characterized the thermal performance of LifeFlow-compatible products and wrote engineering evaluations.</li><li>Programmed an Arduino Uno to collect sensor data and control motors in test fixtures.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><div><b>NC State / UNC</b><small>Graduate Researcher</small></div><span>2019 – 2020</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Used FEA to analyze cell movement, modeled optical reflections in COMSOL and tested photolithography methods in Dr. Wesley Legant’s lab.</li><li>Studied survival after cryoablation and interleukin-12 treatment in Dr. David Zaharoff’s lab.</li><li>Studied lung repair in pulmonary fibrosis using lung spheroid cell secretome and exosomes in Dr. Ke Cheng’s lab.</li></ul></details></li>
+     <li class="lgi xd"><details><summary><div><b>Sandia National Laboratories</b><small>Student Research Intern</small></div><span>2017 – 2019</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>Led long-term studies of mechanical degradation in epoxy formulations.</li><li>Wrote Python scripts to process and analyze large datasets.</li></ul></details></li>
     </ul>
-    <h4>Education</h4><ul class="xp">
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/ncstate.webp" alt=""></i><div>M.S. Biomedical Engineering<small>North Carolina State University<br>Medical&nbsp;Device&nbsp;Development</small></div><span>2020 – 2021</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>GPA: 4.0, Summa Cum Laude</li></ul></details></li>
-     <li class="lgi xd"><details><summary><i class="lg im" aria-hidden="true"><img src="img/logo/unm.webp" alt=""></i><div>B.S. Chemical Engineering<small>University of New Mexico<br>Bioengineering</small></div><span>2015 – 2019</span><i class="pm" aria-hidden="true"></i></summary><ul class="xb"><li>GPA: 3.97, Summa Cum Laude</li></ul></details></li>
+    </div><div><h3>Education</h3><ul class="xp">
+     <li class="lgi"><div>M.S. Biomedical Engineering<small>North Carolina State University<br>Medical&nbsp;Device&nbsp;Development<br>GPA 4.0, summa cum laude</small></div><span>2020 – 2021</span></li>
+     <li class="lgi"><div>B.S. Chemical Engineering<small>University of New Mexico<br>Bioengineering<br>GPA 3.97, summa cum laude</small></div><span>2015 – 2019</span></li>
     </ul></div>
-    <div><h4>Skills</h4><div class="sk">
-     <ul><li>SOLIDWORKS</li><li>Simulation (non&#8209;linear FEA,&nbsp;Moldflow)</li><li>Tolerance analysis</li><li>Surfacing</li></ul>
-     <ul><li>Engineering drawings</li><li>GD&amp;T</li><li>Manual machining (lathe, mill)</li><li>Injection molding</li></ul>
-     <ul><li>Electrical system design</li><li>Soldering</li><li>PCB design</li></ul>
-     <ul><li>C++ (Arduino)</li><li>Python</li><li>MATLAB</li><li>JavaScript</li><li>Firebase</li><li>Git/GitHub</li></ul>
-    </div>
-    <h4>Certifications</h4><ul class="xp">
-     <li class="lgi"><i class="lg im" aria-hidden="true"><img src="img/logo/solidworks.webp" alt=""></i><div>CSWP<small>Certified SOLIDWORKS Professional<br>C&#8209;RF5B3CNE2J</small></div><span></span></li>
-     <li class="lgi"><i class="lg im" aria-hidden="true"><img src="img/logo/solidworks.webp" alt=""></i><div>CSWP&#8209;SU<small>SOLIDWORKS Surfacing Professional<br>C&#8209;V9MUBGN5P7</small></div><span></span></li>
+    <div><h3>Skills</h3><dl class="sk">
+     <div><dt>Design</dt><dd>SOLIDWORKS, surfacing, tolerance analysis, nonlinear FEA, Moldflow</dd></div>
+     <div><dt>Manufacturing</dt><dd>Engineering drawings, GD&amp;T, manual machining (lathe and mill), injection molding</dd></div>
+     <div><dt>Electrical</dt><dd>Electrical system design, PCB design, soldering</dd></div>
+     <div><dt>Programming</dt><dd>C++ (Arduino), Python, MATLAB, JavaScript, Firebase, Git and GitHub</dd></div>
+    </dl>
+    </div><div><h3>Certifications</h3><ul class="xp">
+     <li class="lgi"><div>CSWP<small>Certified SOLIDWORKS Professional<br>C&#8209;RF5B3CNE2J</small></div><span></span></li>
+     <li class="lgi"><div>CSWP&#8209;SU<small>SOLIDWORKS Surfacing Professional<br>C&#8209;V9MUBGN5P7</small></div><span></span></li>
+    </ul>
+    <h3>Awards</h3><ul class="xp">
+     <li><div>Smart bag valve mask<small>First in category and $15,000 in funding, NC&nbsp;State&nbsp;eGames</small></div><span>2022</span></li>
     </ul></div>
  </div>
 </div></section>
 
-<section class="contact" id="contact"><div class="w">
- <h2 class="rv">Get in <em>touch</em></h2>
- <p>Email me or message me on LinkedIn.</p>
- <div class="btns"><a class="btn main" href="mailto:taylor.gabaldon@gmail.com">Email me</a><a class="btn q" href="https://www.linkedin.com/in/taylor-gabaldon-729202137/">LinkedIn</a><a class="btn q" href="Taylor%20Gabaldon%20-%20Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
- <span class="addr"><a href="mailto:taylor.gabaldon@gmail.com">taylor.gabaldon@gmail.com</a></span>
+<section class="contact" id="contact"><div class="reel" aria-hidden="true"><p>Get in touch <i>✱</i></p></div><div class="w">
+ <h2 class="spoken">Get in touch</h2>
+ <div class="btns"><a class="btn main" href="mailto:taylor.gabaldon@gmail.com" draggable="false">taylor.gabaldon@gmail.com<i class="go" aria-hidden="true"></i></a><a class="btn q" href="https://www.linkedin.com/in/taylor-gabaldon-729202137/" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="btn q" href="Taylor%20Gabaldon%20-%20Resume.pdf" target="_blank" rel="noopener">Resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
 </div></section>
 </main>
-<a class="jump-top" href="#top" aria-label="Back to top" title="Back to top" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
 
+<script src="motion.js?v=5"></script>
+<script src="directions.js?v=16"></script>
+<script src="rows.js?v=1"></script>
 <script>
 {
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const projects = [...document.querySelectorAll('#acc .it')];
 const allButton = document.getElementById('all');
 
-const running = new WeakMap();
-function resizePanel(el, from, to, opacity, opening, finish) {
-  const effect = el.animate([
-    {height: from+'px',opacity},
-    {height: to+'px',opacity:opening ? 1 : 0}
-  ],{duration:opening?470:390,easing:'cubic-bezier(.22,.75,.23,1)',fill:'both'});
-  running.set(el,effect);
-  effect.onfinish=()=>{
-    if(running.get(el)!==effect)return;
-    running.delete(el);
-    finish();
-    effect.cancel();
+const isOpen = project => project.querySelector('.ib').getAttribute('aria-expanded') === 'true';
+function setOpen(items, open, settle = () => {}, animate = false) {
+  items = items.filter(item => isOpen(item) !== open);
+  const change = item => {
+    item.querySelector('.ib').setAttribute('aria-expanded', open);
+    item.querySelector('.ip').inert = !open;
   };
+  if (animate && items.length) Motion.cards(items, open, change, settle);
+  else {
+    Motion.land();
+    items.forEach(item => { change(item); item.querySelector('.ip').hidden = !open; });
+    settle();
+  }
+  const allOpen = projects.every(isOpen);
+  allButton.textContent = allOpen ? 'Collapse all' : 'Expand all';
+  allButton.setAttribute('aria-pressed', allOpen);
 }
-function setOpen(project, open, animate=true) {
-  const region=project.querySelector('.ip'), header=project.querySelector('.ib');
-  if((header.getAttribute('aria-expanded')==='true')===open)return;
-  const oldHeight=region.getBoundingClientRect().height;
-  const opacity=region.hidden?0:Number(getComputedStyle(region).opacity);
-  const start=header.getBoundingClientRect().height;
-  running.get(region)?.cancel();
-  running.delete(region);
-  header.getAnimations().forEach(a=>a.cancel());
-  header.setAttribute('aria-expanded',open);
-  region.inert=!open;
-  region.hidden=false;
-  const end=header.getBoundingClientRect().height;
-  const complete=()=>{
-    region.hidden=!open;
-    region.classList.remove('resizing');
-  };
-  if(animate&&!RM){
-    const target=region.getBoundingClientRect().height;
-    region.classList.add('resizing');
-    header.animate([{height:start+'px',minHeight:0},{height:end+'px',minHeight:0}],
-      {duration:360,easing:'cubic-bezier(.22,.75,.23,1)'});
-    resizePanel(region,oldHeight,open?target:0,opacity,open,complete);
-  }else complete();
-  const allOpen=projects.every(item=>item.querySelector('.ib').getAttribute('aria-expanded')==='true');
-  allButton.textContent=allOpen?'Collapse all':'Expand all';
-  allButton.setAttribute('aria-pressed',allOpen);
-}
-projects.forEach(project=>{
-  const header=project.querySelector('.ib');
-  header.addEventListener('click',()=>{
-    const open=header.getAttribute('aria-expanded')!=='true';
-    setOpen(project,open);
-    if(open)project.scrollIntoView({block:'start'});
+const instant = {block: 'start', behavior: 'instant'};
+projects.forEach(project => {
+  const header = project.querySelector('.ib');
+  header.addEventListener('click', () => {
+    if (window.Directions?.project(project)) return;
+    const open = !isOpen(project), top = header.getBoundingClientRect().top;
+    setOpen([project], open, () => {
+      if (open) project.scrollIntoView(instant);
+      // Closing leaves the card under the finger that tapped it.
+      else scrollBy({top: project.getBoundingClientRect().top - top, behavior: 'instant'});
+    }, true);
   });
 });
-allButton.addEventListener('click',()=>{
-  const open=allButton.getAttribute('aria-pressed')!=='true';
-  projects.forEach(item=>setOpen(item,open,false));
-  if(!open)document.getElementById('work').scrollIntoView();
+allButton.addEventListener('click', () => {
+  const open = allButton.getAttribute('aria-pressed') !== 'true';
+  const top = allButton.getBoundingClientRect().top;
+  setOpen(projects, open, () => scrollBy({top: allButton.getBoundingClientRect().top - top, behavior: 'instant'}), true);
 });
 
 // Keep each selector independent, including when opening a bookmarked project.
+// A pump has two parts, the product above the text and the way it works below it.
+const panelOf = tab => document.getElementById(tab.getAttribute('aria-controls'));
+// Both products share one stage: the old one slides off it as the new one slides on.
+// The drones' stage, with its model, its part names and its picture, moves as one.
+const drones = [...document.querySelectorAll('.builds [role=tab]')].map(panelOf);
+const flightLine = Motion.belt({
+  heavy: true,
+  nodes: panel => [...panel.querySelectorAll('.orbit-surface,.part-layer,.drag-hint')],
+  wide: () => flightLine.picked.querySelector('.orbit').clientWidth || innerWidth,
+  next: (panel, way) => drones[drones.indexOf(panel) + way],
+  // The drones that aren't picked stay laid out over the stage but unseen, because Safari empties a 3D picture
+  // that was taken off the page, even for a moment.
+  show: (panel, on) => { panel.classList.toggle('build-leaving', on); panel.style.top = on ? flightLine.top + 'px' : ''; }
+});
+function handOver(from, to, way) {
+  if (Motion.still.matches || !from.getClientRects().length) return null;
+  const picture = from.querySelector('.product .view img'), orbit = from.querySelector('.orbit');
+  if (picture) return () => from.closest('.it').glide?.(picture, to.querySelector('.product .view img'), way);
+  if (orbit) {
+    const top = from.offsetTop;
+    return () => {
+      flightLine.top = top;
+      if (flightLine.picked !== from) flightLine.set(from);
+      to.classList.remove('build-leaving'); to.style.top = '';
+      to.querySelector('.orbit').arrive?.();
+      flightLine.go(to, way);
+      // The words below belong to the new drone, so they come in with it.
+      for (const part of to.children) if (!part.matches('.render-stage')) part.animate([{opacity: 0}, {opacity: 1}], {duration: Motion.base, easing: 'linear'});
+    };
+  }
+  return null;
+}
+const partsOf = panel => [panel, ...document.querySelectorAll('[data-part-of="' + panel.id + '"]')];
 function selectTab(tab, updateLink = true) {
+  const tabs = [...tab.parentElement.querySelectorAll('[role=tab]')], old = tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
+  const arrive = updateLink && old !== tabs.indexOf(tab) && old >= 0 ? handOver(panelOf(tabs[old]), panelOf(tab), Math.sign(tabs.indexOf(tab) - old)) : null;
   const linked = document.getElementById(location.hash.slice(1));
-  for (const button of tab.parentElement.children) {
+  for (const button of tab.parentElement.querySelectorAll('[role=tab]')) {
     const selected = button === tab;
     const panel = document.getElementById(button.getAttribute('aria-controls'));
     button.setAttribute('aria-selected', selected);
     button.tabIndex = selected ? 0 : -1;
-    panel.hidden = !selected;
+    for (const part of partsOf(panel)) part.hidden = !selected;
     if (!selected && updateLink && panel.contains(linked)) {
       history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
     }
   }
+  markers.get(tab.parentElement)?.();
+  if (arrive) arrive();
+  else if (panelOf(tab).getClientRects().length) panelOf(tab).querySelector('.orbit')?.arrive?.();
 }
-document.querySelectorAll('.choices').forEach(list => {
-  const tabs = [...list.children];
+const markers = new Map([...document.querySelectorAll('.choices')].map(list => [list, Motion.marker(list)]));
+document.querySelectorAll('[role=tablist]').forEach(list => {
+  const tabs = [...list.querySelectorAll('[role=tab]')];
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectTab(tab));
     tab.addEventListener('keydown', event => {
@@ -716,14 +623,6 @@ document.querySelectorAll('.choices').forEach(list => {
     });
   });
 });
-document.querySelectorAll('[data-build]').forEach(card => {
-  card.addEventListener('click', () => {
-    const tab = document.getElementById('tab-' + card.dataset.build);
-    selectTab(tab);
-    tab.focus({preventScroll: true});
-    tab.parentElement.scrollIntoView({block: 'nearest'});
-  });
-});
 function openHash() {
   const target = document.getElementById(location.hash.slice(1));
   const project = target?.closest('.it');
@@ -731,135 +630,198 @@ function openHash() {
   const chapter = target.closest('.chapter');
   const tab = chapter && document.getElementById(chapter.getAttribute('aria-labelledby'));
   if (tab) selectTab(tab, false);
-  setOpen(project, true, false);
+  if (!window.Directions?.link(project)) setOpen([project], true);
   const destination = tab ? tab.parentElement : target;
-  requestAnimationFrame(() => destination.scrollIntoView());
+  // The browser makes its own jump to the link while loading, so settle on the picker again after it.
+  const settle = () => requestAnimationFrame(() => destination.scrollIntoView(instant));
+  settle();
+  if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(settle), {once: true});
 }
 addEventListener('hashchange', openHash);
 if (location.hash) requestAnimationFrame(openHash);
 
-// Frame zero is the assembled product. Only actions get numbered buttons.
+// The first step shows from the start, so the diagram is never empty and needs no reset.
 document.querySelectorAll('[data-step]').forEach(demo=>{
   const art=demo.querySelector('.diagram-art');
   const view=art.querySelector('.view');
-  const frames=[...view.children];
-  const buttons=[...art.querySelectorAll('.steps button')];
-  const reset=art.querySelector('.step-reset');
-  const stats=demo.querySelector('.results');
+  const frames=[...view.children].filter(frame=>frame.matches('.hc'));
+  const buttons=[...demo.querySelectorAll('.steps button')];
+  const replay=art.querySelector('.step-reset');
   const caption=demo.querySelector('.step-caption');
-  let selected=0,drag=null;
+  let selected=0,ending=0;
+  const steps=demo.querySelector('.steps'),light=Motion.marker(steps,'[aria-pressed=true]');
   function show(index){
-    demo.classList.toggle('show-step',index!==0);
-    reset.hidden=!selected;
-    stats.hidden=!!index;
-    caption.textContent=index?buttons[index-1].dataset.caption:'';
+    const words=buttons[index].dataset.caption;
+    if(caption.textContent!==words){
+      const first=!caption.textContent;
+      caption.textContent=words;
+      if(!first&&!Motion.off('steps'))caption.animate([{opacity:0},{opacity:1}],{duration:Motion.base,easing:Motion.enter});
+    }
     frames.forEach((frame,i)=>{
       frame.classList.toggle('on',index===i);
       frame.setAttribute('aria-hidden',i!==index);
     });
-    buttons.forEach((button,i)=>{
-      button.setAttribute('aria-pressed',selected===i+1);
-      button.classList.toggle('preview',index===i+1);
-    });
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',index===i));
+    light();
   }
-  function select(index){selected=index;show(index)}
-  function home(){
-    if(document.activeElement===reset)buttons[selected-1]?.focus({preventScroll:true});
-    select(0);
+  // The press rests on a still with a play sign until the visitor picks the step or taps it.
+  const pressable=()=>frames[selected].matches('.bp');
+  function offer(playing){
+    clearTimeout(ending);
+    replay.hidden=playing||!pressable();
+    if(playing)ending=setTimeout(()=>offer(false),2000);
   }
-  reset.onclick=home;
+  function play(){
+    const frame=frames[selected];
+    offer(true);
+    if(Motion.off('steps')){
+      // Reduced motion: a tap cuts from before to after, with no fade.
+      const cut=(part,opacity)=>frame.querySelector(part).animate({opacity},{duration:2000,easing:'steps(1)'});
+      cut('.w2',[0,1,1]);cut('.p2',[0,1,1]);cut('.p1',[1,0,0]);
+      return;
+    }
+    const parts=[...frame.querySelectorAll('.w2,.p1,.p2')],was=parts.map(el=>getComputedStyle(el).opacity);
+    parts.forEach((el,i)=>el.style.setProperty('--was',was[i]));
+    frame.classList.remove('play');frame.offsetWidth;frame.classList.add('play');
+    replay.classList.add('played');replay.setAttribute('aria-label','Replay');
+  }
+  const line=Motion.belt({
+    // The pictures are narrower than the stage, so they travel by the stage's width.
+    nodes:frame=>[frame],wide:()=>view.clientWidth,next:(frame,way)=>frames[frames.indexOf(frame)+way],
+    show:(frame,on)=>frame.classList.toggle('near',on),
+    settled:()=>{if(arriving&&pressable()&&!Motion.off('steps'))play();else offer(false);arriving=false}
+  });
+  let arriving=false;
+  line.set(frames[0]);
+  function select(index){
+    const way=Math.sign(index-selected);
+    if(!way){if(line.picked===frames[index]&&pressable())play();return}
+    selected=index;show(index);
+    offer(true);clearTimeout(ending);
+    // It comes in as it was before the press.
+    if(line.picked!==frames[index])frames[index].classList.remove('play');
+    arriving=true;
+    if(Motion.off('steps')){line.set(frames[index]);arriving=false;if(pressable())play();else offer(false)}
+    else line.go(frames[index],way);
+  }
+  replay.onclick=()=>{play();buttons[selected].focus({preventScroll:true})};
   buttons.forEach((button,i)=>{
-    const index=i+1;
-    button.setAttribute('aria-label','Step '+index+'. '+button.dataset.caption);
-    button.onpointerenter=e=>{if(e.pointerType==='mouse'&&!drag)show(index)};
-    button.onpointerleave=e=>{if(e.pointerType==='mouse')show(selected)};
-    button.onclick=()=>select(selected===index?0:index);
+    button.setAttribute('aria-label','Step '+(i+1)+'. '+button.dataset.caption);
+    button.onclick=()=>select(i);
   });
   demo.addEventListener('keydown',e=>{
-    if(e.key==='Escape')home();
-    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-    e.preventDefault();
     const i=buttons.indexOf(e.target);
+    if(i<0||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
     const next=(i+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length;
     buttons[next].focus({preventScroll:true});
-    select(next+1);
+    select(next);
   });
-  view.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0)return;
-    view.setPointerCapture(e.pointerId);
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY};
-  });
-  view.addEventListener('pointermove',e=>{
-    if(drag?.id!==e.pointerId||RM)return;
-    const dx=e.clientX-drag.x;
-    if(Math.abs(dx)>Math.abs(e.clientY-drag.y)){
-      frames[selected].style.transform='translateX('+Math.max(-32,Math.min(32,dx*.24))+'px)';
-    }
-  });
-  function end(e){
-    if(drag?.id!==e.pointerId)return;
-    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-    frames[selected].style.transform='';
-    drag=null;
-    if(e.type!=='pointerup')return;
-    if(Math.hypot(dx,dy)<8){home();return}
-    if(Math.abs(dx)<32||Math.abs(dx)<=Math.abs(dy)*1.15)return;
-    const direction=dx<0?1:-1;
-    select((selected+direction+frames.length)%frames.length);
-    if(!RM)frames[selected].animate([{transform:'translateX('+direction*35+'px)'},{transform:'none'}],
-      {duration:300,easing:'ease-out'});
-  }
-  for(const event of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(event,end);
-  show(0);
+  // The pictures follow the finger exactly, with the next one beside them. They give a little at the ends.
+  Motion.swipe(view,line,{pick:frame=>select(frames.indexOf(frame)),ready:()=>!Motion.off('steps'),tap:()=>{if(pressable())play()}});
+  show(0);offer(false);
 });
 
 // rails: swipe on touch; with a mouse, drag freely and glide to a stop (no snapping, so nothing springs back)
-for(const r of document.querySelectorAll('.rail')){let on=false,sx=0,sl=0,d=0,lx=0,lt=0,v=0,raf=0;
- r.addEventListener('dragstart',e=>e.preventDefault());
- r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;cancelAnimationFrame(raf);on=true;d=0;v=0;sx=lx=e.clientX;lt=performance.now();sl=r.scrollLeft;r.classList.add('drag');r.setPointerCapture(e.pointerId)});
- r.addEventListener('pointermove',e=>{if(!on)return;const t=performance.now();d=e.clientX-sx;r.scrollLeft=sl-d;if(t>lt){v=.8*((lx-e.clientX)/(t-lt))+.2*v}lx=e.clientX;lt=t});
- const end=()=>{if(!on)return;on=false;if(RM||performance.now()-lt>80)v=0;let p=performance.now();
-  const glide=t=>{const dt=t-p;p=t;r.scrollLeft+=v*dt;v*=Math.pow(.994,dt);if(Math.abs(v)>.02)raf=requestAnimationFrame(glide)};if(v)raf=requestAnimationFrame(glide)};
- r.addEventListener('pointerup',end);r.addEventListener('pointercancel',end);r.addEventListener('click',e=>{if(Math.abs(d)>4){e.preventDefault();e.stopPropagation()}},true)}
+for(const rail of document.querySelectorAll('.rail')){
+ let held=false,startX=0,startLeft=0,moved=0,lastX=0,lastT=0,speed=0,stop=()=>{};
+ rail.addEventListener('dragstart',e=>e.preventDefault());
+ rail.addEventListener('pointerdown',e=>{
+  stop();
+  if(e.pointerType!=='mouse'||e.button!==0)return;
+  held=true;moved=speed=0;startX=lastX=e.clientX;lastT=performance.now();startLeft=rail.scrollLeft;
+  rail.classList.add('drag');rail.setPointerCapture(e.pointerId);
+ });
+ rail.addEventListener('pointermove',e=>{
+  if(!held)return;
+  const now=performance.now();moved=e.clientX-startX;rail.scrollLeft=startLeft-moved;
+  if(now>lastT)speed=.8*((lastX-e.clientX)/(now-lastT))+.2*speed;
+  lastX=e.clientX;lastT=now;
+ });
+ const end=()=>{
+  if(!held)return;
+  held=false;rail.classList.remove('drag');
+  // Keep fractions of a pixel, so the last part of the glide doesn't stick.
+  let left=rail.scrollLeft;
+  if(performance.now()-lastT<80)stop=Motion.coast([speed],([by])=>rail.scrollLeft=left=Math.max(0,Math.min(rail.scrollWidth-rail.clientWidth,left+by)));
+ };
+ rail.addEventListener('pointerup',end);rail.addEventListener('pointercancel',end);
+ rail.addEventListener('wheel',()=>stop(),{passive:true});
+ rail.addEventListener('click',e=>{if(Math.abs(moved)>4){e.preventDefault();e.stopPropagation()}},true);
+}
 // enlarge gallery and Other Work photos
 {const lb=document.createElement('div');lb.className='lb-x';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Enlarged photo');lb.innerHTML='<button type="button" aria-label="Close">&times;</button><img alt=""><p></p>';document.body.appendChild(lb);
  const li=lb.querySelector('img'),lp=lb.querySelector('p'),lc=lb.querySelector('button');let last=null;
- li.addEventListener('load',()=>{li.style.setProperty('--nw',li.naturalWidth+'px');li.style.setProperty('--nh',li.naturalHeight+'px')});
- const close=()=>{lb.classList.remove('on');document.documentElement.style.overflow='';if(last)last.focus({preventScroll:true})};
+ // The large file is about twice the size of the one on the page. Size for it at once, so the photo doesn't grow when it lands.
+ const size=(w,h)=>{li.style.setProperty('--nw',w+'px');li.style.setProperty('--r',w/h)};
+ // Where the picture inside a frame sits, whatever the frame's shape and padding.
+ const fit=(im,box)=>{const s=getComputedStyle(im),n=k=>parseFloat(s[k])||0,w=im.clientWidth-n('paddingLeft')-n('paddingRight'),hh=im.clientHeight-n('paddingTop')-n('paddingBottom'),r=im.naturalWidth/im.naturalHeight,cover=s.objectFit==='cover';
+  return {w:(cover?w/hh>r:w/hh<r)?w:hh*r,x:box.left+im.clientLeft+n('paddingLeft')+w/2,y:box.top+im.clientTop+n('paddingTop')+hh/2}};
+ // The picture grows out of its card and goes back into it.
+ let flight=null,flying=null,plateNow=null;
+ const look=(el,keys)=>{const s=getComputedStyle(el);return Object.fromEntries(keys.map(k=>[k,s[k]]))};
+ const fly=open=>{
+  // Tapped again on the way: it turns round from where it is.
+  const from=flight?.playState==='running'&&flying===last?{now:look(li,['transform','clipPath']),plate:plateNow&&look(plateNow,['transform','borderRadius'])}:null;
+  plateNow?.remove();plateNow=null;flight?.cancel();flying=last;li.style.backgroundSize='';
+  if(Motion.still.matches||!last)return Promise.resolve();
+  const card=last.closest('.im').getBoundingClientRect(),box=li.getBoundingClientRect(),a=fit(last,last.getBoundingClientRect()),b=fit(li,box),k=a.w/b.w;
+  if(!(k>0)||card.bottom<0||card.top>innerHeight)return Promise.resolve();
+  const x=a.x-box.left-k*(b.x-box.left),y=a.y-box.top-k*(b.y-box.top);
+  // The card's own edges, in the large picture's measure.
+  const cut=[(card.top-box.top-y)/k,box.width-(card.right-box.left-x)/k,box.height-(card.bottom-box.top-y)/k,(card.left-box.left-x)/k].map(v=>v+'px').join(' ');
+  const turn=(frames,now)=>{if(now)for(const k in frames[0])frames[0]={...frames[0],[k]:now[k]};return frames};
+  const plain=!li.classList.contains('st'),small={transform:'translate('+x+'px,'+y+'px) scale('+k+')'},large={transform:'none'};
+  if(plain){small.clipPath='inset('+cut+' round '+20/k+'px)';large.clipPath='inset(0px 0px 0px 0px round 12px)'}
+  // A cut-out product stands on its card's color, so the card itself changes shape behind it.
+  const plate=plain?null:document.createElement('div'),way={duration:open?440:340,easing:Motion.SLIDE,fill:'both'};
+  if(plate){
+   const sx=card.width/box.width,sy=card.height/box.height;
+   plate.style.cssText='position:absolute;z-index:-1;transform-origin:0 0;left:'+box.left+'px;top:'+box.top+'px;width:'+box.width+'px;height:'+box.height+'px;background:'+getComputedStyle(li).background;
+   lb.append(plate);li.style.backgroundSize='0 0';
+   const box0={transform:'translate('+(card.left-box.left)+'px,'+(card.top-box.top)+'px) scale('+sx+','+sy+')',borderRadius:20/sx+'px / '+20/sy+'px'},to={transform:'none',borderRadius:'12px / 12px'};
+   plateNow=plate;
+   plate.animate(turn(open?[box0,to]:[to,box0],from?.plate),way);
+  }
+  li.style.transformOrigin='0 0';
+  flight=li.animate(turn(open?[small,large]:[large,small],from?.now),{duration:open?440:340,easing:Motion.SLIDE,fill:open?'backwards':'both'});
+  Motion.busy(440);
+  const mine=flight,tidy=()=>{plate?.remove();if(!flight||flight===mine)li.style.backgroundSize=''};
+  mine.addEventListener('cancel',tidy);if(open)mine.addEventListener('finish',tidy);
+  return mine.finished.catch(()=>{});
+ };
+ const close=()=>{
+  if(!lb.classList.contains('on'))return;
+  const im=last,f=fly(false),mine=flight;
+  // The large picture stays until its card is drawn underneath, so the place is never empty.
+  lb.classList.add('going');lb.classList.remove('on');Motion.lock(false);
+  f.then(()=>{
+   if(flight!==mine||lb.classList.contains('on'))return;
+   im.closest('.im').style.visibility='';
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(flight!==mine||lb.classList.contains('on'))return;lb.classList.remove('going');plateNow?.remove();plateNow=null;mine?.cancel();flight=null}));
+  });
+  if(im)im.focus({preventScroll:true});
+ };
  lb.addEventListener('click',close);addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='Tab'){e.preventDefault();lc.focus()}});
  document.querySelectorAll('.rail .im img,.other .im img').forEach(im=>{im.tabIndex=0;im.setAttribute('role','button');
-  const open=()=>{last=im;const card=im.closest('.im'),ph=card.classList.contains('ph');li.classList.toggle('st',!ph);li.style.background=ph?'':getComputedStyle(card).backgroundImage;li.src=im.currentSrc||im.src;const fs=im.dataset.full;if(fs){const f=new Image();f.onload=()=>{if(last===im&&lb.classList.contains('on'))li.src=fs};f.src=fs};li.alt=im.alt;const c=im.closest('figure').querySelector('figcaption');lp.textContent=c?c.textContent:'';lb.classList.add('on');document.documentElement.style.overflow='hidden';lc.focus({preventScroll:true})};
+  const open=()=>{last=im;const card=im.closest('.im'),ph=card.classList.contains('ph');li.classList.toggle('st',!ph);li.style.background=ph?'':getComputedStyle(card).backgroundImage;const fs=im.dataset.full,up=fs?2:1;li.src=im.currentSrc||im.src;size(im.naturalWidth*up,im.naturalHeight*up);if(fs){const f=new Image();f.src=fs;f.decode().then(()=>flight?.finished).catch(()=>{}).then(()=>{if(last===im&&lb.classList.contains('on'))li.src=fs}).catch(()=>{})};li.alt=im.alt;const c=im.closest('figure').querySelector('figcaption');lp.textContent=c?c.textContent:'';document.querySelectorAll('.im[style*=visibility]').forEach(c=>c.style.visibility='');lb.classList.remove('going');lb.classList.add('on');Motion.lock(true);fly(true);card.style.visibility='hidden';lc.focus({preventScroll:true})};
   im._open=open;if(!im.closest('.rail'))im.addEventListener('click',open);im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
  // rails capture the mouse pointer for dragging, so find the photo under the click point
  document.querySelectorAll('.rail').forEach(r=>r.addEventListener('click',e=>{const t=document.elementFromPoint(e.clientX,e.clientY),im=t&&t.closest('.im')&&t.closest('.im').querySelector('img');if(im&&im._open)im._open()}))}
-// Keep gallery controls in sync with dragging, swiping and layout changes.
-for(const g of document.querySelectorAll('.gal')){
- const rail=g.querySelector('.rail');
- const controls=g.querySelectorAll('[data-r]');
- function syncGallery(){
-  const left=rail.scrollLeft;
-  const right=rail.scrollWidth-rail.clientWidth-left;
-  for(const b of controls)b.setAttribute('aria-disabled',(+b.dataset.r<0?left:right)<1);
- }
- for(const b of controls)b.addEventListener('click',()=>{
-  if(b.getAttribute('aria-disabled')==='true')return;
-  const step=rail.querySelector('figure').getBoundingClientRect().width+parseFloat(getComputedStyle(rail).columnGap);
-  rail.scrollBy({left:+b.dataset.r*step,behavior:RM?'instant':'smooth'});
- });
- rail.addEventListener('scroll',syncGallery,{passive:true});
- new ResizeObserver(syncGallery).observe(rail);
- syncGallery();
-}
-// reveal
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.rv').forEach(el=>RM?el.classList.add('in'):io.observe(el));
+// Experience rows open and close on the same clock as everything else.
+document.querySelectorAll('.xd details').forEach(details=>{
+  details.querySelector('summary').addEventListener('click',event=>{event.preventDefault();Rows.toggle(details)});
+});
 // Highlight the current section
 const nav=document.querySelector('.nav');
-const links=[...document.querySelectorAll('.nav ul a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+// Resume opens a file, so only links to a place on the page can be the current section.
+const links=[...document.querySelectorAll('.nav ul a[href^="#"]')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 let tick=false;
 function syncNav(){
  tick=false;
- nav.classList.toggle('s',scrollY>8);
+ // Pulling an iPhone past the top gives a negative scrollY, which still counts as the top.
+ nav.classList.toggle('past',scrollY>document.querySelector('.hero').offsetHeight-70);
+ document.documentElement.classList.toggle('at-top',scrollY<document.querySelector('.hero').offsetHeight/2);
  const atBottom=scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-2;
  const current=atBottom?secs.length-1:secs.findLastIndex(s=>s && s.getBoundingClientRect().top<innerHeight*.4);
  links.forEach((a,i)=>{
@@ -878,8 +840,9 @@ syncNav();
 }
 </script>
 <script src="model3d.js?v=2"></script>
-<script src="orbit.js?v=10"></script>
-<script src="portfolio.js"></script>
+<script src="orbit.js?v=26"></script>
+<script src="portfolio.js?v=5"></script>
+<script src="studio.js?v=8"></script>
 
 </body>
 </html>
