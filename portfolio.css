@@ -2,10 +2,10 @@
 :root{--serif:Georgia,Gelasio,serif;--track:-.03em;--bg:white;--bg2:#f6f4ff;--sans:"Inter Tight","Segoe UI",Arial,sans-serif;--ink:#1c1924;--blue:#5332e6;--acc:var(--blue);--line:#dedbe4;--mut:#393644;--label:600 13px/1.45 var(--sans);
  --body-size:clamp(16px,1.25vw,18px);--section-size:clamp(24px,2.45vw,34px);
  --control-size:15px;--control-border:#cdc9d8;--tap-size:44px;--caption-size:16px;--button-size:48px;
- --panel-gap:clamp(40px,4vw,64px);--panel-radius:24px
+ --panel-gap:clamp(40px,4vw,64px);--panel-radius:24px;--inner-radius:16px;--gap:16px
 }
 @media(max-width:700px){
- :root{--label:600 12px/1.45 var(--sans);--control-size:14px;--tap-size:44px;--caption-size:15px;--panel-gap:32px;--panel-radius:20px}
+ :root{--label:600 12px/1.45 var(--sans);--control-size:14px;--tap-size:44px;--caption-size:15px;--panel-gap:32px;--panel-radius:20px;--gap:12px}
 }
 body{font-family:var(--sans)}
 html{scroll-padding-top:76px}
@@ -52,7 +52,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .all{border-color:var(--control-border);font-size:var(--control-size);min-height:var(--tap-size);transition:background .25s,color .25s}
 .all:hover,.all[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
 .acc,.it{border:0}
-.it{margin-bottom:18px}
+.it{margin-bottom:var(--gap)}
 #drones{--tint:#9680ff;--soft:#e3dcff}
 #syringe-pumps{--tint:#ff955c;--soft:#ffdebd}
 #smart-planter{--tint:#d2eb64;--soft:#eef7ba}
@@ -80,10 +80,11 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ipi{padding-block:24px 80px}
 .ip h3,.gal h3{font-size:var(--section-size);font-weight:600;letter-spacing:var(--track)}
 /* One studio background, centered on the model rather than the card. */
-.ib,.orbit,.other .im,.rail .im,.rail .im.lt,.how .view,.comparison{
+.ib,.orbit,.other .im,.rail .im,.rail .im.lt,.how .view,.comparison,.app-demo{
  background:radial-gradient(71% 74% at var(--model-center,50% 45%),#fff 2%,var(--soft,#eef5ff) 58%,var(--tint,#d8e8ff) 118%)
 }
 .other .im,.rail .im,.how .view,.orbit{border-radius:var(--panel-radius)}
+.other{gap:var(--gap)}
 .xp .xb li{color:var(--mut)}
 .orbit{height:clamp(420px,63svh,760px);max-height:none;aspect-ratio:auto;isolation:isolate;border:1px solid #193a8110}
 .orbit::before{mask-image:radial-gradient(ellipse,transparent 30%,#000a);background-size:38px 38px}
@@ -99,6 +100,7 @@ html.viewing,html.viewing body{overflow:hidden;overscroll-behavior:none}
 .gal .hd{margin-bottom:22px}
 .gallery-controls{display:flex;gap:8px}
 .gallery-controls button[aria-disabled=true]{cursor:default;opacity:.45}
+.rail{gap:var(--gap)}
 .rail figure{flex-basis:min(520px,84%)}
 .rail .im img{transition:scale .55s cubic-bezier(.2,.75,.2,1)}
 @media(hover:hover){.rail .im:hover img{scale:1.045}}
@@ -111,7 +113,7 @@ html.viewing,html.viewing body{overflow:hidden;overscroll-behavior:none}
 /* The introduction and biography share the same type pairing. */
 #about{background:white;border:0;padding-block:clamp(60px,6vw,100px) clamp(72px,8vw,112px)}
 .about{display:grid;grid-template-columns:clamp(208px,21vw,304px) 1fr;align-items:center;gap:clamp(36px,6vw,92px);margin:0}
-.me{width:100%;aspect-ratio:1;border-radius:24px;background:linear-gradient(150deg,#e3dcff,#9680ff)}
+.me{width:100%;aspect-ratio:1;border-radius:var(--panel-radius);background:linear-gradient(150deg,#e3dcff,#9680ff)}
 .quote{font-size:clamp(21px,2vw,30px);font-weight:400;letter-spacing:-.03em;color:var(--ink);max-width:48ch;line-height:1.38;margin:24px 0 0}
 .cols{margin-top:clamp(42px,5vw,72px);grid-template-columns:1.12fr 1fr;gap:clamp(44px,7vw,110px)}
 .cols h4{font-size:var(--section-size);font-weight:600;line-height:1.2;letter-spacing:var(--track);color:var(--ink);margin:0 0 20px}
@@ -207,8 +209,7 @@ body{font-size:var(--body-size)}
  .ib span{grid-area:2/1;font-size:clamp(28px,7.5vw,38px);max-width:100%}
  .ib .th{--th:clamp(148px,43vw,200px);grid-area:3/1/4/-1;margin-top:-10px}
  .ipi{padding-block:12px 58px}
- .orbit{margin-inline:-10px;width:calc(100% + 20px);height:clamp(358px,104vw,55svh);border-radius:20px}
- .orbit.expanded{margin:0}
+ .orbit{height:clamp(358px,104vw,55svh)}
  .orbit-tools{right:8px;top:8px;display:flex;flex-direction:row;gap:6px}
  .orbit.expanded .orbit-tools,.orbit.expanded .orbit-reset{top:max(8px,env(safe-area-inset-top))}
  .gal .hd{margin-bottom:14px}
