@@ -63,12 +63,16 @@ function makeCallouts(root,engine,labels){
   const svg=document.createElementNS(ns,'svg');
   svg.setAttribute('aria-hidden','true');
   layer.append(svg);
+  // On a phone only these names fit. Full screen shows them all.
+  const main=root.dataset.names?.split(', ')||labels.map(row=>row.text);
   const byName=new Map(engine.parts.map(p=>[p.n,p]));
   const annotations=labels.map(row=>{
     const text=document.createElement('span');
     text.textContent=row.text;
+    text.className=main.includes(row.text)?'':'extra';
     layer.append(text);
     const line=document.createElementNS(ns,'path');
+    line.setAttribute('class',text.className);
     svg.append(line);
     const part=byName.get(row.part),anchor=row.anchor||part.center;
     return {part,anchor,point:anchor.map((v,k)=>v+row.offset[k]),text,line};
@@ -93,7 +97,10 @@ function makeCallouts(root,engine,labels){
     // stays upright, centered at the projected point, with no screen-space layout.
     for(const [i,{part,anchor,point,text,line}] of annotations.entries()){
       const [ax,ay]=engine.project(part,anchor);
-      const [x,y]=engine.project(part,point);
+      let [x,y]=engine.project(part,point);
+      // Keep the whole name on screen; its line follows.
+      const edgeGap=widths[i]/2+8;
+      if(x>-widths[i]&&x<w+widths[i])x=Math.max(edgeGap,Math.min(w-edgeGap,x));
       const visible=x>=0&&x<=w&&y>=0&&y<=h&&ax>=0&&ax<=w&&ay>=0&&ay<=h;
       text.style.visibility=line.style.visibility=visible?'':'hidden';
       if(!visible)continue;
@@ -122,7 +129,7 @@ function setup(root) {
   const effects=document.createElement('div');
   effects.className='effects';
   const icon=(shape,size=21)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+shape+'</svg>';
-  effects.innerHTML='<button type="button" class="explode">Explode</button>'+
+  effects.innerHTML='<button type="button" class="explode">'+icon('<path d="m12 3 7 3.5-7 3.5-7-3.5ZM5 12l7 3.5 7-3.5M5 17.5l7 3.5 7-3.5"/>',20)+'<b>Explode</b></button>'+
     (root.hasAttribute('data-shell')?'<button type="button" class="glass" aria-label="Transparent shell" title="Transparent shell" aria-pressed="false">'+
       icon('<path d="M11 2.5q1-.6 2 0l7 4q1 .6 1 1.7v7.6q0 1.1-1 1.7l-7 4q-1 .6-2 0l-7-4q-1-.6-1-1.7V8.2q0-1.1 1-1.7Z"/>'+
         '<path d="M3.3 7 12 12l8.7-5M12 12v10"/>'+
@@ -136,53 +143,37 @@ function setup(root) {
     if(b===glass)applyGlass(true);
     request();
   });
-  // One label; the button lights up while the model is apart.
   explode.setAttribute('aria-pressed','false');
   explode.onclick=toggle;
 
   const tools=root.querySelector('.orbit-tools');
-  const help=document.createElement('button');
-  help.type='button';
-  help.className='gesture-help';
-  help.innerHTML=icon('<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 1.7M12 17h.01"/>')+'<span>?</span>';
-  help.title='Viewer controls';
-  help.setAttribute('aria-label',help.title);
-  help.setAttribute('aria-expanded','false');
   tools.prepend(reset);
-  tools.append(help);
-  const guide=document.createElement('div');
-  guide.className='view-guide';
-  guide.id=root.id+'-guide';
-  guide.hidden=true;
-  help.setAttribute('aria-controls',guide.id);
+  // Said by screen readers, because these keys have no button.
+  const keys=document.createElement('span');
+  keys.className='spoken';
+  keys.id=root.id+'-keys';
+  keys.textContent='Arrow keys rotate. Plus and minus zoom. Home resets.';
   const hint=document.createElement('span');
   hint.className='drag-hint';
+  hint.textContent='Drag to rotate';
   hint.setAttribute('aria-hidden','true');
   const controls=document.createElement('div');
   controls.className='orbit-controls';
   controls.append(tools,effects);
-  root.append(controls,guide,hint);
-  function showGuide(show){
-    guide.hidden=!show;
-    help.setAttribute('aria-expanded',show);
+  const status=document.createElement('span');
+  status.className='dock-status';
+  status.setAttribute('role','status');
+  root.append(controls,keys,hint,status);
+  let statusTimer;
+  function announce(message){
+    if(!controls.offsetHeight)return;
+    clearTimeout(statusTimer);
+    status.textContent=message;
+    statusTimer=setTimeout(()=>status.textContent='',1200);
   }
-  help.onclick=()=>showGuide(guide.hidden);
   function dismissHint(){root.classList.add('interacted')}
   root.addEventListener('pointerdown',dismissHint,{once:true});
   root.addEventListener('click',dismissHint,{once:true});
-  document.addEventListener('pointerdown',e=>{
-    if(!guide.hidden&&!help.contains(e.target)&&!guide.contains(e.target))showGuide(false);
-  });
-  root.addEventListener('focusout',e=>{
-    if(!guide.hidden&&!help.contains(e.relatedTarget)&&!guide.contains(e.relatedTarget))showGuide(false);
-  });
-  root.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!guide.hidden){
-      showGuide(false);e.stopPropagation();help.focus({preventScroll:true});
-    }
-  });
-
-
   // Pan is stored as fractions of the viewport so expansion and resize keep the framing.
   let panX=0,panY=0;
   function translate(x,y){
@@ -213,19 +204,31 @@ function setup(root) {
       engine.request(true);
     });
   }
+  // On mobile, frame the model above the dock, including the safe area.
+  function room(w,h){
+    const labelMargin=w>h ? 24 : 12;
+    const dockSpace=controls.offsetHeight ? h-controls.offsetTop+labelMargin : 0;
+    const compact=w<=940 || h<410;
+    const top=dockSpace ? 30 : compact ? 53 : 20;
+    const bottom=dockSpace || (compact ? 33 : 42);
+    return {top,bottom,view:Math.max(.52,1-(top+bottom)/h)};
+  }
+  // Where the model's home view sits in the frame, known before the model has loaded, so a picture
+  // can land exactly on it. data-home, in mm: camera half width and height, then the silhouette's
+  // width, height and centre height.
+  if(root.dataset.home)root.homeBox=()=>{
+    const [halfWidth,halfHeight,wide,tall,up]=root.dataset.home.split(' ').map(Number);
+    const w=canvas.clientWidth,h=canvas.clientHeight,{top,bottom,view}=room(w,h);
+    const scale=.5*fit*Math.min(w/halfWidth,h*view/halfHeight);
+    return {x:w/2-wide*scale/2,y:h/2+(top-bottom)/2-(up+tall/2)*scale,w:wide*scale,h:tall*scale};
+  };
   // Reserve space for controls using only the viewport and assembly progress.
   // Dragging the part never changes zoom, even if the projected bounds change.
   function framing({M,w,h,progress,path,parts}){
     track??=cameraTrack(path,parts,start[1]*radians);
     const i=Math.min(Math.floor(progress),path.steps.length-1),t=progress-i;
     const [x,y,z,halfWidth,halfHeight]=track[i].map((v,j)=>v+(track[i+1][j]-v)*t);
-    // On mobile, frame the model above the dock, including the safe area.
-    const labelMargin=w>h ? 24 : 12;
-    const dockSpace=controls.offsetHeight ? h-controls.offsetTop+labelMargin : 0;
-    const compact=w<=940 || h<410;
-    const top=dockSpace ? 30 : compact ? 53 : 20;
-    const bottom=dockSpace || (compact ? 33 : 42);
-    const view=Math.max(.52,1-(top+bottom)/h);
+    const {top,bottom,view}=room(w,h);
     // Fade the small home offset as the model turns or opens. Keep orbit scale fixed.
     const nearHome=Math.max(0,1-progress);
     const blend=nearHome*nearHome*(3-2*nearHome);
@@ -240,6 +243,7 @@ function setup(root) {
     root.classList.toggle('exploding',engine.amount>0);
     root.classList.toggle('zoomed',zoom>1.01);
     root.classList.toggle('panned',!!(panX||panY));
+    root.classList.toggle('moved',zoom!==1||!!(panX||panY)||Math.cos(yaw-start[0]*radians)<.9999||Math.abs(pitch-start[1]*radians)>.01);
     root.classList.add('ready');
   }
   function showPoster(){
@@ -258,7 +262,8 @@ function setup(root) {
     // First paint, Reset and the generated fallback use the same camera.
     engine.st.az=yaw/radians;engine.st.el=pitch/radians;
     applyGlass();
-    if(target)engine.toStep(engine.path.steps.length,{instant:true});
+    // Explode tapped while the picture was still standing in: play it now, rather than jump to the end.
+    if(target)engine.toStep(engine.path.steps.length,{instant:!root.querySelector('.held')});
     engine.active(visible);
   }
   async function init(){
@@ -276,7 +281,7 @@ function setup(root) {
       final=fallback=false;
       root.classList.remove('stills');
       reset.hidden=false;
-      surface.setAttribute('aria-describedby',guide.id);
+      surface.setAttribute('aria-describedby',keys.id);
       request();
     }catch(error){
       console.warn('Using assembly stills',error);
@@ -308,7 +313,6 @@ function setup(root) {
   function toggle(){
     target=1-target;
     explode.setAttribute('aria-pressed',String(!!target));
-    showGuide(false);
     surface.setAttribute('aria-pressed',String(!!target));
     if(fallback)showPoster();
     engine?.toStep(target?engine.path.steps.length:0);
@@ -338,10 +342,10 @@ function setup(root) {
   }
   function takeOver(){stopCamera();goal=null}
   function home(){
-    showGuide(false);
     // Turn back the short way round.
     const turn=2*Math.PI,first=start[0]*radians;
     flyTo({yaw:first+Math.round((yaw-first)/turn)*turn,pitch:start[1]*radians,zoom:1,panX:0,panY:0},Motion.move);
+    announce('View reset');
   }
   reset.addEventListener('click',home);
   const expand=root.querySelector('.expand-view');
@@ -364,6 +368,8 @@ function setup(root) {
       root.setAttribute('role','dialog');
       root.setAttribute('aria-modal','true');
       root.setAttribute('aria-label','3D assembly');
+      // Full screen keeps the project's own color.
+      for(const name of ['--tint','--soft'])root.style.setProperty(name,getComputedStyle(root).getPropertyValue(name));
       document.body.append(root);
       for(const child of document.body.children){
         if(child!==root && !child.inert){child.inert=true;child.dataset.orbitInert=''}
@@ -377,6 +383,7 @@ function setup(root) {
       root.removeAttribute('aria-modal');
       root.removeAttribute('aria-label');
       root._marker.replaceWith(root);
+      root.style.removeProperty('--tint');root.style.removeProperty('--soft');
       // Restore layout and scroll together, before the next frame is painted.
       window.scrollTo({top:returnY,behavior:'instant'});
       document.documentElement.style.overflowAnchor='';
@@ -430,10 +437,7 @@ function setup(root) {
       changed();
       return;
     }
-    // In the page a finger turns the model sideways only, so up and down can scroll. Full screen turns freely.
-    const flat=e.pointerType==='touch'&&!root.classList.contains('expanded');
     const x=e.clientX-gesture.x,y=e.clientY-gesture.y;
-    if(flat&&!gesture.drag&&Math.abs(y)>=Math.abs(x))return;
     if(!gesture.drag && Math.hypot(x,y)<(e.pointerType==='mouse'?5:9))return;
     gesture.drag=true;
     if(fallback)return;
@@ -442,7 +446,8 @@ function setup(root) {
     }else{
       const speed=Math.PI/Math.max(170,w*.58);
       yaw=gesture.yaw-x*speed;
-      pitch=flat?gesture.pitch:clamp(gesture.pitch+y*speed,-Math.PI/2,Math.PI/2);
+      const sideways=e.pointerType==='touch'&&!root.classList.contains('expanded');
+      if(!sideways)pitch=clamp(gesture.pitch+y*speed,-Math.PI/2,Math.PI/2);
       const now=performance.now();
       trail=trail.filter(p=>now-p.t<80);
       trail.push({t:now,yaw,pitch});
@@ -502,25 +507,6 @@ function updateControls(touch){
   if(touch===usingTouch)return;
   usingTouch=touch;
   document.documentElement.toggleAttribute('data-touch',touch);
-  const instructions=touch
-    ? '<div><b>Tap the model</b> to explode or reassemble.</div>'+
-      '<div><b>Rotate</b> by dragging sideways. Full screen turns it any way.</div>'+
-      '<div><b>Pan</b> by dragging with two fingers.</div>'+
-      '<div><b>Zoom</b> by pinching or spreading two fingers.</div>'
-    : '<div><b>Click the model</b> to explode or reassemble.</div>'+
-      '<div><b>Rotate</b> by dragging or using the arrow keys.</div>'+
-      '<div><b>Pan</b> with Ctrl + drag or Ctrl + arrows.</div>'+
-      '<div><b>Zoom</b> with Ctrl + scroll or the − / + keys.</div>'+
-      '<div><b>Reset</b> with the Home key.</div>';
-  for(const guide of document.querySelectorAll('.view-guide')){
-    const shell=guide.parentElement.querySelector('.glass') ?
-      '<div>Use the <b>Transparent</b> cube to see through the shell.</div>' : '';
-    guide.innerHTML='<strong>Viewer controls</strong>'+instructions+
-      (shell&&'<div class="dock-guide">'+shell+'</div>');
-  }
-  for(const hint of document.querySelectorAll('.drag-hint')){
-    hint.textContent=touch?'Drag sideways to rotate':'Drag to rotate';
-  }
 }
 updateControls(coarse.matches);
 coarse.addEventListener('change',e=>updateControls(e.matches));

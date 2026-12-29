@@ -1,13 +1,17 @@
 /* Three ways to open things, for Taylor to choose between. Only the picked one stays. */
 .actor{position:fixed;left:0;top:0;pointer-events:none;transform-origin:0 0;max-width:none}
-.actor-stage{position:fixed;pointer-events:none;border-radius:var(--panel-radius);
- background:radial-gradient(71% 74% at 50% 45%,#fff 2%,var(--soft) 58%,var(--tint) 118%)}
-.orbit .held{position:absolute;inset:auto;object-fit:fill;max-width:none;pointer-events:none;z-index:1;opacity:1!important;visibility:visible!important;transition:opacity var(--base) var(--enter)}
-.orbit.ready .held{opacity:0!important}
+.actor{z-index:1}
+.actor img,.held img{position:absolute;inset:0;width:100%;height:100%;max-width:none;transition:none;visibility:visible!important}
+.actor-stage{position:fixed;z-index:1;overflow:hidden;pointer-events:none;border-radius:var(--panel-radius);
+ background:radial-gradient(71% 74% at var(--model-center,50% 45%),#fff 2%,var(--soft) 58%,var(--tint) 118%)}
+.orbit .held{position:absolute;inset:auto;pointer-events:none;z-index:1}
+.orbit .held img{opacity:1!important}
+.orbit .held img:first-child:not(:only-child){opacity:0!important}
 .orbit:has(.held)::after{display:none}
 /* Hidden without touching opacity, because the pictures fade whenever their opacity changes. */
 .in-flight{visibility:hidden!important}
-.orbit:has(.held) canvas{animation:none!important}
+/* The model takes over from its picture in one frame. */
+.orbit.landed canvas{animation:none!important}
 
 /* Project as its own page */
 :is(html[data-open=grow],html[data-open=slide]) .all{visibility:hidden}
@@ -16,10 +20,16 @@
  padding:0 max(clamp(24px,5vw,76px),calc((100vw - 1392px)/2 + 76px)) calc(120px + env(safe-area-inset-bottom))
 }
 @media(max-width:700px){.it.sheet{padding-inline:19px}}
-.it.sheet.flying{background:transparent}
-.it.sheet.flying>.ih{background:none}
+/* While the page opens, the panel and product pass over the page's words, and under the stage's own labels. */
+.it.sheet.flying:not(.scrolled)>.ih{z-index:0}
+.lift{position:relative;z-index:2}
+.clear{background:none!important;border-color:transparent!important}
+.flying .orbit::after{display:none!important}
+.words{position:absolute;left:0;top:0}
+.words .ib{width:100%;height:100%;background:none!important}
+.it.sheet.under{z-index:38}
 .it.sheet .ib{overflow:visible}
-.it.sheet:not(.flying)>.ih{background:linear-gradient(white 82%,#fff0)}
+.it.sheet:is(:not(.flying),.scrolled)>.ih{background:linear-gradient(white 82%,#fff0)}
 .it.sheet>.ih{position:sticky;top:0;z-index:7;margin-inline:-19px}
 .it.sheet .ib[aria-expanded=true]{background:none;border-radius:0;padding:14px 19px 16px;filter:none}
 .it.sheet .ib[aria-expanded=true] .pm{width:44px;height:44px;background:white;border:1px solid var(--control-border)}
@@ -27,7 +37,6 @@
 .it.sheet .ib[aria-expanded=true] .pm::before{transform:rotate(45deg)}
 .it.sheet .ib[aria-expanded=true] .pm::after{transform:rotate(-45deg)}
 .it.sheet .ipi{padding-top:6px}
-.backing{position:fixed;inset:0;z-index:39;background:white;pointer-events:none}
 .dim{position:fixed;inset:0;z-index:39;background:#1c1924}
 .slot{pointer-events:none}
 
@@ -50,10 +59,4 @@ body{padding-bottom:76px;background:white}
 :is(html[data-open=grow],html[data-open=slide]) .ib[aria-expanded=false] .pm::after{
  width:9px;height:9px;margin:-4.5px 0 0 -1px;background:none;border:solid var(--ink);border-width:2px 2px 0 0;border-radius:1px;transform:rotate(45deg)}
 
-/* The circle never changes colour or spins on its way between card and page. */
-.ib .pm,.ib[aria-expanded=true] .pm{background:white}
-.ib .pm::before,.ib .pm::after,.ib[aria-expanded=true] .pm::before,.ib[aria-expanded=true] .pm::after{background-color:var(--ink)}
 :is(html[data-open=grow],html[data-open=slide]) .ib .pm::before,:is(html[data-open=grow],html[data-open=slide]) .ib .pm::after{transition:none}
-/* Experience rows use the same quiet circle: only + turns to −. */
-.xd summary .pm,.xd summary:hover .pm,.xd details[open] .pm{background:white;border-color:var(--control-border)}
-.xd summary .pm::before,.xd summary .pm::after,.xd summary:hover .pm::before,.xd summary:hover .pm::after,.xd details[open] .pm::before,.xd details[open] .pm::after{background:var(--ink)}

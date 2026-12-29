@@ -4,6 +4,9 @@ window.Motion=(()=>{
 'use strict';
 const root=document.documentElement;
 const still=matchMedia('(prefers-reduced-motion: reduce)');
+// Each kind of movement can be turned off by name: <html data-still="cards rows">. The change then happens at once.
+// Names: cards, rows, steps, coast, view, photo.
+const off=name=>still.matches||(root.dataset.still||'').split(' ').includes(name);
 const token=name=>getComputedStyle(root).getPropertyValue(name).trim();
 const time=name=>{const v=token(name);return parseFloat(v)*(v.endsWith('ms')?1:1000)};
 const fast=time('--fast'),base=time('--base'),move=time('--move');
@@ -77,7 +80,7 @@ function cards(items,open,change,settle){
     }
   }
   settle();
-  if(still.matches){
+  if(off('cards')){
     for(const c of list){c.panel.classList.remove('leaving');c.panel.style.top='';c.panel.hidden=!open}
     return;
   }
@@ -143,7 +146,7 @@ function row(details){
   details.open=true;
   details.classList.toggle('closing',!open);
   const done=()=>{sliding.delete(details);details.classList.remove('closing','sliding');details.open=open};
-  if(still.matches)return done();
+  if(off('rows'))return done();
   const style=getComputedStyle(body),full=body.getBoundingClientRect().height;
   details.classList.add('sliding');
   const animation=body.animate([
@@ -183,7 +186,7 @@ function marker(list){
 function coast(velocity,step){
   let last=performance.now(),frame=0;
   const stop=()=>cancelAnimationFrame(frame);
-  if(still.matches)return stop;
+  if(off('coast'))return stop;
   const tick=now=>{
     const dt=Math.min(40,Math.max(0,now-last));last=now;
     step(velocity.map(v=>v*dt));
@@ -204,7 +207,7 @@ function curve(x){
 function tween(ms,step){
   let start,frame=0;
   const stop=()=>cancelAnimationFrame(frame);
-  if(still.matches||!ms){step(1);return stop}
+  if(off('view')||!ms){step(1);return stop}
   const tick=now=>{
     start??=now;
     const t=Math.min(1,(now-start)/ms);
@@ -216,5 +219,5 @@ function tween(ms,step){
 }
 // iPhones only show pressed states when the page listens for touches.
 document.addEventListener('touchstart',()=>{},{passive:true});
-return {still,fast,base,move,enter,leave,glide,idle,busy,lock,cards,land,row,panels,marker,coast,tween};
+return {still,off,fast,base,move,enter,leave,glide,idle,busy,lock,cards,land,row,panels,marker,coast,tween};
 })();

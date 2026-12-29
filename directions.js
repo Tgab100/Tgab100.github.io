@@ -58,68 +58,69 @@ function product(img){
 }
 // What the card's picture turns into on the opened project.
 function landing(item){
-  const find=s=>{const el=item.querySelector(s);return el&&el.getClientRects().length?el:null};
+  const shown=(from,s)=>[...from.querySelectorAll(s)].find(el=>el.getClientRects().length);
   const chapter=item.querySelector('.chapter:not([hidden])')||item;
-  const orbit=[...chapter.querySelectorAll('.orbit')].find(o=>o.getClientRects().length);
-  if(item.id==='smart-planter'&&orbit){
-    // The home view of the live model, measured at phone, tablet and desktop size.
-    const s=rect(orbit),[h,cy]=innerWidth<=700?[.59,.435]:innerWidth<=940?[.655,.448]:[.711,.474];
-    const H=s.h*h,W=H*.813;
-    return {stage:orbit,orbit,box:()=>{const r=rect(orbit);return {x:r.x+r.w/2-W/2,y:r.y+r.h*cy-H/2,w:W,h:H}}};
+  const orbit=shown(chapter,'.orbit');
+  if(orbit){
+    // Only a model at its home view matches the picture. Turned, zoomed or exploded, it fades instead.
+    if(!orbit.homeBox||orbit.matches('.moved,.exploding,.stills'))return {stage:orbit};
+    return {stage:orbit,orbit,box:()=>{const r=rect(orbit),b=orbit.homeBox();return {x:r.x+orbit.clientLeft+b.x,y:r.y+orbit.clientTop+b.y,w:b.w,h:b.h}}};
   }
-  if(orbit)return {stage:orbit};
-  const overview=[...chapter.querySelectorAll('.overview.on')].find(o=>o.getClientRects().length);
-  if(overview?.naturalWidth&&chapter.id!=='button')return {stage:overview.parentElement,picture:overview,box:()=>product(overview)};
-  if(overview)return {stage:overview.parentElement};
-  const build=find('[data-build=falcon] img');
-  if(build)return {stage:build.closest('.comparison')};   // drawn from another angle, so the product doesn't travel to it
-  const tile=find('.other img');
-  if(tile&&!tile.naturalWidth)return {stage:tile.parentElement};   // not loaded yet, so it has no size to travel to
-  if(tile)return {stage:tile.parentElement,picture:tile,box:()=>product(tile)};
-  return {};
+  const picture=shown(chapter,'.product .view img');
+  // The card shows the lever pump, so nothing travels to the button pump.
+  if(picture?.naturalWidth&&chapter.id!=='button')return {stage:picture.parentElement,picture,box:()=>product(picture)};
+  return {stage:picture?.parentElement};
 }
-const seen=b=>b&&b.y<innerHeight&&b.y+b.h>0;
 
 // The travelling pictures are loaded and decoded before they are needed. Safari shows a new copy
 // of a picture empty, and measures it as zero, until it has loaded again.
+// A project that lands on a 3D model has a second picture without the soft shadow, because the model has none.
 const sprites=new Map();
 function sprite(img){
   const src=img.currentSrc||img.src;
   let el=sprites.get(src);
-  if(!el){el=new Image();el.alt='';el.decoding='sync';el.src=src;el.decode?.().catch(()=>{});sprites.set(src,el)}
+  if(!el){
+    el=document.createElement('div');
+    for(const from of [src,img.dataset.fly]){
+      if(!from)continue;
+      const pic=new Image();pic.alt='';pic.decoding='sync';pic.src=from;pic.decode?.().catch(()=>{});el.append(pic);
+    }
+    sprites.set(src,el);
+  }
   return el;
 }
 // One picture that travels from box a to box b (boxes are the product, not the file).
 function actor(img,parent){
-  const el=sprite(img),b=solid(img);
-  el.getAnimations().forEach(a=>a.cancel());
-  el.className='actor';el.style.cssText='';
+  const el=sprite(img),b=solid(img),shadow=el.children[1]&&el.firstChild;
+  el.className='actor';el.style.cssText='';if(shadow)shadow.style.opacity='';
   parent.append(el);
   // CSS size is the largest it will be, so it is only ever scaled down.
   const ratio=img.naturalHeight/img.naturalWidth;
-  return {el,fly(from,to){
+  return {el,shadow,fly(from,to){
     const width=Math.max(from.w,to.w)/(b[2]-b[0]);
     el.style.width=width+'px';el.style.height=width*ratio+'px';
-    const at=q=>{const k=q.w/(b[2]-b[0])/width;return 'translate('+(q.x-b[0]*width*k)+'px,'+(q.y+q.h/2-(b[1]+b[3])/2*width*ratio*k)+'px) scale('+k+')'};
-    const mix=t=>({x:from.x+(to.x-from.x)*t,y:from.y+(to.y-from.y)*t,w:from.w+(to.w-from.w)*t,h:from.h+(to.h-from.h)*t});
-    return t=>{el.style.transform=at(mix(t))};
+    return t=>{
+      const q=mix(from,to,t),k=q.w/(b[2]-b[0])/width;
+      el.style.transform='translate('+(q.x-b[0]*width*k)+'px,'+(q.y+q.h/2-(b[1]+b[3])/2*width*ratio*k)+'px) scale('+k+')';
+    };
   },hold(orbit){
-    // Stay as the model's picture until the real one is ready.
+    // Stay as the model's picture until the real one has been drawn underneath, then go in one frame.
     const r=el.getBoundingClientRect(),o=orbit.getBoundingClientRect();
-    el.getAnimations().forEach(a=>a.cancel());
+    if(shadow)shadow.style.opacity=0;
     el.className='held';
     el.style.cssText='left:'+(r.left-o.left-orbit.clientLeft)+'px;top:'+(r.top-o.top-orbit.clientTop)+'px;width:'+r.width+'px;height:'+r.height+'px';
     orbit.querySelector('.orbit-surface').append(el);
-    const drop=()=>{if(orbit.classList.contains('ready')){watch.disconnect();setTimeout(()=>el.remove(),M.base+60)}};
+    const drop=()=>{if(orbit.classList.contains('ready')){watch.disconnect();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(el.className==='held')el.remove()}))}};
     const watch=new MutationObserver(drop);watch.observe(orbit,{attributes:true,attributeFilter:['class']});drop();
   }};
 }
+const mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,w:a.w+(b.w-a.w)*t,h:a.h+(b.h-a.h)*t});
 const live=orbit=>orbit?.querySelector('canvas');
 const hide=(t,on)=>{t.picture?.classList.toggle('in-flight',on);live(t.orbit)?.classList.toggle('in-flight',on)};
 
 // --- Projects ---------------------------------------------------------------
 let page=null;   // {item,slot,flight}
-const others=item=>[...document.querySelectorAll('.nav,.grid-head,.ihd,.it,#about,#contact')].filter(el=>el!==item);
+const others=item=>[...document.querySelectorAll('.nav,.grid-head,.ihd,.it,.others,#about,#contact')].filter(el=>el!==item);
 function state(item,open){
   const header=item.querySelector('.ib'),panel=item.querySelector('.ip');
   header.setAttribute('aria-expanded',open);
@@ -129,52 +130,66 @@ function state(item,open){
   panel.inert=!open;panel.hidden=!open;
 }
 function openPage(item,start){
-  const fromNext=!!start;
+  const under=page;     // the project it was opened from stays behind it until it has arrived
   const real=item.querySelector('.ib .th');
   // Everything is measured on the card itself, before anything changes.
-  start??={card:rect(item.querySelector('.ib')),product:product(real)};
-  const slot=item.cloneNode(false),card=item.querySelector('.ih').cloneNode(true);
+  const card=item.querySelector('.ib');
+  start??={card:rect(card),product:product(real),words:words(card)};
+  const slot=item.cloneNode(false),head=item.querySelector('.ih').cloneNode(true);
   slot.removeAttribute('id');slot.className='it slot';slot.inert=true;slot.style.cssText='--tint:'+getComputedStyle(item).getPropertyValue('--tint')+';--soft:'+getComputedStyle(item).getPropertyValue('--soft');
-  card.querySelector('.ib').removeAttribute('aria-controls');
-  slot.append(card);
+  head.querySelector('.ib').removeAttribute('aria-controls');
+  slot.append(head);
   // The list keeps the picture that is already on screen, and the page takes the copy.
-  const copy=card.querySelector('.th');real.replaceWith(copy);card.querySelector('.ib').prepend(real);
+  const copy=head.querySelector('.th');real.replaceWith(copy);head.querySelector('.ib').prepend(real);
   item.before(slot);
   item.classList.add('sheet');
-  state(item,true);item.scrollTop=0;
+  under?.item.classList.add('under');
+  item.inert=false;state(item,true);item.scrollTop=0;
   others(item).forEach(el=>{if(el!==slot)el.inert=true});
   M.lock(true);
-  page={item,slot,start,real,copy,next:fromNext};
+  page={item,slot,start,real,copy,under};
   addNext(item);
   travel(true);
 }
 function closePage(quick){
   if(!page)return;
-  if(page.flight){                       // tapped again on the way: turn round
+  if(page.flight){
     if(page.closing)return;
-    page.closing=true;page.flight.forEach(a=>a.reverse());return;
+    if(page.under){page.leaving=true;return}      // wait for the landing, then close
+    page.closing=true;page.flight.forEach(a=>a.reverse());return;     // tapped again on the way: turn round
   }
-  if(quick||M.still.matches){finishClose();return}
+  if(quick||M.still.matches){finishClose(page);return}
   page.closing=true;travel(false);
 }
-function finishClose(){
-  const {item,slot,real,copy,extras=[]}=page;
+function finishClose(p){
+  const {item,slot,real,copy,extras=[]}=p;
   extras.forEach(el=>el.remove());
-  page.flight?.forEach(a=>a.cancel());
-  item.classList.remove('sheet','flying');
-  item.querySelectorAll('.in-flight').forEach(el=>el.classList.remove('in-flight'));
+  p.flight?.forEach(a=>a.cancel());
+  item.classList.remove('sheet','flying','under','scrolled');
+  item.style.clipPath='';
+  item.querySelectorAll('.in-flight,.clear,.lift').forEach(el=>el.classList.remove('in-flight','clear','lift'));
   item.querySelectorAll('.held,.next').forEach(el=>el.remove());
   state(item,false);
-  real.style.visibility='';copy.replaceWith(real);
+  copy.replaceWith(real);
   slot.remove();
-  others(item).forEach(el=>el.inert=false);
-  const back=page.item;page=null;
   M.lock(false);
-  back.querySelector('.ib').focus({preventScroll:true});
+  if(p!==page){item.inert=true;return}
+  page=null;
+  others(item).forEach(el=>el.inert=false);
+  item.querySelector('.ib').focus({preventScroll:true});
+}
+// The card's words, lifted off with the panel they sit on.
+function words(card){
+  const copy=card.closest('.ih').cloneNode(true),box=document.createElement('div'),r=rect(card);
+  copy.style.cssText='position:static;margin:0;height:100%';
+  copy.querySelector('.th').style.visibility='hidden';
+  box.className='words';box.style.width=r.w+'px';box.style.height=r.h+'px';box.inert=true;
+  box.append(copy);
+  return box;
 }
 function travel(open){
-  const {item,slot}=page,ms=open?OPEN:CLOSE;
-  if(M.still.matches){if(!open)finishClose();return}
+  const {item,slot,under}=page,ms=open?OPEN:CLOSE;
+  if(M.still.matches){if(open){if(under)finishClose(under)}else finishClose(page);return}
   const flight=page.flight=[],extras=page.extras=[];
   const go=(el,a,b,o={})=>{const an=run(el,open?[a,b]:[b,a],{duration:ms,...o});flight.push(an);return an};
   const add=(className,parent=document.body)=>{const el=document.createElement('div');el.className=className;parent.append(el);extras.push(el);return el};
@@ -185,56 +200,66 @@ function travel(open){
     const target=open&&landing(item);
     if(target?.orbit&&!target.orbit.classList.contains('ready')){
       const pic=actor(page.real,item),b=target.box();
-      pic.fly(b,b)(0);pic.hold(target.orbit);
+      target.orbit.classList.add('landed');pic.fly(b,b)(0);pic.hold(target.orbit);
     }
     go(item,{transform:'translateX(100%)'},{transform:'none'},{easing:PUSH});
-    for(const el of others(item))go(el,{transform:'none'},{transform:'translateX(-24vw)'},{easing:PUSH});
+    for(const el of under?[under.item]:others(item))go(el,{transform:'none'},{transform:'translateX(-24vw)'},{easing:PUSH});
     go(add('dim'),{opacity:0},{opacity:.32});
   }else{
-    // Only the product and its panel travel. Everything else fades, and old text is gone before new text arrives.
+    // The card itself opens into the page. Its edges move out over the list, uncovering the finished page,
+    // while the product travels to its place. Nothing is ever empty, and old and new words never overlap.
+    const start=open?page.start:null,thumb=page.real,target=landing(item),button=slot.querySelector('.ib');
+    const card=start?start.card:rect(button),full={x:0,y:0,w:innerWidth,h:innerHeight},round=parseFloat(getComputedStyle(button).borderRadius)||20;
+    const stage=target.stage?rect(target.stage):{...card,y:-card.h},lift=target.stage&&(target.stage.closest('.product,.render-stage')||target.stage);
+    // A stage that has been scrolled away waits just above the screen.
+    const shift=Math.max(0,-stage.h-stage.y);stage.y+=shift;
     item.classList.add('flying');
-    const start=open?page.start:null,thumb=page.real,target=landing(item);
-    const from=start?start.card:rect(slot.querySelector('.ib'));
-    const stage=target.stage&&rect(target.stage),travels=seen(stage);
-    // Shares of the journey, not seconds: when each part goes and comes.
-    const fade=(el,from,to,at,end,o={})=>{const an=run(el,[{opacity:from},{opacity:to}],{duration:ms*(end-at),delay:ms*at,easing:'linear',...o});flight.push(an);return an};
-    if(open)fade(add('backing'),page.next?1:0,1,0,.25);else fade(add('backing'),1,0,.5,.95);
-    if(travels){
-      const bg=add('actor-stage',item);
-      const cap=r=>({...r,h:Math.min(r.h,innerHeight*1.2)}),A=cap(open?from:stage),B=cap(open?stage:from);
-      const panel=t=>{for(const [k,name] of [['x','left'],['y','top'],['w','width'],['h','height']])bg.style[name]=A[k]+(B[k]-A[k])*t+'px'};
-      // It covers the card's words at once, and at the far end it hands over to the page's own panel,
-      // which stays hidden until then so there are never two edges.
-      const [k1,k2]=open?[.16,.86]:[.12,.6],first=open&&page.next?1:0;
-      flight.push(run(bg,[{opacity:first},{opacity:1,offset:k1},{opacity:1,offset:k2},{opacity:0}],{duration:ms,easing:'linear'}));
-      flight.push(run(target.stage,open?[{opacity:0},{opacity:0,offset:.85},{opacity:1,offset:.86},{opacity:1}]:
-        [{opacity:1},{opacity:1,offset:.12},{opacity:0,offset:.13},{opacity:0}],{duration:ms,easing:'linear'}));
-      const pic=actor(thumb,item);extras.push(pic.el);
-      const a=start?start.product:product(thumb),b=target.box?target.box():{x:stage.x+stage.w/2-a.w/2,y:stage.y+Math.min(stage.h,innerHeight)/2-a.h/2,w:a.w,h:a.h};
-      const fly=open?pic.fly(a,b):pic.fly(b,a);
-      flight.push(drive(bg,ms,t=>{panel(t);fly(t)}));
-      if(!target.box)open?fade(pic.el,1,0,.05,.4):fade(pic.el,0,1,.55,.9);
-      thumb.style.visibility='hidden';
-      hide(target,true);
-      // The picture underneath is decoded by the time the travelling one lets go.
-      if(open&&target.picture?.decode)flight.push({finished:target.picture.decode().catch(()=>{}),cancel(){},reverse(){},finish(){}});
-      done=()=>{
-        hide(target,false);thumb.style.visibility='';
-        if(target.orbit&&!target.orbit.classList.contains('ready')){extras.splice(extras.indexOf(pic.el),1);pic.hold(target.orbit)}
-      };
-    }
-    for(const s of ['.ih','.ip','.next'])open?fade(item.querySelector(s),0,1,.58,.88):fade(item.querySelector(s),1,0,0,.22);
+    item.classList.toggle('scrolled',item.scrollTop>4);
+    if(open)target.orbit?.classList.add('landed');
+    // Shares of the journey, counted from the card: when each part goes and comes.
+    const fade=(el,from,to,at,end)=>{const an=run(el,open?[{opacity:from},{opacity:to}]:[{opacity:to},{opacity:from}],
+      {duration:ms*(end-at),delay:ms*(open?at:1-end),easing:'linear'});flight.push(an)};
+    go(add('dim'),{opacity:0},{opacity:.32},{easing:'linear'});
+    const bg=add('actor-stage',item),text=start?start.words:words(button);
+    bg.append(text);fade(text,1,0,0,.24);
+    const pic=actor(thumb,item);extras.push(pic.el);
+    const a=start?start.product:product(thumb);
+    const b=target.box?target.box():{x:stage.x+stage.w/2-a.w/2,y:stage.y+stage.h/2-a.h/2,w:a.w,h:a.h};
+    if(target.box)b.y+=shift;
+    const fly=pic.fly(a,b),glow=getComputedStyle(button).getPropertyValue('--model-center').match(/[\d.]+/g).map(Number);
+    if(pic.shadow&&target.box)fade(pic.shadow,1,0,.35,.9);
+    if(!target.box){fade(pic.el,1,0,.1,.4);fade(bg,1,0,.6,.95)}
+    else{target.stage.classList.add('clear');lift.classList.add('lift');hide(target,true)}
+    // Labels and buttons on the stage come with the page around them, and go before the product leaves.
+    if(lift)for(const el of lift.querySelectorAll('.results,.orbit-controls,.orbit:not(.interacted) .drag-hint'))
+      fade(el,0,el.matches('.drag-hint')?.8:1,open?.35:.75,open?.75:1);
+    flight.push(drive(bg,ms,at=>{
+      const t=open?at:1-at,q=mix(card,stage,t),c=mix(card,full,t);
+      for(const [k,name] of [['x','left'],['y','top'],['w','width'],['h','height']])bg.style[name]=q[k]+'px';
+      bg.style.setProperty('--model-center',glow[0]+(50-glow[0])*t+'% '+(glow[1]+(45-glow[1])*t)+'%');
+      item.style.clipPath='inset('+c.y+'px '+(innerWidth-c.x-c.w)+'px '+(innerHeight-c.y-c.h)+'px '+c.x+'px round '+round*(1-t)+'px)';
+      fly(t);
+    }));
+    // The picture underneath is decoded by the time the travelling one lets go.
+    if(open&&target.picture?.decode)flight.push({finished:target.picture.decode().catch(()=>{}),cancel(){},reverse(){},finish(){}});
+    done=()=>{
+      item.style.clipPath='';
+      target.stage?.classList.remove('clear');lift?.classList.remove('lift');hide(target,false);
+      if(target.orbit){extras.splice(extras.indexOf(pic.el),1);pic.hold(target.orbit)}
+    };
   }
   M.busy(ms);
   const mine=page;
   Promise.all(flight.map(a=>a.finished)).then(()=>{
     if(page!==mine)return;
-    if(mine.closing){finishClose();return}
+    if(mine.closing){finishClose(mine);return}
     done();
     extras.forEach(el=>el.remove());
     flight.forEach(a=>a.cancel());
     item.classList.remove('flying');
     mine.flight=null;
+    if(mine.under){finishClose(mine.under);mine.under=null}
+    if(mine.leaving)closePage();
   }).catch(()=>{});
 }
 
@@ -249,16 +274,10 @@ function addNext(item){
   box.append(label,card);item.append(box);
   button.addEventListener('click',()=>{
     if(!page||page.flight)return;
-    const go=()=>{
-      const start={card:rect(button),product:product(button.querySelector('.th'))};
-      closePage(true);
-      next.scrollIntoView({block:'center',behavior:'instant'});
-      try{history.replaceState({opened:next.id},'','#'+next.id)}catch{}
-      openPage(next,start);
-    };
-    if(M.still.matches||mode==='slide')return go();
-    const rest=[item.querySelector('.ih'),item.querySelector('.ip'),label,...button.querySelectorAll('span,em,.pm')].map(el=>run(el,[{opacity:1},{opacity:0}],{duration:M.fast,easing:'linear'}));
-    rest[0].onfinish=()=>{go();rest.forEach(a=>a.cancel())};
+    const start={card:rect(button),product:product(button.querySelector('.th')),words:words(button)};
+    next.scrollIntoView({block:'center',behavior:'instant'});
+    try{history.replaceState({opened:next.id},'','#'+next.id)}catch{}
+    openPage(next,start);
   });
 }
 // A link such as #falcon opens its project straight away, already on the right part.
@@ -273,42 +292,36 @@ function link(item){
 
 function project(item){
   if(page){leave();return true}
-  // The browser's Back button or a swipe from the edge closes the page too.
-  try{history.pushState({opened:item.id},'','#'+item.id)}catch{}
+  // The browser's Back button or a swipe from the edge closes the page too. The list is already at the
+  // right place behind it, so the browser must not scroll it on the way back.
+  try{history.scrollRestoration='manual';history.pushState({opened:item.id},'','#'+item.id)}catch{}
   openPage(item);
   return true;
 }
 // --- Experience entries: always open in place, because they are short text ----
-// Opening: the rows below slide clear, then the bullets fade in where they belong.
-// Closing: the bullets fade out, then the rows slide back. Text never shows through moving text.
+// The bullets are already where they belong. The rows below move down and uncover them, and cover
+// them again on closing. A second tap on the way turns round.
 let rowFlight=null;
 function row(details){
-  rowFlight?.();
+  if(rowFlight?.details===details){rowFlight.turn();return true}
+  rowFlight?.end();
   const body=details.querySelector('.xb'),li=details.closest('li'),open=!details.open;
   if(M.still.matches){details.open=open;return true}
   const below=[];
   for(let el=li;el&&el.id!=='about';el=el.parentElement)for(let n=el.nextElementSibling;n;n=n.nextElementSibling)if(!(el.matches('.cols>div')&&innerWidth>940))below.push(n);
   below.push(document.getElementById('contact'));
-  const list=[];
-  let over=false;
-  const mine=rowFlight=()=>{rowFlight=null;over=true;list.forEach(a=>a.cancel());details.classList.remove('closing');details.open=open};
-  const slide=ms=>{
-    const before=below.map(el=>el.getBoundingClientRect().top);
-    details.open=open;
-    const after=below.map(el=>el.getBoundingClientRect().top);
-    below.forEach((el,i)=>{const by=before[i]-after[i];if(Math.abs(by)>.5)list.push(run(el,[{transform:'translateY('+by+'px)'},{transform:'none'}],{duration:ms,fill:'backwards',easing:TRAVEL}))});
-  };
-  const end=()=>Promise.all(list.map(a=>a.finished)).then(()=>{if(!over)mine()}).catch(()=>{});
-  if(open){
-    slide(340);
-    list.push(run(body,[{opacity:0},{opacity:1}],{duration:160,delay:290,easing:'linear'}));
-    end();
-  }else{
-    details.classList.add('closing');
-    const out=run(body,[{opacity:1},{opacity:0}],{duration:100,easing:'linear'});
-    list.push(out);
-    out.finished.then(()=>{if(over)return;slide(300);end()}).catch(()=>{});
-  }
+  const tops=()=>below.map(el=>el.getBoundingClientRect().top);
+  details.open=true;const wide=tops();
+  details.open=false;const tight=tops();
+  details.open=true;
+  const by=below.map((el,i)=>wide[i]-tight[i]),gap=by[0]||body.offsetHeight;
+  let to=open;
+  const show=f=>{below.forEach((el,i)=>{if(Math.abs(by[i])>.5)el.style.transform='translateY('+-by[i]*(1-f)+'px)'});body.style.clipPath='inset(0 0 '+gap*(1-f)+'px 0)'};
+  details.classList.toggle('closing',!open);
+  const clock=drive(body,open?340:300,t=>show(open?t:1-t));
+  const end=()=>{if(rowFlight!==mine)return;rowFlight=null;clock.cancel();below.forEach(el=>el.style.transform='');body.style.clipPath='';details.classList.remove('closing');details.open=to};
+  const mine=rowFlight={details,end,turn(){to=!to;details.classList.toggle('closing',!to);clock.reverse()}};
+  clock.finished.then(end).catch(()=>{});
   return true;
 }
 
@@ -320,6 +333,7 @@ function leave(){
   if(tracked){byTap=true;history.back();setTimeout(()=>byTap=false,400)}
 }
 addEventListener('popstate',()=>{
+  setTimeout(()=>{history.scrollRestoration='auto'},100);
   if(byTap){byTap=false;return}
   if(page)closePage();
 });
@@ -329,8 +343,6 @@ addEventListener('keydown',e=>{
 });
 
 addEventListener('DOMContentLoaded',()=>{
-  // Load the pictures the products land on, so the first opening can measure them.
-  for(const img of document.querySelectorAll('.overview,.other .im:first-child img,.other img'))img.loading='eager';
   for(const img of document.querySelectorAll('.ib .th'))img.complete&&img.naturalWidth?sprite(img):img.addEventListener('load',()=>sprite(img),{once:true});
   const bar=document.createElement('div');
   bar.className='switch';bar.setAttribute('role','group');bar.setAttribute('aria-label','Opening animation');
@@ -339,7 +351,7 @@ addEventListener('DOMContentLoaded',()=>{
     b.onclick=()=>{
       if(key===mode)return;
       if(page)closePage(true);
-      M.land();rowFlight?.();
+      M.land();rowFlight?.end();
       document.querySelectorAll('.it').forEach(item=>state(item,false));
       document.querySelectorAll('.xd details').forEach(d=>d.open=false);
       const all=document.getElementById('all');all.textContent='Expand all';all.setAttribute('aria-pressed','false');
