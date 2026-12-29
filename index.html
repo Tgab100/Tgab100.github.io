@@ -46,7 +46,7 @@ p,li{text-wrap:pretty}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;text-decoration:none;color:var(--mut);font-size:15px}
 .nav a:hover,.nav a.on{color:var(--ink)}
-@media(max-width:480px){.nav b{font-size:15px}.nav ul{gap:0}.nav a{padding:0 8px;font-size:14px}.nav ul li:last-child a{padding-right:0}}
+@media(max-width:480px){.nav b{font-size:15px}.nav ul{gap:0}.nav a{padding:0 8px;font-size:14px}}
 
 /* project list (accordion) */
 .ihd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(48px,7vw,96px) 0 14px}
@@ -178,11 +178,12 @@ p,li{text-wrap:pretty}
 .addr{display:block;margin-top:18px;color:var(--mut);font-size:14px}
 .addr span{white-space:nowrap}
 </style>
-<link rel="stylesheet" href="portfolio.css?v=7">
-<link rel="stylesheet" href="projects.css?v=10">
-<link rel="stylesheet" href="motion.css?v=1">
+<link rel="stylesheet" href="portfolio.css?v=8">
+<link rel="stylesheet" href="projects.css?v=11">
+<link rel="stylesheet" href="controls.css?v=1">
+<link rel="stylesheet" href="motion.css?v=2">
 <style>
-.story h3{margin:18px 0 4px;font-size:16px;font-weight:600;line-height:1.55;letter-spacing:0;color:var(--blue)}
+.story h3{margin:18px 0 4px;font-size:16px;font-weight:600;line-height:1.55;letter-spacing:0;color:var(--mut)}
 .story h3:first-child{margin-top:0}
 .story p{margin:0}
 .story{flex:1}
@@ -193,7 +194,7 @@ p,li{text-wrap:pretty}
 <body id="top">
 <nav class="nav" aria-label="Sections"><div class="w">
  <a class="brand" href="#top" aria-label="Taylor Gabaldon home"><b>Design portfolio</b></a>
- <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></li></ul>
+ <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 <main>
 <header class="grid-head w">
@@ -442,7 +443,7 @@ p,li{text-wrap:pretty}
  </div>
  <dl class="results"><div><dt>measured flight time</dt><dd>20 min</dd></div><div><dt>range</dt><dd>3 km</dd></div></dl>
  </div>
- <div class="brief"><p>I enclosed the battery and electronics in a printed PETG shell for this 7-inch drone. I used motor and propeller data to size the 6S Li-ion pack and speed controllers. The finished drone weighs 1,385 g.</p><a class="maker" href="https://makerworld.com/en/models/3228849">Get Falcon on MakerWorld</a></div> <div class="gal">
+ <div class="brief"><p>I enclosed the battery and electronics in a printed PETG shell for this 7-inch drone. I used motor and propeller data to size the 6S Li-ion pack and speed controllers. The finished drone weighs 1,385 g.</p><a class="maker" href="https://makerworld.com/en/models/3228849" target="_blank" rel="noopener">Get Falcon on MakerWorld<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div> <div class="gal">
  <div class="hd">
  <h3>Details</h3>
  <div class="gallery-controls">
@@ -467,9 +468,9 @@ p,li{text-wrap:pretty}
  <div id="compare-builds" class="chapter" role="tabpanel" aria-labelledby="tab-compare-builds">
  <div class="comparison">
  <div class="compare-grid">
- <button type="button" data-build="five-inch"><span class="build-order">Build 01</span><img src="img/tli_fin.webp?v=3" alt=""><strong>5-inch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></strong><span>Flight time <b>~8 min</b></span><span>Range <b>1 km</b></span></button>
- <button type="button" data-build="skyhopper"><span class="build-order">Build 02</span><img src="img/tli_sky.webp?v=3" alt=""><strong>Skyhopper <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></strong><span>Flight time <b>~15 min</b></span><span>Range <b>2 km</b></span></button>
- <button type="button" data-build="falcon"><span class="build-order">Build 03</span><img src="img/tli_fal.webp?v=2" alt=""><strong>Falcon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></strong><span>Flight time <b>20 min</b></span><span>Range <b>3 km</b></span></button></div></div></div>
+ <button type="button" data-build="five-inch"><span class="build-order">Build 01</span><img src="img/tli_fin.webp?v=3" alt=""><strong>5-inch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></strong><span>Flight time <b>~8 min</b></span><span>Range <b>1 km</b></span></button>
+ <button type="button" data-build="skyhopper"><span class="build-order">Build 02</span><img src="img/tli_sky.webp?v=3" alt=""><strong>Skyhopper <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></strong><span>Flight time <b>~15 min</b></span><span>Range <b>2 km</b></span></button>
+ <button type="button" data-build="falcon"><span class="build-order">Build 03</span><img src="img/tli_fal.webp?v=2" alt=""><strong>Falcon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></strong><span>Flight time <b>20 min</b></span><span>Range <b>3 km</b></span></button></div></div></div>
   </div></div>
  </div>
  <div class="it" id="other-projects">
@@ -530,7 +531,7 @@ p,li{text-wrap:pretty}
 
 <section class="contact" id="contact"><div class="w">
  <h2>Get in <em>touch</em></h2>
- <div class="btns"><a class="btn main" href="mailto:taylor.gabaldon@gmail.com">Email me</a><a class="btn q" href="https://www.linkedin.com/in/taylor-gabaldon-729202137/">LinkedIn</a><a class="btn q" href="Taylor%20Gabaldon%20-%20Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+ <div class="btns"><a class="btn main" href="mailto:taylor.gabaldon@gmail.com">Email me</a><a class="btn q" href="https://www.linkedin.com/in/taylor-gabaldon-729202137/" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a><a class="btn q" href="Taylor%20Gabaldon%20-%20Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
  <span class="addr"><a href="mailto:taylor.gabaldon@gmail.com">taylor.gabaldon@gmail.com</a></span>
 </div></section>
 </main>
@@ -804,7 +805,7 @@ syncNav();
 }
 </script>
 <script src="model3d.js?v=2"></script>
-<script src="orbit.js?v=12"></script>
+<script src="orbit.js?v=13"></script>
 <script src="portfolio.js?v=2"></script>
 
 </body>

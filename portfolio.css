@@ -14,14 +14,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .nav{background:#fffffff2;backdrop-filter:blur(22px);border:0}
 .nav .w{height:72px}
 .nav a{color:var(--ink);font-weight:500}
-.nav ul li:last-child a,.all{font-weight:600}
 .nav .brand{padding:0;gap:11px;letter-spacing:-.02em}
 .nav .brand b{letter-spacing:inherit}
-.nav ul{gap:18px}
-.nav ul a.on,.nav a:hover{color:var(--blue)}
-.nav ul li:last-child a{padding:0 20px;background:var(--blue);color:white;gap:10px}
-.nav ul li:last-child a:hover{background:var(--ink)}
-.nav ul svg{width:16px}
 .nav .brand b{font-size:17px;font-weight:600}
 .nav .brand::before{content:"";width:34px;height:34px;background:center/contain no-repeat url("logo.svg")}
 .grid-head{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin-block:clamp(46px,5vw,90px) clamp(38px,4vw,65px)}
@@ -39,17 +33,12 @@ button,a{-webkit-tap-highlight-color:transparent}
  content:"";width:4px;height:4px;margin-inline:.55em;background:var(--blue);border-radius:50%
 }
 .ib em{font:var(--label);text-transform:uppercase;letter-spacing:.09em;color:var(--blue)}
-.gallery-controls button,.orbit-tools button,.orbit-reset{display:inline-flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;width:var(--tap-size);height:var(--tap-size);border-radius:100%;background:white;border:1px solid var(--control-border);cursor:pointer}
-@media(hover:hover){.gallery-controls button:not([aria-disabled=true]):hover,.orbit-tools button:hover,.orbit-reset:hover{background:var(--blue);color:white}}
 .orbit-reset[hidden]{display:none}
 .orbit::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#5332e616 1px,transparent 1px),linear-gradient(90deg,#5332e616 1px,transparent 1px)}
-.btn{min-height:var(--button-size);padding:12px 22px;font-size:var(--caption-size);font-weight:600;line-height:1.3}
 .proj h2 span{color:var(--blue)}
 .ihd{padding:0 0 22px;align-items:center}
 .ihd .lab{font-size:var(--section-size);letter-spacing:var(--track);color:var(--ink);font-weight:600}
 .proj h2{font-size:clamp(46px,5.5vw,78px);letter-spacing:-.055em;font-weight:600;line-height:1}
-.all{border-color:var(--control-border);font-size:var(--control-size);min-height:var(--tap-size)}
-.all:hover,.all[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
 .acc,.it{border:0}
 .it{margin-bottom:var(--gap)}
 #drones{--tint:#9680ff;--soft:#e3dcff}
@@ -71,8 +60,6 @@ button,a{-webkit-tap-highlight-color:transparent}
    The extra size and negative margins make room for it: 30px sides, 16px top, 42px bottom. */
 .ib .th{--th:clamp(154px,14vw,214px);display:block;grid-area:1/2/3;justify-self:center;width:calc(100% + 60px);max-width:none;height:calc(var(--th) + 58px);margin:-16px -30px -42px;object-fit:contain;background:none}
 .ib .pm::before,.ib .pm::after{background:var(--ink);width:18px;margin-left:-9px}
-.ib[aria-expanded=true] .pm{background:var(--blue)}
-.ib[aria-expanded=true] .pm::before,.ib[aria-expanded=true] .pm::after{background:white}
 #work{padding-bottom:0}
 .ipi{padding-block:24px 80px}
 .ip h3,.gal h3{font-size:var(--section-size);font-weight:600;letter-spacing:var(--track)}
@@ -117,9 +104,6 @@ html.viewing,html.viewing body{overscroll-behavior:none}
 .sk{border-top:1px solid var(--line);padding-top:16px}
 .sk ul{gap:5px}
 .xd summary{padding-block:14px}
-.xd summary:hover,.xd details[open] summary{color:var(--blue)}
-.xd summary:hover .pm,.xd details[open] .pm{background:var(--blue);border-color:var(--blue)}
-.xd summary:hover .pm::before,.xd summary:hover .pm::after,.xd details[open] .pm::before,.xd details[open] .pm::after{background:white}
 .xp .xb li::before{background:var(--blue)}
 @media(max-width:940px){.cols{grid-template-columns:1fr}}
 @media(max-width:860px){.about{grid-template-columns:180px 1fr}}
@@ -152,14 +136,10 @@ body{font-size:var(--body-size)}
 .contact h2,.contact p,.addr{color:white}
 .contact h2 em{color:inherit}
 .contact p{font-size:var(--body-size)}
-.contact .btn.main{background:white;color:var(--blue)}
-.contact .btn.q{color:white;background:transparent;border-color:#ffffffb3}
-.contact .btn:hover{background:var(--ink);border-color:var(--ink);color:white}
 .contact :focus-visible{outline-color:white}
 .addr{margin-top:8px}
 .addr a{display:inline-flex;align-items:center;min-height:44px;color:white;text-decoration-color:#dcd4ff;text-underline-offset:4px}
 @media(max-width:480px){
- .btn{padding:12px 20px}
  .ib{overflow-wrap:anywhere}
 }
 .jump-top{
@@ -170,7 +150,6 @@ body{font-size:var(--body-size)}
 }
 html.viewing .jump-top,body:has(.lb-x.on) .jump-top{display:none}
 .jump-top svg{transform:rotate(180deg);width:22px;height:22px}
-@media(hover:hover){.jump-top:hover{background:var(--ink)}}
 @media(max-width:700px){.jump-top{width:44px;height:44px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}}
 @media(max-width:1050px){
  .grid-head{grid-template-columns:1fr auto;gap:18px}
@@ -180,7 +159,6 @@ html.viewing .jump-top,body:has(.lb-x.on) .jump-top{display:none}
 }
 @media(max-width:860px){
  .nav .w{height:62px}
- .nav ul{gap:4px}
  .nav .brand{font-size:17px}
  .ib{padding:21px 24px;gap:8px 15px;grid-template-columns:1.4fr 1fr 44px}
  .ib .pm{width:44px;height:44px}
@@ -194,11 +172,6 @@ html.viewing .jump-top,body:has(.lb-x.on) .jump-top{display:none}
  .ihd{padding:0 0 14px}
  .w{padding-inline:19px}
  .nav .brand{gap:6px;font-size:16px}
- .nav ul{gap:0}
- .nav ul a,.nav ul li:last-child a{padding:0 9px;min-height:var(--tap-size);font-size:var(--control-size)}
- .nav ul li:last-child a{margin-left:6px;border-radius:20px;padding-inline:13px}
- .nav ul svg{display:none}
- .all{padding-inline:13px;flex:none}
  .ib{--model-center:50% 66%;min-height:0;grid-template-columns:1fr 44px;grid-template-rows:auto auto auto;gap:8px 14px;padding:22px}
  .ib .pm{grid-area:1/2/3;align-self:start}
  .ib em{grid-area:1/1;white-space:normal;text-wrap:balance;overflow-wrap:normal}
@@ -220,9 +193,6 @@ html.viewing .jump-top,body:has(.lb-x.on) .jump-top{display:none}
 @media(max-width:385px){
  .nav .w{padding-inline:12px}
  .nav .brand{font-size:14px}
- .nav ul a{padding-inline:7px;font-size:13px}
- .nav ul li:last-child a{padding-inline:14px;font-size:13px}
- .all{padding-inline:10px}
 }
 .orbit.stills .orbit-surface img{object-fit:contain}
 .orbit:not(.ready) .orbit-surface img{opacity:0}

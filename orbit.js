@@ -122,7 +122,7 @@ function setup(root) {
   const effects=document.createElement('div');
   effects.className='effects';
   const icon=(shape,size=21)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+shape+'</svg>';
-  effects.innerHTML='<button type="button" class="explode">Explode</button>'+
+  effects.innerHTML='<button type="button" class="explode">'+icon('<path d="m12 3 7 3.5-7 3.5-7-3.5ZM5 12l7 3.5 7-3.5M5 17.5l7 3.5 7-3.5"/>',20)+'<b>Explode</b></button>'+
     (root.hasAttribute('data-shell')?'<button type="button" class="glass" aria-label="Transparent shell" title="Transparent shell" aria-pressed="false">'+
       icon('<path d="M11 2.5q1-.6 2 0l7 4q1 .6 1 1.7v7.6q0 1.1-1 1.7l-7 4q-1 .6-2 0l-7-4q-1-.6-1-1.7V8.2q0-1.1 1-1.7Z"/>'+
         '<path d="M3.3 7 12 12l8.7-5M12 12v10"/>'+
@@ -136,6 +136,7 @@ function setup(root) {
     if(b===glass)applyGlass(true);
     request();
   });
+  explode.setAttribute('aria-pressed','false');
   explode.onclick=toggle;
 
   const tools=root.querySelector('.orbit-tools');
@@ -315,7 +316,7 @@ function setup(root) {
   });
   function toggle(){
     target=1-target;
-    explode.textContent=target?'Assemble':'Explode';
+    explode.setAttribute('aria-pressed',String(!!target));
     showGuide(false);
     surface.setAttribute('aria-pressed',String(!!target));
     if(fallback)showPoster();

@@ -37,7 +37,7 @@
 .choices{position:relative;isolation:isolate}
 .choices::before{
  content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:0;width:var(--w,0);
- transform:translateX(var(--x,0));background:var(--blue);border-radius:99px
+ transform:translateX(var(--x,0));background:var(--on);border-radius:99px
 }
 .choices.placed::before{transition:transform var(--base) var(--glide),width var(--base) var(--glide)}
 .choices button,.choices button[aria-selected=true]{background-color:transparent}
@@ -55,8 +55,6 @@
 .part-layer.off{opacity:0;transition:opacity var(--fast) var(--leave)}
 .view-guide:not([hidden]),.dock-status:not(:empty){animation:appear var(--fast) var(--enter)}
 .orbit.expanded{animation:appear var(--base) var(--enter)}
-/* The label keeps its width, so the control beside it stays still. */
-.effects .explode{min-width:104px}
 
 /* Enlarged photo */
 .lb-x{transition:opacity var(--fast) var(--leave),visibility 0s var(--fast)}

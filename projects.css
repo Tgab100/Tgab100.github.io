@@ -6,11 +6,7 @@
 .ipi>*:first-child{margin-top:0}
 .ip h3{line-height:1.1}
 .ip button{font-family:inherit;cursor:pointer}
-.choices{display:flex;gap:5px;align-items:stretch;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:18px}
-.choices button{background:white;border:0;color:var(--ink);font-size:var(--caption-size);font-weight:600;padding:8px 22px;min-height:var(--tap-size);border-radius:99px}
 .choices button:focus-visible{position:relative;z-index:1;outline-offset:1px}
-@media(hover:hover){.choices button:hover{background:var(--soft,#eeeaff)}}
-.choices button[aria-selected=true]{color:white;background:var(--blue)}
 .chapter[hidden],.inside[hidden]{display:none}
 .brief{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,5vw,76px);margin-block:26px}
 .ipi>.brief:last-child{margin-bottom:0}
@@ -34,7 +30,6 @@
 .compare-grid [data-build=skyhopper] img{padding-inline:5.35%}
 .compare-grid strong{font-size:clamp(20px,2.1vw,30px);letter-spacing:var(--track);color:var(--ink);font-weight:600}
 .compare-grid span{color:var(--mut)}
-.compare-grid strong svg{width:.72em;height:.72em;margin-left:.08em}
 .compare-grid strong~span{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 .compare-grid b{font-weight:600;color:var(--ink)}
 
@@ -63,8 +58,6 @@
  .brief p,.comparison p{font-size:16px}
  .results dt{font-size:14px;line-height:1.25}
  .results div{justify-content:flex-end;padding-left:12px}
- .choices{width:100%;gap:2px;margin-bottom:14px}
- .choices button{flex:auto;padding:6px 3px;font-size:clamp(13px,3.6vw,16px)}
  .how .bp .pl{font-size:clamp(12px,3.2vw,14px)}
  .how .bp .pl{padding:4px 8px}
  .comparison{padding:16px}
@@ -77,17 +70,9 @@
 
 /* Shared controls and playback */
 [hidden]{display:none!important}
-.effects button{display:inline-grid;place-items:center;cursor:pointer;background:white;color:var(--ink);font:600 var(--control-size)/1.25 var(--sans);border:1px solid var(--control-border);border-radius:99px;min-width:var(--tap-size);height:var(--tap-size);padding:0 14px}
-@media(hover:hover){.effects button:hover{border-color:var(--blue);color:var(--blue)}}
-.effects button[aria-pressed=true],
-.effects .explode{background:var(--blue);color:white;border-color:var(--blue)}
-@media(hover:hover){.effects .explode:hover{background:var(--ink);border-color:var(--ink);color:white}}
 .how .bp .pl{font-weight:600;color:var(--ink)}
 .how .bp .pl{padding:3px 8px}
-.brief .maker{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--button-size);padding:12px 22px;background:var(--blue);color:white;text-decoration:none;font:600 var(--caption-size)/1.3 var(--sans);border-radius:99px;flex:none}
-@media(hover:hover){.maker:hover{background:var(--ink)}}
 .compare-grid .build-order{color:var(--blue);font:var(--label);letter-spacing:.08em;text-transform:uppercase}
-@media(hover:hover){.compare-grid button:hover strong{color:var(--blue)}}
 .compare-grid b,.results dd{color:var(--ink)}
 .comparison{padding:clamp(18px,2.6vw,34px)}
 /* Assembly overlays stay in the viewer when it expands. */
@@ -110,13 +95,11 @@
  .orbit .effects{left:8px;top:8px}
 }
 @media(max-width:700px){
- .ip .choices button{font-size:14px}
  .compare-grid span{font-size:14px}
  .other figcaption{font-size:15px}
  .ib em{gap:7px;letter-spacing:.055em}
 }
 @media(max-width:380px){
- .ip .choices button{font-size:13px}
  .compare-grid button{padding:10px;column-gap:9px;grid-template-columns:34% 1fr}
 }
 @media(max-height:500px) and (orientation:landscape){
@@ -155,7 +138,7 @@
 .render-stage,.diagram-stage{position:relative}
 /* Model actions and view tools stay anchored when the assembly moves. */
 .orbit-controls{display:contents}
-.orbit-controls .effects svg,.orbit-controls .gesture-help span,.dock-guide,.dock-status{display:none}
+.orbit-controls .gesture-help span,.dock-guide,.dock-status{display:none}
 .orbit .effects,.orbit .orbit-tools{top:max(14px,env(safe-area-inset-top))}
 .orbit .effects{flex-wrap:wrap;max-width:calc(100% - 196px)}
 .orbit-tools .gesture-help{font:600 18px/1 var(--sans)}
@@ -212,11 +195,7 @@
  .orbit-controls .orbit-reset{order:3}
  .orbit-controls .orbit-tools::after{content:"";order:4;width:1px;height:20px;background:var(--line);margin:0 3px}
  .orbit-controls .glass{order:5}
- .orbit .orbit-controls .explode{
-  order:6;min-width:95px;padding:0 10px;margin-left:4px;font-size:14px;
-  background:var(--blue);color:white;box-shadow:0 3px 10px #3a1f9c28
- }
- .orbit-controls button[aria-pressed=true]{box-shadow:0 3px 10px #3a1f9c28}
+ .orbit .orbit-controls .explode{order:6}
  .dock-status:not(:empty){
   display:block;position:absolute;z-index:4;top:var(--tool-top);left:12px;pointer-events:none;
   font:500 14px/1.35 var(--sans);background:white;padding:7px 12px;border-radius:20px;box-shadow:var(--tool-shadow)
@@ -249,12 +228,6 @@
  border-radius:var(--panel-radius);margin-top:var(--panel-gap)
 }
 .app-intro h3{font-size:var(--section-size);letter-spacing:var(--track);line-height:1.1;margin:0 0 20px}
-.try-demo{
- display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--button-size);padding:0 22px;border-radius:99px;
- background:var(--blue);color:white;font-size:var(--caption-size);font-weight:600;white-space:nowrap;text-decoration:none
-}
-.try-demo svg{width:18px;height:18px;flex:none}
-@media(hover:hover){.try-demo:hover{background:var(--ink);color:white}}
 .app-still{
  display:block;box-sizing:content-box;width:312px;max-width:calc(100% - 10px);height:auto;margin:auto;
  border:5px solid white;border-radius:28px;background:white;box-shadow:0 18px 40px #38400330,0 0 0 1px #d8d8de
@@ -263,7 +236,6 @@
  .app-demo{display:block;--model-center:50% 58%;padding:18px 18px 30px}
  .app-intro{display:flex;align-items:center;justify-content:space-between;gap:12px}
  .app-intro h3{margin:0;white-space:nowrap}
- .try-demo{padding:0 16px;gap:6px}
  .app-still{width:min(294px,calc(100% - 10px));max-width:none;margin:24px auto 0;border-radius:21px}
 }
 
@@ -277,22 +249,9 @@
 .diagram-art .overview{padding:30px 8% 94px}
 .diagram-art .hc{top:calc(50% - 32px);width:min(91cqw,calc((100cqh - 116px)*var(--r)));pointer-events:none}
 .how .steps{
- display:flex;align-items:center;gap:3px;list-style:none;padding:4px;margin:0;
- position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;
- max-width:calc(100% - 16px);border:1px solid #26174011;background:#fffffff5;
- box-shadow:0 3px 14px #21184812;border-radius:32px
+ position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px)
 }
-.how .steps button,.how .step-reset{
- display:grid;place-items:center;width:44px;height:44px;cursor:pointer;
- padding:0;border:0;border-radius:50%;color:var(--ink);background:transparent;
- font:600 16px/1 var(--sans);font-variant-numeric:tabular-nums;touch-action:manipulation
-}
-.how .step-reset{
- position:absolute;right:14px;top:14px;background:white;border:1px solid var(--control-border);
- box-shadow:0 2px 10px #2118480b
-}
-.how .steps button.preview{color:white;background:var(--blue)}
-@media(hover:hover){.how .step-reset:hover{background:var(--blue);color:white}}
+.how .step-reset{position:absolute;right:14px;top:14px}
 /* Leave room for the centered step controls when both metrics are overlaid. */
 @media(min-width:941px) and (max-width:1100px){
  .how[data-step="fixture"] .results{gap:10px;padding:12px;max-width:calc(50% - 165px)}
@@ -314,7 +273,7 @@
  .diagram-art .overview{padding:6% 6% 74px}
  .diagram-art .hc{top:calc(50% - 30px);width:min(93cqw,calc((100cqh - 86px)*var(--r)))}
  .how .step-reset{right:10px;top:10px}
- .how .steps{bottom:11px;gap:2px}
+ .how .steps{bottom:11px}
  /* The label doesn't fit beside five steps on a phone, so it sits under the picture. */
  .how .steps::before{content:none}
  .how:not(.show-step) .step-caption:before{content:"Tap a number to see how it works."}
