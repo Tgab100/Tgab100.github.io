@@ -20,7 +20,7 @@ h2,h3{font-weight:600}
 /* The lights */
 #syringe-pumps,[data-p=pump]{--soft:#ff9558;--tint:#d9480f}
 #assembly-fixture,[data-p=fixture]{--soft:#7fd0ff;--tint:#1a7fd6}
-#smart-planter,[data-p=planter]{--soft:#c6e85a;--tint:#6c9c18}
+#smart-planter,[data-p=planter]{--soft:#c6e85a;--tint:#4c7a0b}
 #drones,[data-p=drones]{--soft:#b9a4ff;--tint:#6a45ee}
 #other-projects{--soft:#ffa6cf;--tint:#c93a86}
 .ib,.orbit,.product .view,.actor-stage,.stage-flight,.rail .im:not(.ph),.other .im,.app-demo{
@@ -82,7 +82,7 @@ h2,h3{font-weight:600}
 /* Pink opens. The same circle on a project, a job and the address. */
 .ib .pm,.ib[aria-expanded=false] .pm{border:0}
 .ib[aria-expanded=false] .pm{grid-area:4/2;align-self:end;width:auto;height:60px;margin-top:26px;border-radius:99px;background:#fff;color:var(--dark);padding:0 66px 0 26px;display:grid;place-items:center;font-style:normal}
-.ib .pm b{font:600 19px/1 var(--sans);letter-spacing:-.02em}
+.ib .pm b{color:var(--dark);font:600 19px/1 var(--sans);letter-spacing:-.02em}
 .acc .ib[aria-expanded=false] .pm::after{
  left:auto;right:6px;top:6px;width:48px;height:48px;margin:0;border:0;border-radius:50%;transform:none;
  background:var(--pink) center/24px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
@@ -201,7 +201,7 @@ h2,h3{font-weight:600}
 .orbit:is(.ready,.landed):not(.interacted) .drag-hint{opacity:1}
 .dock-status:not(:empty){color:var(--dark)}
 /* Part names */
-.part-layer span{color:#fff;text-shadow:0 0 6px #0b0a10b3,0 0 2px #0b0a1099;font-size:17px;letter-spacing:-.01em}
+.part-layer span{color:#fff;text-shadow:0 0 6px #0b0a10b3,0 0 2px #0b0a1099;font-size:17px;letter-spacing:-.01em;background:#0b0a1059;box-shadow:0 0 0 4px #0b0a1059;border-radius:4px}
 .part-layer path{stroke:#fff;stroke-opacity:.95;stroke-width:1.25}
 .part-layer .edge{stroke:#0b0a10;stroke-width:3.5;stroke-opacity:.4}
 .part-layer circle{fill:#fff;stroke:#0b0a10;stroke-width:1.25;r:3.5px}
@@ -236,7 +236,7 @@ h2,h3{font-weight:600}
 .rail{gap:16px}
 .rail .im{border-radius:var(--inner-radius)}
 .rail figcaption{font-size:17px;color:var(--mut);margin-top:12px}
-.app-demo{border-radius:28px;height:420px;padding-inline:clamp(28px,5vw,96px)}
+.app-demo{border-radius:28px;height:420px;--model-center:76% 55%;padding-inline:clamp(28px,5vw,96px)}
 .app-intro h3{font-size:var(--head);line-height:.95}
 .app-still{border-color:#0b0a10;background:#0b0a10;box-shadow:0 30px 60px #0b0a1066}
 .lb-x p{font-size:17px}
@@ -282,8 +282,8 @@ h2,h3{font-weight:600}
  .ib[data-p=fixture]{--t:4%;--r:4%;--b:38%;--l:4%}
  .ib[data-p=planter]{--t:7%;--r:6%;--b:40%;--l:6%}
  .ib[data-p=drones]{--t:2%;--r:-4%;--b:40%;--l:-4%}
- #work .it[data-p=drones]>.ih .ib[aria-expanded=false],#work .it.slot[data-p=drones] .ib{height:560px;--b:40%}
- .picker{left:20px;right:20px;top:auto;bottom:112px;grid-template-columns:repeat(3,1fr);gap:0 12px;padding:14px 0 0}
+ #work .it[data-p=drones]>.ih .ib[aria-expanded=false],#work .it.slot[data-p=drones] .ib{height:590px;--b:42%}
+ .picker{left:20px;right:20px;top:auto;bottom:138px;grid-template-columns:repeat(3,1fr);gap:0 12px;padding:14px 0 0}
  .picker::before,.picker::after{height:5px}
  .picker::before{width:100%}
  .picker::after{width:calc((100% - 24px)/3);transform:translateX(calc(var(--at,2)*(100% + 12px)))}
@@ -322,9 +322,16 @@ h2,h3{font-weight:600}
  .part-layer circle{r:3px}
  .brief p{font-size:21px}
  .how .view{border-radius:20px}
- .app-demo{border-radius:20px;height:480px;padding:22px 20px 0}
+ .app-demo{border-radius:20px;height:480px;--model-center:50% 78%;padding:22px 20px 0}
  .app-intro h3{font-size:32px}
  .orbit-controls .orbit-tools::after{background:#0b0a1026}
+}
+
+@media(max-width:360px){
+ .picker small{white-space:normal}
+ .picker button{align-self:start}
+ .ib[data-p=drones][aria-expanded=false] .pm{padding:0 54px 0 0;width:54px}
+ .ib[data-p=drones][aria-expanded=false] .pm b{display:none}
 }
 
 /* Scrolling: the product passes a little faster than its light, big words a little slower. The scroll is the only clock. */

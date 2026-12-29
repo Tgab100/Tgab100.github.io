@@ -54,6 +54,23 @@ function cameraTrack(path,parts,homePitch){
   return track;
 }
 
+// Where each name's line touches its part, in the assembled model's millimeters: a spot that can be seen
+// at the starting tilt with a clear way out to the side. A part without one here uses its own middle.
+const SPOTS={
+  falcon:{'Lid':[-25.9,55.9,54.1],'6S battery':[-30.6,34.1,40.7],'Power connector':[-7.1,6.6,120],'Propeller':[185.9,17.9,-58.8],
+    'Motor':[147.9,10.7,-40.7],'Camera':[-11.8,23.5,-98.5],'Bottom housing':[-35.3,-7.1,-16.5],'Left housing':[-35.8,29.4,25.9]},
+  skyhopper:{'Top shell':[-25.9,36.5,2.4],'Propeller':[157.6,33.1,-63.5],'Motor':[147.9,24.8,-68.9],'Rear arm':[-77.4,8.6,77.4],'Camera':[-11.8,25.9,-93.8]},
+  'five-inch':{'Top plate':[16.5,32.6,-25.9],'Propeller':[101.2,29.5,-101.2],'Motor':[-101.2,18.6,72.9],'Flight controller':[2.4,17.2,-2.4],
+    'Baseplate':[30.6,2.4,-21.2],'Camera':[11.8,22.3,91.8]},
+  'smart-pot':{'Pump':[-76,31.8,25],'Drain plate':[-7.1,-7.7,-16.5],'Carrier pot':[-82.4,129.4,-49.4]},
+};
+// On a phone the names stand above and below, so some parts have a clearer way out at another spot.
+// A fourth number of -1 keeps that name above the model.
+const SPOTS_ROWS={
+  falcon:{'6S battery':[-2.4,38.8,-25.2],'Left housing':[-35.8,10.6,115.3]},
+  skyhopper:{'Propeller':[181.2,33.1,-58.8,-1],'Top shell':[-25.9,27.1,44.7]},
+  'five-inch':{'Camera':[11.8,22.3,91.8,-1],'Baseplate':[16.5,7.1,-2.4]},
+};
 // Part names stand around the model, each joined to its part by a thin line, the way a drawing calls
 // out parts. Beside it in two columns, or above and below it in two rows when the model fills the width.
 // Names never overlap each other, and at the starting tilt they stay off the model all the way round.
@@ -77,7 +94,7 @@ function makeCallouts(root,engine,labels,area){
     for(const path of [edge,line])path.setAttribute('pathLength',1);
     dot.setAttribute('r',2.5);
     const part=byName.get(row.part);
-    return {part,anchor:row.anchor||part.center,text,group,lines:[edge,line],dot,side:0,y:null,movedAt:0};
+    return {part,anchor:SPOTS[root.dataset.model]?.[row.text]||row.anchor||part.center,rowAnchor:SPOTS_ROWS[root.dataset.model]?.[row.text],text,group,lines:[edge,line],dot,side:0,y:null,movedAt:0};
   });
   layer.hidden=true;
   root.append(layer);
@@ -116,10 +133,10 @@ function makeCallouts(root,engine,labels,area){
     if(measured!==key){measured=key;layer.classList.toggle('narrow',w<700&&!rows);sizes=names.map(n=>[n.text.offsetWidth,n.text.offsetHeight]);fresh=true}
     const on=names.filter((n,i)=>([n.width,n.height]=sizes[i])[0]>0);
     if(!on.length)return;
-    for(const n of on)[n.ax,n.ay]=engine.project(n.part,n.anchor);
+    for(const n of on)[n.ax,n.ay]=engine.project(n.part,rows&&n.rowAnchor||n.anchor);
     // The nearer side, keeping it until the part has clearly crossed the middle, and never everything
     // on one side, or more in a row than fits.
-    const lean=n=>(rows?n.ay-(first+end)/2:n.ax-w/2)+(fresh?0:n.side*(rows?14:26));
+    const lean=n=>rows&&n.rowAnchor?.[3]?n.rowAnchor[3]*h:(rows?n.ay-(first+end)/2:n.ax-w/2)+(fresh?0:n.side*(rows?14:26));
     const across=[...on].sort((a,b)=>lean(a)-lean(b)),count=on.length,own=across.filter(n=>lean(n)<0).length;
     const full=list=>list.reduce((sum,n)=>sum+n.width+16,-16)>hi-lo;
     const fits=k=>rows?!full(across.slice(0,k))&&!full(across.slice(k)):k>=Math.floor(count*.35)&&k<=Math.ceil(count*.65);

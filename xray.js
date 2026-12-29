@@ -70,7 +70,7 @@ for(const root of document.querySelectorAll('.xray')){
   root.addEventListener('pointermove',e=>{held=true;place(e);wake()});
   root.addEventListener('pointerdown',e=>{held=true;place(e);wake()});
   for(const n of ['pointerleave','pointercancel','pointerup'])root.addEventListener(n,e=>{if(n!=='pointerup'||e.pointerType!=='mouse'){held=false;wake()}});
-  addEventListener('scroll',()=>{const r=root.getBoundingClientRect();away=-.6*Math.min(0,(r.top-root.dataset.top)/innerHeight);wake()},{passive:true});
+  addEventListener('scroll',()=>{if(!solid)return;const r=root.getBoundingClientRect();away=-.6*Math.min(0,(r.top-root.dataset.top)/innerHeight);wake()},{passive:true});
   Promise.all([load(root.dataset.solid),load(root.dataset.clear)]).then(([a,b])=>{
     solid=a;clear=b;root.dataset.top=root.getBoundingClientRect().top+scrollY;fit();
     const s=route(0);
