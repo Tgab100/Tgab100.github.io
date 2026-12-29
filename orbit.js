@@ -54,62 +54,106 @@ function cameraTrack(path,parts,homePitch){
   return track;
 }
 
-// Each label has a fixed 3D offset from its attachment point in millimeters.
-// The optional anchor selects a specific point instead of the part center.
-function makeCallouts(root,engine,labels){
+// Part names stand in two columns beside the model, each joined to its part by a thin line, the way a
+// drawing calls out parts. Names never overlap, whichever way the model is turned.
+// area() gives the space they may use: {top,bottom,reach}, reach being how far the model extends from the middle.
+function makeCallouts(root,engine,labels,area){
   const layer=document.createElement('div');
-  layer.className='part-layer';
+  layer.className='part-layer off';
   const ns='http://www.w3.org/2000/svg';
+  const make=(tag,parent)=>{const el=document.createElementNS(ns,tag);parent.append(el);return el};
   const svg=document.createElementNS(ns,'svg');
   svg.setAttribute('aria-hidden','true');
   layer.append(svg);
   // On a phone only these names fit. Full screen shows them all.
   const main=root.dataset.names?.split(', ')||labels.map(row=>row.text);
   const byName=new Map(engine.parts.map(p=>[p.n,p]));
-  const annotations=labels.map(row=>{
-    const text=document.createElement('span');
-    text.textContent=row.text;
-    text.className=main.includes(row.text)?'':'extra';
+  const names=labels.map(row=>{
+    const kind=main.includes(row.text)?'':'extra',text=document.createElement('span'),group=make('g',svg);
+    text.textContent=row.text;text.className=kind;group.setAttribute('class',kind);
     layer.append(text);
-    const line=document.createElementNS(ns,'path');
-    line.setAttribute('class',text.className);
-    svg.append(line);
-    const part=byName.get(row.part),anchor=row.anchor||part.center;
-    return {part,anchor,point:anchor.map((v,k)=>v+row.offset[k]),text,line};
+    const edge=make('path',group),line=make('path',group),dot=make('circle',group);
+    edge.setAttribute('class','edge');
+    for(const path of [edge,line])path.setAttribute('pathLength',1);
+    dot.setAttribute('r',2.5);
+    const part=byName.get(row.part);
+    return {part,anchor:row.anchor||part.center,text,group,lines:[edge,line],dot,side:0,y:null,movedAt:0};
   });
-  layer.className+=' off';
   layer.hidden=true;
   root.append(layer);
-  let hiddenAt=0;
+  const GAP=24,AWAY=130;
+  let hiddenAt=0,last=0,fresh=true,sizes=null,measured='';
+  // The nearest places to where the names want to be that leave a full line between them.
+  function spread(list,top,bottom){
+    const groups=[];
+    list.forEach((n,i)=>{
+      groups.push({sum:n.ay-i*GAP,count:1});
+      while(groups.length>1&&groups.at(-2).sum/groups.at(-2).count>groups.at(-1).sum/groups.at(-1).count){
+        const g=groups.pop();groups.at(-1).sum+=g.sum;groups.at(-1).count+=g.count;
+      }
+    });
+    const lowest=bottom-(list.length-1)*GAP;let i=0;
+    for(const g of groups)for(let k=0;k<g.count;k++,i++)
+      list[i].want=Math.max(top,Math.min(lowest,g.sum/g.count))+i*GAP;
+  }
   return function(show){
-    if(show){layer.hidden=false;layer.classList.remove('off');hiddenAt=0}
-    else{
-      // Keep the labels on their parts while they fade.
+    const now=performance.now();
+    if(show){
+      if(layer.hidden){layer.hidden=false;fresh=true;layer.offsetWidth}
+      hiddenAt=0;
+    }else{
+      // Keep the names on their parts while they fade.
       if(layer.hidden)return;
-      hiddenAt||=performance.now();
+      hiddenAt||=now;
       layer.classList.add('off');
-      if(performance.now()-hiddenAt>Motion.fast){layer.hidden=true;return}
+      if(now-hiddenAt>Motion.fast){layer.hidden=true;return}
     }
-    const [w,h]=engine.size;
-    // Measure before writing transforms so a render only needs one layout pass.
-    const widths=annotations.map(a=>a.text.offsetWidth);
-    // Project both ends through the same camera and part position. The text
-    // stays upright, centered at the projected point, with no screen-space layout.
-    for(const [i,{part,anchor,point,text,line}] of annotations.entries()){
-      const [ax,ay]=engine.project(part,anchor);
-      let [x,y]=engine.project(part,point);
-      // Keep the whole name on screen; its line follows.
-      const edgeGap=widths[i]/2+8;
-      if(x>-widths[i]&&x<w+widths[i])x=Math.max(edgeGap,Math.min(w-edgeGap,x));
-      const visible=x>=0&&x<=w&&y>=0&&y<=h&&ax>=0&&ax<=w&&ay>=0&&ay<=h;
-      text.style.visibility=line.style.visibility=visible?'':'hidden';
-      if(!visible)continue;
-      text.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)';
-      // Trim the leader at the edge of the lettering, never through the name.
-      const dx=ax-x,dy=ay-y;
-      const edge=1/Math.max(1,Math.abs(dx)/(widths[i]/2+4),Math.abs(dy)/12);
-      line.setAttribute('d','M'+(x+dx*edge)+' '+(y+dy*edge)+' L'+ax+' '+ay);
+    const [w,h]=engine.size,{top,bottom,reach}=area(w,h);
+    // Measuring text is slow, so only when the stage changes.
+    const key=w+' '+h+root.classList.contains('expanded');
+    if(measured!==key){measured=key;sizes=names.map(n=>n.text.offsetWidth);fresh=true}
+    const on=names.filter((n,i)=>(n.width=sizes[i])>0);
+    if(!on.length)return;
+    for(const n of on)[n.ax,n.ay]=engine.project(n.part,n.anchor);
+    // Left or right by where the part is, keeping its side until the part has clearly crossed the
+    // middle, and never everything on one side.
+    const lean=n=>n.ax-w/2+(fresh?0:n.side*26);
+    const across=[...on].sort((a,b)=>lean(a)-lean(b)),count=on.length;
+    const left=Math.max(Math.floor(count*.35),Math.min(Math.ceil(count*.65),across.filter(n=>lean(n)<0).length));
+    const wide=Math.max(...on.map(n=>n.width)),edge=Math.max(12,w/2-reach-wide-20);
+    const ease=fresh?1:1-Math.exp(-Math.min(50,now-last)/70);
+    last=now;
+    let moving=false,order=0;
+    for(const side of [-1,1]){
+      const list=side<0?across.slice(0,left):across.slice(left);
+      // Neighbors only trade places once one is clearly past the other.
+      list.sort((a,b)=>a.ay-b.ay+(!fresh&&a.side===side&&b.side===side?Math.sign((a.want??0)-(b.want??0))*9:0));
+      const before=list.map(n=>n.want);
+      spread(list,top,bottom);
+      list.forEach((n,i)=>{
+        const crossed=n.side!==side||list.some((m,k)=>k!==i&&m.side===side&&(before[k]-before[i])*(k-i)<0);
+        if(fresh){n.side=side;n.y=n.want;n.movedAt=0;n.shown=side}
+        // A name that changes sides or trades places goes and comes back. It never slides over another.
+        else if(crossed&&!n.movedAt)n.movedAt=now;
+        n.side=side;
+        if(n.movedAt&&now-n.movedAt>AWAY){n.movedAt=0;n.y=n.want;n.shown=side}
+        const away=!!n.movedAt;
+        if(!away)n.y+=(n.want-n.y)*ease;
+        if(away||Math.abs(n.want-n.y)>.2)moving=true;
+        n.text.classList.toggle('away',away);n.group.classList.toggle('away',away);
+        if(fresh){n.text.style.setProperty('--i',order);n.group.style.setProperty('--i',order++)}
+        const x=n.shown<0?edge:w-edge-n.width,y=n.y,tip=n.shown<0?x+n.width+6:x-6;
+        n.text.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translateY(-50%)';
+        // A short level piece beside the name, then straight to the part.
+        const level=tip-n.shown*Math.min(12,Math.max(0,(tip-n.ax)*n.shown));
+        const d='M'+n.ax.toFixed(1)+' '+n.ay.toFixed(1)+' L'+level.toFixed(1)+' '+y.toFixed(1)+' L'+tip.toFixed(1)+' '+y.toFixed(1);
+        for(const path of n.lines)path.setAttribute('d',d);
+        n.dot.setAttribute('cx',n.ax.toFixed(1));n.dot.setAttribute('cy',n.ay.toFixed(1));
+      });
     }
+    fresh=false;
+    if(show&&layer.classList.contains('off')){layer.offsetWidth;layer.classList.remove('off')}
+    if(moving||hiddenAt)engine.request();
   };
 }
 
@@ -181,11 +225,15 @@ function setup(root) {
     panY=clamp(y,-.44,.44);
   }
 
+  // The model turns a little as it comes apart, so the eye reads the depth between the parts,
+  // and turns back as it goes together. It is added to the person's own angle, never mixed into it.
+  const SWING=26;
+  const facing=()=>yaw/radians+SWING*(engine?.amount||0);
   function request(){
     if(visible && engine && !frame) frame=requestAnimationFrame(()=>{
       frame=0;
       if(!engine)return;
-      engine.st.az=yaw/radians;engine.st.el=pitch/radians;
+      engine.st.az=facing();engine.st.el=pitch/radians;
       engine.request();
     });
   }
@@ -238,13 +286,15 @@ function setup(root) {
     const nearHome=Math.max(0,1-progress);
     const blend=nearHome*nearHome*(3-2*nearHome);
     const focus=blend*Math.max(0,Math.cos(yaw-start[0]*radians)*Math.cos(pitch-start[1]*radians))**8;
-    const scale=.5*zoom*(1+(fit-1)*blend)*Math.min(w/halfWidth,h*view/halfHeight);
+    const scale=.5*zoom*(1+(fit-1)*blend)*Math.min(w/halfWidth,h*view/halfHeight)*(w<700?1-.09*(1-blend):1);
     return {center:[x,y,z],scale,x:panX*w-photoX*scale*focus,
       y:-((top-bottom)/(2*h)+panY)*h-photoY*scale*focus};
   }
   function drawn(){
-    // Part labels show whenever the model is fully open.
-    callouts(engine.amount===1);
+    // Names arrive as the parts come to rest, and leave before they set off again.
+    callouts(target===1&&engine.amount>.93);
+    const az=facing();
+    if(Math.abs(engine.st.az-az)>1e-4){engine.st.az=az;engine.request()}
     root.classList.toggle('exploding',engine.amount>0);
     root.classList.toggle('zoomed',zoom>1.01);
     root.classList.toggle('panned',!!(panX||panY));
@@ -263,7 +313,12 @@ function setup(root) {
     const {model:data,buffer}=model;
     // Four assemblies share this page, so each keeps a modest drawing buffer.
     engine=Model3D.createEngine(canvas,data,buffer,()=>{},()=>{},options);
-    callouts=makeCallouts(root,engine,data.labels);
+    callouts=makeCallouts(root,engine,data.labels,(w,h)=>{
+      const {top,bottom}=room(w,h),end=track.at(-1);
+      // Over the buttons at the top of a wide stage, clear of the dock at the bottom of a phone's.
+      return {top:controls.offsetHeight?22:72,bottom:h-bottom-(controls.offsetHeight?2:0),
+        reach:end[3]*.5*zoom*Math.min(w/end[3],h*room(w,h).view/end[4])*(w<700?.91:1)};
+    });
     // First paint, Reset and the generated fallback use the same camera.
     engine.st.az=yaw/radians;engine.st.el=pitch/radians;
     applyGlass();
