@@ -21,14 +21,16 @@ h2,h3{font-weight:600}
 #syringe-pumps,[data-p=pump]{--soft:#ff9558;--tint:#d9480f}
 #assembly-fixture,[data-p=fixture]{--soft:#7fd0ff;--tint:#1a7fd6}
 #smart-planter,[data-p=planter]{--soft:#c6e85a;--tint:#4c7a0b}
-#drones,[data-p=drones]{--soft:#b9a4ff;--tint:#6a45ee}
+#drones,[data-p=drones]{--soft:#e3dbff;--tint:#7552f2;--reach:56%}
 #other-projects{--soft:#ffa6cf;--tint:#c93a86}
 .ib,.orbit,.product .view,.actor-stage,.stage-flight,.rail .im:not(.ph),.other .im,.app-demo{
- background:radial-gradient(71% 74% at var(--model-center,50% 45%),var(--soft) 0,var(--tint) 44%,color-mix(in srgb,var(--tint) 34%,var(--night)) 82%,var(--night) 125%) border-box
+ background:radial-gradient(71% 74% at var(--model-center,50% 45%),var(--soft) 0,var(--tint) var(--reach,44%),color-mix(in srgb,var(--tint) 34%,var(--night)) calc(var(--reach,44%) + 38%),var(--night) 125%) border-box
 }
 
 /* Menu: one floating dark pill, always on top */
-.nav{position:fixed;inset:12px var(--pad) auto;z-index:20;width:auto;background:#0b0a10f0;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;border:0}
+.nav{position:fixed;inset:12px var(--pad) auto;z-index:20;width:auto;background:#211f2c;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:99px;border:0}
+/* Past the first screen the page fades out before it reaches the menu, so no line of text is cut by its edge */
+.nav::before{content:"";position:absolute;z-index:-1;inset:-12px calc(-1*var(--pad)) -34px;background:linear-gradient(var(--bg) 62%,#0b0a1000);opacity:0;pointer-events:none}
 .nav .w{height:60px;max-width:none;padding:0 6px 0 20px}
 .nav .brand{min-width:44px;min-height:44px}
 .nav .brand::before{width:40px;height:40px;filter:brightness(0) invert(1)}
@@ -90,16 +92,16 @@ h2,h3{font-weight:600}
 .ib[aria-expanded=true] .pm b{display:none}
 
 /* The drones card: three names, one lit */
-.picker{position:absolute;z-index:3;left:var(--pad);top:calc(var(--pad) + 6px);display:grid;gap:clamp(20px,2.2vw,34px);padding-left:30px}
+.picker{position:absolute;z-index:3;left:var(--pad);top:calc(var(--pad) + 6px);display:grid;--step:clamp(14px,1.4vw,24px);gap:var(--step);padding-left:26px}
 .picker::before,.picker::after{content:"";position:absolute;left:0;top:0;width:6px;border-radius:9px}
-.picker::before{height:100%;background:#ffffff40}
-.picker::after{height:calc((100% + clamp(20px,2.2vw,34px))/3 - clamp(20px,2.2vw,34px));background:var(--pink);
- transform:translateY(calc(var(--at,2)*(100% + clamp(20px,2.2vw,34px))));transition:transform .44s cubic-bezier(.32,.72,0,1)}
-.picker button{display:block;min-height:48px;padding:0;border:0;background:none;color:#fff;text-align:left;font-family:var(--sans);cursor:pointer;touch-action:manipulation;transition:opacity .15s}
-.picker b{display:block;font-size:clamp(30px,3.4vw,54px);font-weight:600;letter-spacing:-.05em;line-height:1}
-.picker small{display:block;margin-top:6px;font-size:17px;font-weight:500;letter-spacing:-.015em}
-.picker button[aria-pressed=false]{opacity:.72}
-@media(hover:hover){.picker button:hover{opacity:1}}
+.picker::before{height:100%;background:#ffffff59}
+.picker::after{height:calc((100% + var(--step))/3 - var(--step));background:var(--pink);transform:translateY(calc(var(--at,2)*(100% + var(--step))));transition:transform .44s cubic-bezier(.32,.72,0,1)}
+.picker button{display:grid;grid-template-columns:clamp(120px,12vw,190px) auto;column-gap:18px;align-items:center;align-content:center;min-height:48px;padding:0;border:0;background:none;color:#fff;text-align:left;font-family:var(--sans);cursor:pointer;touch-action:manipulation}
+.picker img{grid-row:1/3;width:100%;height:clamp(76px,7.4vw,118px);object-fit:contain;pointer-events:none;background:radial-gradient(closest-side,#e3dbffd9,#a78bff80 55%,#7a58f500)}
+.picker b{align-self:end;font-size:clamp(28px,2.7vw,44px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.picker small{align-self:start;margin-top:6px;font-size:18px;font-weight:500;letter-spacing:-.015em;white-space:nowrap}
+.picker i{font-style:normal}.picker i+i{margin-left:10px}
+@media(hover:hover){.picker button:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}}
 .words .picker{pointer-events:none}
 .sheet>.picker{display:none}
 
@@ -156,7 +158,7 @@ h2,h3{font-weight:600}
 .contact{border:0;background:none;overflow:clip;padding-bottom:clamp(28px,3vw,48px)}
 .contact .w{padding-block:clamp(36px,4.4vw,72px) 0}
 .reel{overflow:clip}
-.reel p{margin:0 0 0 -.45em;width:max-content;font-size:clamp(96px,17vw,264px);font-weight:600;letter-spacing:-.065em;line-height:1.05;color:#fff;white-space:nowrap}
+.reel p{margin:0 var(--pad);width:max-content;font-size:clamp(48px,14.2vw,220px);font-weight:600;letter-spacing:-.065em;line-height:1.05;color:#fff;white-space:nowrap}
 .reel i{font-style:normal;color:var(--yellow);font-size:.86em}
 .contact .btns{margin:0;gap:12px}
 .contact .btn{height:84px;border-radius:99px;font-size:21px;padding:0 34px;letter-spacing:-.025em}
@@ -167,8 +169,10 @@ h2,h3{font-weight:600}
 
 /* Opened project */
 .it.sheet{background:var(--bg);padding:0 var(--pad) 0;z-index:40}
-.it.sheet>.ih{margin-inline:calc(-1*var(--pad));z-index:7}
+.it.sheet>.ih{margin-inline:calc(-1*var(--pad));z-index:7;padding-bottom:10px}
 .it.sheet:is(:not(.flying),.scrolled)>.ih{background:var(--bg)}
+/* Clear space under the name first, then the page fades out beneath it */
+.it.sheet:is(:not(.flying),.scrolled)>.ih::after{content:"";position:absolute;inset:100% 0 auto;height:28px;background:linear-gradient(var(--bg),#0b0a1000);pointer-events:none}
 .it.sheet .ib[aria-expanded=true]{padding:14px var(--pad);min-height:76px;align-items:center;color:#fff}
 .it.sheet .ib[aria-expanded=true] em{display:none}
 .it.sheet .ib[aria-expanded=true] span{grid-area:1/1/3;align-self:center;font-size:clamp(25px,3vw,44px);letter-spacing:-.045em;line-height:1}
@@ -282,13 +286,16 @@ h2,h3{font-weight:600}
  .ib[data-p=fixture]{--t:4%;--r:4%;--b:38%;--l:4%}
  .ib[data-p=planter]{--t:7%;--r:6%;--b:40%;--l:6%}
  .ib[data-p=drones]{--t:2%;--r:-4%;--b:40%;--l:-4%}
- #work .it[data-p=drones]>.ih .ib[aria-expanded=false],#work .it.slot[data-p=drones] .ib{height:590px;--b:42%}
- .picker{left:20px;right:20px;top:auto;bottom:138px;grid-template-columns:repeat(3,1fr);gap:0 12px;padding:14px 0 0}
+ #work .it[data-p=drones]>.ih .ib[aria-expanded=false],#work .it.slot[data-p=drones] .ib{height:650px;--b:48%}
+ .picker{left:20px;right:20px;top:auto;bottom:138px;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;padding:16px 0 0}
  .picker::before,.picker::after{height:5px}
  .picker::before{width:100%}
  .picker::after{width:calc((100% - 24px)/3);transform:translateX(calc(var(--at,2)*(100% + 12px)))}
- .picker b{font-size:clamp(20px,5.6vw,23px)}
- .picker small{font-size:15px;margin-top:4px;white-space:nowrap}
+ .picker button{display:block}
+ .picker img{display:block;height:74px;margin-bottom:8px}
+ .picker b{display:block;font-size:clamp(18px,5.4vw,22px)}
+ .picker small{display:block;font-size:15px;margin-top:5px}
+ .picker i+i{margin-left:5px}
  .other{grid-template-columns:1fr 1fr;gap:0 12px}
  .other strong{font-size:17px}
  .about{grid-template-columns:1fr;gap:32px}
@@ -328,8 +335,8 @@ h2,h3{font-weight:600}
 }
 
 @media(max-width:360px){
- .picker small{white-space:normal}
- .picker button{align-self:start}
+ .contact .btn.main{font-size:16px;padding-left:18px}.go{width:48px;height:48px;flex:none}
+ .picker i{display:block}.picker i+i{margin:0}
  .ib[data-p=drones][aria-expanded=false] .pm{padding:0 54px 0 0;width:54px}
  .ib[data-p=drones][aria-expanded=false] .pm b{display:none}
 }
@@ -339,10 +346,10 @@ h2,h3{font-weight:600}
 @media(prefers-reduced-motion:no-preference){
  .ib[aria-expanded=false] .th{animation:pass linear both;animation-timeline:view()}
  @keyframes pass{from{translate:0 34px}to{translate:0 -34px}}
+ .nav::before{animation:veil linear both;animation-timeline:scroll(root);animation-range:70vh 95vh}
+ @keyframes veil{to{opacity:1}}
  .hero .xray{animation:leave linear both;animation-timeline:scroll(root);animation-range:0 100vh}
  @keyframes leave{to{translate:0 -70px}}
- .reel p{animation:reel linear both;animation-timeline:view()}
- @keyframes reel{from{translate:0 0}to{translate:-34% 0}}
  .quote{view-timeline:--quote}
  .quote i{animation:light linear both;animation-timeline:--quote;animation-range:entry calc(40% + var(--n)*2.6%) entry calc(75% + var(--n)*4%)}
  @keyframes light{from{opacity:.42}to{opacity:1}}

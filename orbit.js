@@ -102,7 +102,7 @@ function makeCallouts(root,engine,labels,area){
   let hiddenAt=0,last=0,fresh=true,sizes=null,measured='';
   // The nearest places to where the names want to be that leave a clear gap between them.
   function spread(list,rows,lo,hi){
-    const size=n=>rows?n.width+16:n.height+5,groups=[];
+    const size=n=>rows?n.width+16:n.height+(layer.classList.contains('narrow')?11:18),groups=[];
     let along=0;
     const at=list.map((n,i)=>along+=i?(size(list[i-1])+size(n))/2:0);
     list.forEach((n,i)=>{
