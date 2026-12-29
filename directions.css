@@ -1,6 +1,7 @@
 /* Opening a project: see directions.js */
 .actor{position:fixed;left:0;top:0;pointer-events:none;transform-origin:0 0;max-width:none}
-.actor{z-index:1}
+.actor{z-index:42}
+.slot .th{visibility:hidden}
 .actor img,.held img{position:absolute;inset:0;width:100%;height:100%;max-width:none;transition:none;visibility:visible!important}
 .actor-stage{position:fixed;z-index:1;overflow:hidden;pointer-events:none;border-radius:var(--panel-radius);
  background:radial-gradient(71% 74% at var(--model-center,50% 45%),#fff 2%,var(--soft) 58%,var(--tint) 118%)}

@@ -219,7 +219,8 @@ function travel(open){
   go(add('dim'),{opacity:0},{opacity:.32},{easing:'linear'});
   const bg=add('actor-stage',item),text=start?start.words:words(button);
   bg.append(text);fade(text,1,0,0,.24);
-  const pic=actor(thumb,item);extras.push(pic.el);
+  // Outside the page, so the page's growing edge never cuts it, and the list keeps no second copy.
+  const pic=actor(thumb,document.body);extras.push(pic.el);
   const a=start?start.product:product(thumb);
   const at=target.box||target.rest,b=at?at():{x:stage.x+stage.w/2-a.w/2,y:stage.y+stage.h/2-a.h/2,w:a.w,h:a.h};
   if(at)b.y+=shift;
@@ -235,7 +236,6 @@ function travel(open){
   flight.push(drive(bg,ms,at=>{
     const t=open?at:1-at,q=mix(card,stage,t),c=mix(card,full,t);
     for(const [k,name] of [['x','left'],['y','top'],['w','width'],['h','height']])bg.style[name]=q[k]+'px';
-    bg.style.setProperty('--at',t*100+'%');
     bg.style.setProperty('--model-center',glow[0]+(50-glow[0])*t+'% '+(glow[1]+(45-glow[1])*t)+'%');
     item.style.clipPath='inset('+c.y+'px '+(innerWidth-c.x-c.w)+'px '+(innerHeight-c.y-c.h)+'px '+c.x+'px round '+round*(1-t)+'px)';
     fly(t);

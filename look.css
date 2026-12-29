@@ -156,9 +156,11 @@ body{font-weight:500;letter-spacing:-.012em;line-height:1.4;color:var(--ink)}
 .it.sheet>.ih>.ib span{font-size:clamp(30px,calc(3.9*var(--u)),56px);font-weight:500;letter-spacing:-.045em;line-height:1}
 .it.sheet>.ih>.ib em{font-size:var(--caption-size);color:var(--mut)}
 .it.sheet>.ih>.ib .pm{width:52px!important;height:52px!important;border:1.5px solid var(--ink)!important}
-:is(.orbit,.product .view,.how .view,.rail .im,.rail .im.lt){background:var(--stage);border:0}
-.actor-stage{background:color-mix(in srgb,var(--soft) var(--at,0%),var(--tint))}
-.stage-flight{background:var(--soft)}
+/* The block itself becomes the main stage, so its color never changes on the way. Smaller pictures stay grey. */
+:is(.orbit,.product .view),.actor-stage,.stage-flight{background:var(--tint);border:0}
+:is(.how .view,.rail .im,.rail .im.lt){background:var(--stage);border:0}
+.part-layer span{text-shadow:none}.part-layer path{stroke:var(--ink);stroke-opacity:.85}.part-layer .edge{stroke:var(--tint);stroke-opacity:.8}.part-layer circle{fill:var(--ink);stroke:white}
+.orbit.ready:not(.interacted) .drag-hint,.orbit .drag-hint{color:var(--ink)}
 .product .view{height:clamp(340px,54svh,560px)}
 .product .view img{padding:36px 8%}
 :is(.render-stage,.product) .results{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0;background:none;box-shadow:none;border:0;border-radius:0;padding:0;margin-top:calc(2.8*var(--u))}
