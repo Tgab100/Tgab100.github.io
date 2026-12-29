@@ -113,7 +113,6 @@
  .ip .choices button{font-size:14px}
  .compare-grid span{font-size:14px}
  .other figcaption{font-size:15px}
- .ib em{gap:7px;letter-spacing:.055em}
 }
 @media(max-width:380px){
  .ip .choices button{font-size:13px}

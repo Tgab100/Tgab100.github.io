@@ -11,7 +11,7 @@
 
 /* Colour answers a pointer. Controls never grow, lift or tilt. */
 :is(.nav a,.nav .brand::before,.all,.btn,.maker,.try-demo,.choices button,.effects button,.steps button,.step-reset,
- .gallery-controls button,.orbit-tools button,.orbit-reset,.jump-top,.pm,.xd summary,.compare-grid strong){
+ .orbit-tools button,.orbit-reset,.jump-top,.pm,.xd summary,.compare-grid strong){
  transition:color var(--fast),background-color var(--fast),border-color var(--fast),opacity var(--fast)
 }
 /* Pictures in cards share one gentle hover. */
@@ -21,7 +21,7 @@
 }
 /* Pressed: the same slight tint everywhere, which is the only feedback a phone gets. */
 :is(.ib,.compare-grid button,.btn,.maker,.try-demo,.all,.nav ul a,.choices button,.effects button,.steps button,.step-reset,
- .gallery-controls button:not([aria-disabled=true]),.orbit-tools button,.jump-top):active{filter:brightness(.93)}
+ .orbit-tools button,.jump-top):active{filter:brightness(.93)}
 
 /* Project cards */
 .pm::before,.pm::after{transition:transform var(--base) var(--glide),background-color var(--fast)}
