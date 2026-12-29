@@ -1,5 +1,5 @@
 /* Fold the cover into a short header while the project is open. */
-.ib[aria-expanded=true]{grid-template-columns:1fr auto;grid-template-rows:auto auto;min-height:0;gap:6px 16px;padding:clamp(17px,2vw,28px) clamp(22px,3vw,46px)}
+.ib[aria-expanded=true]{background:linear-gradient(100deg,var(--tint),var(--soft) 72%);grid-template-columns:1fr auto;grid-template-rows:auto auto;min-height:0;gap:6px 16px;padding:clamp(17px,2vw,28px) clamp(22px,3vw,46px)}
 .ib[aria-expanded=true] .th{display:none}
 .ib[aria-expanded=true] span{font-size:clamp(27px,3vw,42px);max-width:none}
 .ib[aria-expanded=true] .pm{grid-area:1/2/3;align-self:center}
@@ -18,17 +18,21 @@
 .brief a{white-space:nowrap;color:var(--blue);text-underline-offset:.18em}
 .results{display:flex;margin:0;gap:clamp(20px,3.2vw,54px);flex:none}
 .results div{display:flex;flex-direction:column-reverse;gap:4px;border-left:2px solid var(--tint);padding-left:clamp(14px,1.5vw,22px)}
-.results dd{margin:0;font-weight:600;letter-spacing:-.05em;line-height:1.15;font-size:clamp(27px,3vw,44px);color:var(--blue)}
+.results dd{margin:0;font-weight:600;letter-spacing:-.02em;word-spacing:.06em;line-height:1.15;font-size:clamp(27px,3vw,44px);color:var(--blue)}
 .results dt{font-size:15px;color:var(--mut)}
 
 /* Product overview and annotated diagrams share the same frame. */
 .how .bp .pl{border-color:var(--line);background:white}
 .comparison{padding:clamp(20px,3vw,42px);border-radius:var(--panel-radius)}
 .comparison p{margin-top:10px}
-.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.compare-grid button{display:grid;background:white;border:0;border-radius:18px;padding:clamp(18px,2.1vw,30px);color:var(--ink);text-align:left;font:inherit}
-.compare-grid img{width:100%;height:clamp(116px,13vw,202px);object-fit:contain;margin:8px 0}
-.compare-grid strong{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.04em;color:var(--ink);font-weight:600}
+.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.compare-grid button{display:grid;background:white;border:0;border-radius:var(--inner-radius);padding:clamp(18px,2.1vw,30px);color:var(--ink);text-align:left;font:inherit}
+/* The three drones share one scale. Widths follow the motor spacing in the models:
+   the 5-inch picture is 82% and the Skyhopper picture 89% of the Falcon's width. */
+.compare-grid img{width:100%;height:auto;aspect-ratio:1735/1281;object-fit:contain;margin:4px 0 8px}
+.compare-grid [data-build=five-inch] img{padding-inline:8.9%}
+.compare-grid [data-build=skyhopper] img{padding-inline:5.35%}
+.compare-grid strong{font-size:clamp(20px,2.1vw,30px);letter-spacing:var(--track);color:var(--ink);font-weight:600}
 .compare-grid span{color:var(--mut)}
 .compare-grid strong svg{width:.72em;height:.72em;margin-left:.08em}
 .compare-grid strong~span{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
@@ -50,7 +54,6 @@
  .brief{align-items:start;flex-direction:column;gap:18px}
  .brief p{max-width:100%}
  .results{gap:clamp(18px,8vw,70px)}
- .compare-grid{gap:10px}
  .compare-grid button{font-size:15px}
 }
 @media(max-width:700px){
@@ -67,9 +70,8 @@
  .comparison{padding:16px}
  .compare-grid{grid-template-columns:1fr}
  .compare-grid button{grid-template-columns:37% 1fr;column-gap:14px;align-items:center;padding:12px}
- .compare-grid img{grid-row:1/5;margin:0;height:96px}
+ .compare-grid img{grid-row:1/5;margin:0}
  .compare-grid strong~span{padding-top:4px;margin-top:4px}
- .other{column-gap:12px}
  .other strong{font-size:17px}
 }
 
@@ -78,10 +80,11 @@
 .effects button{display:inline-grid;place-items:center;cursor:pointer;background:white;color:var(--ink);font:600 var(--control-size)/1.25 var(--sans);border:1px solid var(--control-border);border-radius:99px;min-width:var(--tap-size);height:var(--tap-size);padding:0 14px}
 @media(hover:hover){.effects button:hover{border-color:var(--blue);color:var(--blue)}}
 .effects button[aria-pressed=true],
-.orbit-surface[aria-pressed=true] ~ .orbit-controls .explode{background:var(--blue);color:white;border-color:var(--blue)}
+.effects .explode{background:var(--blue);color:white;border-color:var(--blue)}
+@media(hover:hover){.effects .explode:hover{background:var(--ink);border-color:var(--ink);color:white}}
 .how .bp .pl{font-weight:600;color:var(--ink)}
 .how .bp .pl{padding:3px 8px}
-.brief .maker{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 20px;background:var(--blue);color:white;text-decoration:none;font:600 var(--caption-size)/1.3 var(--sans);border-radius:99px;flex:none}
+.brief .maker{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--button-size);padding:12px 22px;background:var(--blue);color:white;text-decoration:none;font:600 var(--caption-size)/1.3 var(--sans);border-radius:99px;flex:none}
 @media(hover:hover){.maker:hover{background:var(--ink)}}
 .compare-grid .build-order{color:var(--blue);font:var(--label);letter-spacing:.08em;text-transform:uppercase}
 @media(hover:hover){.compare-grid button:hover strong{color:var(--blue)}}
@@ -90,7 +93,7 @@
 /* Assembly overlays stay in the viewer when it expands. */
 .orbit button[hidden]{display:none}
 .orbit .orbit-surface{touch-action:none}
-:is(.render-stage,.diagram-stage) .results{position:absolute;bottom:18px;left:18px;gap:18px;background:#fffffff5;padding:13px 17px;border-radius:17px;box-shadow:0 2px 12px #201d2610;pointer-events:none}
+:is(.render-stage,.diagram-stage) .results{position:absolute;bottom:18px;left:18px;gap:18px;background:#fffffff5;padding:13px 17px;border-radius:var(--inner-radius);box-shadow:0 2px 12px #201d2610;pointer-events:none}
 :is(.render-stage,.diagram-stage) .results div{border:0;gap:1px;padding:0}
 :is(.render-stage,.diagram-stage) .results div+div{border-left:1px solid var(--line);padding-left:17px}
 :is(.render-stage,.diagram-stage) .results dd{font-size:clamp(22px,1.8vw,28px)}
@@ -142,7 +145,7 @@
  :is(.render-stage,.diagram-stage) .results{position:static;background:none;border-radius:0;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:15px 0;border-bottom:1px solid var(--line)}
  .orbit+.results div,.diagram-stage .results div{padding:0;border:0;text-align:center;gap:2px}
  .orbit+.results div+div,.diagram-stage .results div+div{border-left:1px solid var(--line)}
- .orbit+.results dd,.diagram-stage .results dd{font-size:clamp(21px,5vw,25px);letter-spacing:-.03em}
+ .orbit+.results dd,.diagram-stage .results dd{font-size:clamp(21px,5vw,25px)}
  .orbit+.results dt,.diagram-stage .results dt{font-size:14px;color:var(--mut)}
  .render-stage+.brief{margin-top:16px}
 }
@@ -152,7 +155,7 @@
 .render-stage,.diagram-stage{position:relative}
 /* Model actions and view tools stay anchored when the assembly moves. */
 .orbit-controls{display:contents}
-.orbit-controls :is(.effects,.gesture-help) svg,.dock-guide,.dock-status{display:none}
+.orbit-controls .effects svg,.orbit-controls .gesture-help span,.dock-guide,.dock-status{display:none}
 .orbit .effects,.orbit .orbit-tools{top:max(14px,env(safe-area-inset-top))}
 .orbit .effects{flex-wrap:wrap;max-width:calc(100% - 196px)}
 .orbit-tools .gesture-help{font:600 18px/1 var(--sans)}
@@ -166,7 +169,7 @@
 .orbit.ready:not(.interacted) .drag-hint{opacity:.8}
 .view-guide{
  position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 53px);right:14px;z-index:6;
- color:var(--ink);background:white;border-radius:18px;box-shadow:0 6px 28px #211a4130;
+ color:var(--ink);background:white;border-radius:var(--inner-radius);box-shadow:0 6px 28px #211a4130;
  width:min(344px,calc(100% - 20px));max-height:calc(100% - 86px);overflow:auto;
  padding:17px 19px;line-height:1.4;font-size:15px;overscroll-behavior:contain
 }
@@ -221,12 +224,13 @@
  .orbit .drag-hint{inset:calc(var(--tool-top) + 6px) auto auto 16px;max-width:calc(100% - 130px)}
  .orbit .view-guide{right:var(--dock-right);top:var(--tool-top);max-height:calc(100% - var(--tool-top) - var(--dock-bottom) - 62px)}
  .orbit.stills img{padding:14px 0 calc(58px + var(--dock-bottom))}
- @container viewer (max-width:368px){
+ @container viewer (max-width:340px){
   .orbit-controls .gesture-help{position:absolute;top:var(--tool-top);right:var(--dock-right);box-shadow:var(--tool-shadow)}
   .orbit .view-guide{top:calc(var(--tool-top) + 50px);max-height:calc(100% - var(--tool-top) - var(--dock-bottom) - 112px)}
  }
  @container viewer (max-width:330px){
   .orbit-controls{padding:4px;gap:0}
+  .orbit .view-guide{font-size:13px;padding:12px;width:calc(100% - 24px)}
   .orbit-controls .orbit-tools::after{display:none}
   .orbit .orbit-controls .explode{min-width:90px;margin-left:2px}
  }
@@ -240,14 +244,14 @@
 
 .app-demo{
  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;
- padding:33px clamp(34px,7vw,106px);
- background:radial-gradient(circle at 82% 45%,#fafbe4,#fafbe400 42%),linear-gradient(116deg,#fafdec,#eef6b8 42%,#eef7ba);
+ --model-center:74% 45%;
+ padding:40px clamp(26px,4vw,60px);overflow:clip;
  border-radius:var(--panel-radius);margin-top:var(--panel-gap)
 }
-.app-intro h3{font-size:clamp(38px,4.2vw,56px);line-height:1.1;margin:0 0 20px}
+.app-intro h3{font-size:var(--section-size);letter-spacing:var(--track);line-height:1.1;margin:0 0 20px}
 .try-demo{
- display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 21px;border-radius:99px;
- background:var(--blue);color:white;font-size:18px;font-weight:500;letter-spacing:-.02em;white-space:nowrap;text-decoration:none
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--button-size);padding:0 22px;border-radius:99px;
+ background:var(--blue);color:white;font-size:var(--caption-size);font-weight:600;white-space:nowrap;text-decoration:none
 }
 .try-demo svg{width:18px;height:18px;flex:none}
 @media(hover:hover){.try-demo:hover{background:var(--ink);color:white}}
@@ -256,10 +260,10 @@
  border:5px solid white;border-radius:28px;background:white;box-shadow:0 18px 40px #38400330,0 0 0 1px #d8d8de
 }
 @media(max-width:760px){
- .app-demo{display:block;padding:18px 18px 29px;border-radius:21px;background:linear-gradient(165deg,#f6fbd8,#f0f6bd 50%,#e2f08a)}
+ .app-demo{display:block;--model-center:50% 58%;padding:18px 18px 30px}
  .app-intro{display:flex;align-items:center;justify-content:space-between;gap:12px}
- .app-intro h3{font-size:clamp(22px,6.6vw,28px);margin:0;white-space:nowrap}
- .try-demo{height:44px;padding:0 14px;font-size:14px;gap:6px}
+ .app-intro h3{margin:0;white-space:nowrap}
+ .try-demo{padding:0 16px;gap:6px}
  .app-still{width:min(294px,calc(100% - 10px));max-width:none;margin:24px auto 0;border-radius:21px}
 }
 
@@ -300,12 +304,16 @@
 }
 .how:not(.show-step) .step-caption{font-size:15px;color:var(--mut);font-weight:400}
 .how .steps::before{content:"How it works";padding:0 8px 0 16px;font-size:15px;font-weight:600;white-space:nowrap}
+@container diagram (min-width:741px){
+ /* Keep the wide fixture pictures clear of the reset button. */
+ .diagram-art .fxr{width:min(100cqw - 144px,calc((100cqh - 116px)*var(--r)))}
+}
 @container diagram (max-width:740px){
  .diagram-art .view{height:auto;aspect-ratio:1.15}
  .how[data-step="button"] .view{aspect-ratio:.94}
  .diagram-art .overview{padding:6% 6% 74px}
  .diagram-art .hc{top:calc(50% - 30px);width:min(93cqw,calc((100cqh - 86px)*var(--r)))}
- .how .step-reset{right:10px;top:10px;width:40px;height:40px}
+ .how .step-reset{right:10px;top:10px}
  .how .steps{bottom:11px;gap:2px}
  /* The label doesn't fit beside five steps on a phone, so it sits under the picture. */
  .how .steps::before{content:none}

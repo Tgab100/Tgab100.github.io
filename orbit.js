@@ -520,7 +520,7 @@ function updateControls(touch){
       '<div><b>Reset</b> with the Home key.</div>';
   for(const guide of document.querySelectorAll('.view-guide')){
     const shell=guide.parentElement.querySelector('.glass') ?
-      '<div>Use the <b>X-ray cube</b> to see through the shell.</div>' : '';
+      '<div>Use the <b>Transparent</b> cube to see through the shell.</div>' : '';
     guide.innerHTML='<strong>Viewer controls</strong>'+instructions+
       (shell&&'<div class="dock-guide">'+shell+'</div>');
   }
