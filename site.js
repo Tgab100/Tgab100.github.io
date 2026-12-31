@@ -324,27 +324,8 @@ function shoot(page,tile,closing,between,shot){
   // The words of the card leave first, the words of the page come last.
   const text=tile.cloneNode(true);text.removeAttribute('href');$('.th',text).style.visibility='hidden';text.className+=' fly-words';text.style.cssText=light.style.cssText;fly.append(text);
   add(text,[{opacity:1},{opacity:0,offset:.3},{opacity:0}],{easing:'linear'});
-  // The number on the card is also on the page: it travels there and never goes away.
-  const says=e=>e.textContent.replace(/\s+/g,' ').trim(),box=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()};
-  const fact=$('.fact',tile),label=fact&&fact.lastChild,twin=near&&fact&&$$('.nums>div',page).find(d=>says($('dd',d))===says($('b',fact))&&says($('dt',d))===label.textContent.trim());
-  const rides=twin&&box($('dd',twin)).bottom<seenH-10&&fact.getBoundingClientRect().bottom<seenH;// and both ends are on the screen
-  if(rides){
-    $('.fact b',text).style.visibility='hidden';
-    // Where the letters stand. The box around them is rounded to whole pixels, so it can be one pixel off.
-    const base=e=>{const i=document.createElement('i');i.style.display='inline-block';e.append(i);const y=i.getBoundingClientRect().bottom;i.remove();return y};
-    for(const [el,a,was] of [[$('dd',twin),box($('b',fact)),$('b',fact)],[$('dt',twin),box(label),fact]]){
-      const b=box(el);
-      // A label that breaks into other lines on the page can't travel, so it changes with the rest of the words.
-      if(Math.abs(b.height/a.height-1)>.4){add($('.fact',text),[{opacity:1},{opacity:0,offset:.1},{opacity:0}],{easing:'linear'});add(el,[{opacity:0},{opacity:0,offset:.42},{opacity:1,offset:.84},{opacity:1}],{easing:'linear'});continue}
-      if(was===fact)$('.fact',text).style.visibility='hidden';
-      const e=el.getBoundingClientRect(),k=a.width/b.width;
-      el.style.transformOrigin='0 0';extra.push({remove(){el.style.transformOrigin=''}});
-      add(el,[{transform:`translate(${a.left-e.left-(b.left-e.left)*k}px,${base(was)-e.top-(base(el)-e.top)*k}px) scale(${k})`},{transform:'none'}]);
-    }
-  }
   // The page's own words rise into place one after the other, from the top down.
   for(const w of words){
-    if(rides&&w===twin)continue;
     const r=w.getBoundingClientRect(),late=!near?.56:r.left>=s.right-2?.7:.34+.16*clamp(r.top/seenH,0,1);// words beside the stage wait until the light has left their place
     add(w,[{opacity:0},{opacity:0,offset:late},{opacity:1,offset:late+(near&&late<.6?.42:Math.min(.34,1-late))},{opacity:1}],{easing:'linear'});
     if(r.top<seenH&&r.top>=edge&&!w.matches('.builds'))add(w,[{translate:'0px 34px'},{translate:'0px 0px'}]);
