@@ -78,8 +78,8 @@ function Viewer(root){
     const w=box?box.w:root.clientWidth,h=box?box.h:root.clientHeight,l=box?box.x:0,t=box?box.y:0;
     // On a phone the open card needs more room at the bottom than the row of names.
     // In a group the row of names is away while the parts are apart, so the parts get its room too.
-    const big=w>=760,top=big?84:64;
-    if(phone())return {x:l,y:t+top,w,h:h-top-(close?(+panel.dataset.card||150)+30:apart&&group?14:big?92:78)};
+    const big=w>=760,top=big?84:group&&!apart?48:64;
+    if(phone())return {x:l,y:t+top,w,h:h-top-(close?(+panel.dataset.card||150)+(group?26:30):apart&&group?14:big?92:78)};
     const x=panel.offsetLeft+panel.offsetWidth+16;
     return {x:l+x,y:t+24,w:w-x-24,h:h-48};
   }
@@ -89,7 +89,9 @@ function Viewer(root){
     let up=-1/0,down=1/0,out=0;
     for(const [y,r] of points){up=Math.max(up,y*c+r*s);down=Math.min(down,y*c-r*s);out=Math.max(out,r)}
     const air=points===set.whole&&set.air||1,big=group||root.classList.contains('free');
-    return {k:Math.min(R.w*(big?.94:.84)*air/(2*out),R.h*(big?.9:.82)*air/(up-down)),middle:(up+down)/2};
+    // On a phone a drone may use the width up to the edges. It stays inside them in a full turn.
+    const wide=group&&R.w<760&&points===set.whole?Math.min(R.w*.95/(2*out),R.w*.92/set.size[0]):R.w*(big?.94:.84)*air/(2*out);
+    return {k:Math.min(wide,R.h*(big?.9:.82)*air/(up-down)),middle:(up+down)/2};
   }
   function placePoster(){
     const R=region(),{k,middle}=fit(set.whole,set.angle[1],R),dx=set.photo[0]*k,dy=(set.photo[1]+set.mid*Math.cos(set.angle[1]*Math.PI/180)-middle)*k;
@@ -109,7 +111,8 @@ function Viewer(root){
     const R=region(),w=root.clientWidth,h=root.clientHeight,mx=R.x+R.w/2-w/2,my=h/2-(R.y+R.h/2);
     // Whole, or turned by hand from a close view: the model stands in the middle of its space and all of it shows.
     const f=look&&set.looks[look];
-    if(!look||roam){
+    // On a phone the whole drone stays in view over the open card. Full screen has the room to go closer.
+    if(!look||roam||group&&R.w<760&&!root.classList.contains('free')){
       const az=(f?f.az:set.angle[0])+turned[0],el=(f?f.el:set.angle[1])+turned[1],{k,middle}=fit(set.whole,el,R);
       return {az,el,cx:set.pivot[0],cy:0,cz:set.pivot[1],ls:Math.log(k),x:mx,y:my-middle*k,swing:f?.swing?1:0};
     }

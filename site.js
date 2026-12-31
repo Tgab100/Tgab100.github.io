@@ -14,7 +14,8 @@ $$('.viewer').forEach(root=>{
 function Bubbles(root,view){
   const panel=$('.panel',root),row=$('.row',root),list=$('.bubs',root),items=$$('.bub',root).map(li=>({li,tip:$('.tip',li),text:$('p',li)})),
     explode=$('.explode',root),shut=$('.shut',root),belt=$('.belt',root),[back,next]=$$('.go-step',root);
-  const GAP=8,ARROW=44,PEEK=40;
+  // Beside the open card both arrows stand fully on the screen, with some room to its edge.
+  const GAP=8,ARROW=44,PEEK=innerWidth<370?52:58;
   let on=-1,apart=false,size=null,done=0,EDGE=20;
   const phone=()=>inRow(root);
   function measure(){
@@ -29,7 +30,7 @@ function Bubbles(root,view){
       const open=i===on,arrow=small&&on>=0&&!open;
       b.li.style.width=(open?size.wide:arrow?ARROW:size.w[i])+'px';
       b.li.style.height=(open?size.h[i]:arrow?ARROW:size.pill)+'px';
-      b.li.classList.toggle('open',open);b.li.classList.toggle('arrow',arrow);if(arrow)b.li.classList.toggle('left',i<on);
+      b.li.classList.toggle('open',open);b.li.classList.toggle('arrow',arrow);b.li.classList.toggle('far',arrow&&Math.abs(i-on)>1);if(arrow)b.li.classList.toggle('left',i<on);
       b.tip.setAttribute('aria-expanded',open);
     });
     root.classList.toggle('picked',on>=0||apart);root.classList.toggle('close-up',on>=0);root.classList.toggle('apart',apart);
@@ -105,7 +106,7 @@ viewers.forEach((v,root)=>{near.observe(root);full.observe(root)});
 $$('.builds').forEach(tabs=>{
   const all=$$('button',tabs),stage=$('#'+tabs.dataset.stage),panes=$$('.viewer',stage);
   let turnNo=0;
-  const sets=$$('#'+tabs.dataset.more+' [data-build]'),ride=sets.map(g=>$$('.brief ul,.rail,.more-link .btn',g));
+  const sets=$$('#'+tabs.dataset.more+' [data-build]'),ride=sets.map(g=>$$('.brief ul,.nums,.rail,.more-link .btn',g));
   // The lists differ in length. What stands below moves up or down on the same clock, so no gap stays and nothing jumps.
   const below=sets.length?[...sets.flatMap(g=>$$('.gal,.more-link',g)),...$$('.shared,.next',tabs.closest('.page'))]:[];
   let shift=[];
@@ -119,10 +120,10 @@ $$('.builds').forEach(tabs=>{
   }
   // The card on the home page shows the build that was picked last, so the same product travels in and out.
   function card(i){
-    const from=$('.poster',panes[i])||$('.slide>img',panes[i]),small=$('small',all[i]);
+    const from=$('.poster',panes[i])||$('.slide>img',panes[i]),time=sets[i]&&$('.nums dd',sets[i]);
     $$('.tile[href="#'+tabs.closest('.page').id+'"]').forEach(t=>{
       $('.th',t).src=from.getAttribute('src');
-      if(small){const b=document.createElement('b');b.textContent=small.textContent.split(' · ')[0];$('.fact',t).replaceChildren(b,' '+all[i].firstChild.textContent+' flight time')}
+      if(time){const b=document.createElement('b');b.textContent=time.textContent;$('.fact',t).replaceChildren(b,' '+all[i].firstChild.textContent+' flight time')}
     });
   }
   function pick(i,first=false){
