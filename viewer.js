@@ -68,7 +68,7 @@ function Viewer(root){
   const name=root.dataset.model,set=MODELS[name],canvas=root.querySelector('canvas'),poster=root.querySelector('.poster'),
     panel=root.querySelector('.panel'),surface=root.querySelector('.surface');
   const KEYS=['az','el','cx','cy','cz','ls','x','y','swing','ak','ax','ay'];
-  let engine,look=null,open=false,cur=null,to=null,speed={},frame=0,then=0,shown=false,turned=[0,0],nudged=false,roam=false,box=null,known=[0,0],rush=0,callouts,swinger=null;
+  let engine,look=null,open=false,cur=null,to=null,speed={},frame=0,then=0,shown=false,turned=[0,0],nudged=false,roam=false,box=null,known=[0,0],rush=0,callouts,swinger=null,flying=false;
   const phone=()=>root.clientWidth<760;
   // The part of the stage that belongs to the model: right of the names on a computer, above them on a phone.
   function region(close=look){
@@ -243,7 +243,7 @@ function Viewer(root){
   return {
     look(id,apart=false){look=id;open=apart;roam=false;turned=[0,0];root.classList.remove('turned');apply()},
     show(on){
-      shown=on;
+      shown=on;if(flying&&!on)return;
       if(on&&!engine)load(name).then(m=>engine||start(m)).catch(e=>{console.warn(e);root.classList.add('flat')});
       engine?.active(on);
       if(on&&engine){engine.request(true);then=performance.now();go()}
@@ -255,6 +255,47 @@ function Viewer(root){
       cur.x+=dx;cur.ax+=dx;cur.y+=dy;cur.ay+=dy;rush=performance.now()+900;move();engine.active(true);drawNow();
     },
     box(b){box=b;rush=performance.now()+900;if(engine)move()},
-    nudge,get ready(){return !!engine}
+    // The page closes while the model is turned, zoomed or taken apart. A copy of it flies along and goes back to the
+    // still picture's pose on the way, following the clock of the flight. Nothing to do if it already stands like that.
+    flight(){
+      if(!engine||!root.classList.contains('ready'))return null;
+      if(!look&&!engine.amount&&!roam&&Math.abs(cur.az-set.angle[0])<.5&&Math.abs(cur.el-set.angle[1])<.5&&!cur.swing)return null;
+      held=null;engine.request(true);drawNow();
+      const c=document.createElement('canvas'),ink=c.getContext('2d');c.width=canvas.width;c.height=canvas.height;ink.drawImage(canvas,0,0);
+      const was={look,open,turned,roam},from={...cur},solid=engine.parts.map(p=>p.opacity),apart=engine.amount>0;
+      look=null;open=false;turned=[0,0];roam=false;const goal=aim();({look,open,turned,roam}=was);
+      goal.az=from.az+((goal.az-from.az+540)%360+360)%360-180;
+      cancelAnimationFrame(frame);frame=0;flying=true;
+      // The engine's own next frame is held back and run with the time of the flight.
+      const taken=old=>{let f=null;for(const [id,g] of [...jobs])if(!old.has(id)){never(id);jobs.delete(id);f=g}return f};
+      let queued=taken(new Set()),zero=0,loop=0;
+      if(apart){engine.toStep(0);zero=performance.now();queued??=taken(new Set())}
+      const paint=s=>{
+        const k=s*s*(3-2*s);
+        for(const key of KEYS)cur[key]=from[key]+(goal[key]-from[key])*k;
+        engine.parts.forEach((p,n)=>p.opacity=solid[n]+(p.solid-solid[n])*k);hinge();
+        engine.st.az=cur.az;engine.st.el=cur.el;
+        if(!queued){const old=new Set(jobs.keys());engine.request(true);queued=taken(old)}else engine.request(true);
+        const f=queued,old=new Set(jobs.keys());queued=null;f?.(zero+Math.min(s*2000,1999));queued=taken(old);
+        ink.clearRect(0,0,c.width,c.height);ink.drawImage(canvas,0,0);
+      };
+      return {canvas:c,
+        run(clock){let last=0;const tick=()=>{loop=later(tick);const s=clamp((clock.currentTime||0)/320,0,1);if(s!==last)paint(last=s)};tick()},
+        // As it was before the flight. If the page is really gone, home() follows.
+        stop(){
+          never(loop);flying=false;Object.assign(cur,from);engine.parts.forEach((p,n)=>p.opacity=solid[n]);hinge();
+          const f=queued;queued=null;f?.(performance.now());
+          if(apart)engine.toStep(open?engine.path.steps.length:0,{instant:true});
+          engine.active(false);
+        }};
+    },
+    // Back to the pose of the still picture, without a move. For when nobody is looking.
+    home(){
+      turned=[0,0];roam=false;held=null;root.classList.remove('turned');
+      if(!engine||look||open)return;
+      engine.toStep(0,{instant:true});to=aim();cur={...to};speed={};
+      for(const p of engine.parts)p.opacity=p.solid;hinge();swinger=null;engine.active(false);
+    },
+    pull(){pull(name).catch(()=>{})},nudge,get ready(){return !!engine}
   };
 }

@@ -103,17 +103,33 @@ viewers.forEach((v,root)=>{near.observe(root);full.observe(root)});
 // ---- Several builds share one stage: they slide past, the light stays ---------------------------
 $$('.builds').forEach(tabs=>{
   const all=$$('button',tabs),stage=$('#'+tabs.dataset.stage),panes=$$('.viewer',stage);
-  function pick(i){
-    all.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
-    tabs.style.setProperty('--i',i);
-    panes.forEach((p,k)=>{
-      p.style.transform='translateX('+(k-i)*100+'%)';p.inert=k!==i;
-      const v=viewers.get(p);
-      if(k===i){p.style.visibility='';if(v.page===current&&!film){v.view?.show(true);v.full=true;hello(v)}}
-      else setTimeout(()=>{if(p.inert){v.view?.show(false);p.style.visibility='hidden'}},calm.matches?0:520);
+  let turnNo=0;
+  // The card on the home page shows the build that was picked last, so the same product travels in and out.
+  function card(i){
+    const from=$('.poster',panes[i])||$('.slide>img',panes[i]),small=$('small',all[i]);
+    $$('.tile[href="#'+tabs.closest('.page').id+'"]').forEach(t=>{
+      $('.th',t).src=from.getAttribute('src');
+      if(small){const b=document.createElement('b');b.textContent=small.textContent.split(' · ')[0];$('.fact',t).replaceChildren(b,' '+all[i].firstChild.textContent+' flight time')}
     });
-    const more=$('#'+tabs.dataset.more);
-    if(more)$$('[data-build]',more).forEach((g,k)=>g.hidden=k!==i);
+  }
+  function pick(i,first=false){
+    const no=++turnNo,cut=first||calm.matches,v=viewers.get(panes[i]),more=$('#'+tabs.dataset.more);
+    all.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+    if(more)$$('[data-build]',more).forEach((g,k)=>{
+      const was=g.hidden;g.hidden=k!==i;if(was&&!g.hidden&&!cut)g.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'});
+    });
+    if(!first)card(i);
+    panes.forEach((p,k)=>p.inert=k!==i);panes[i].style.visibility='';
+    // A model that is ready is drawn before it slides in. One that isn't is unpacked after the slide; its picture stands in.
+    const on=()=>{if(no===turnNo&&v.page===current&&!film){v.view?.show(true);v.full=true;hello(v)}};
+    if(cut||v.view?.ready)on();else{v.view?.pull();setTimeout(on,520)}
+    // The slide starts once the phone has drawn its first picture, so it never skips the beginning.
+    const go=()=>{
+      if(no!==turnNo)return;
+      tabs.style.setProperty('--i',i);panes.forEach((p,k)=>p.style.transform='translateX('+(k-i)*100+'%)');
+      setTimeout(()=>{if(no===turnNo)panes.forEach(p=>{if(p.inert){viewers.get(p).view?.show(false);p.style.visibility='hidden'}})},cut?0:520);
+    };
+    if(cut)go();else requestAnimationFrame(()=>requestAnimationFrame(go));
   }
   all.forEach((b,i)=>{
     b.addEventListener('click',()=>pick(i));
@@ -134,7 +150,7 @@ $$('.builds').forEach(tabs=>{
   };
   addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
   tabs.addEventListener('click',e=>{if(skip){skip=false;e.stopPropagation();e.preventDefault()}},true);
-  pick(at());
+  pick(at(),true);
 });
 
 // ---- Pictures never pop in ----------------------------------------------------------------------
@@ -228,29 +244,49 @@ const seen=(el,part=.35)=>{const r=el.getBoundingClientRect();return Math.min(r.
 const front=page=>[...viewers].find(([root,v])=>v.page===page&&!root.inert);
 const homeTile=id=>$('#work .tile[href="#'+id+'"]');
 function wake(){viewers.forEach((v,root)=>{draw(v,root);if(live(v,root)&&v.full)hello(v)})}
-function away(page){page.classList.remove('on','top');page.inert=true;page.scrollTop=0;viewers.forEach(v=>{if(v.page===page){v.big?.reset();v.bubbles.reset()}})}
+function away(page){page.classList.remove('on','top');page.inert=true;page.scrollTop=0;viewers.forEach(v=>{if(v.page===page){v.big?.reset();v.bubbles.reset();v.view?.home()}})}
 
+// Room under the page for the part of the screen behind Safari's toolbar.
+const FLOOR=140;
 // Every frame of the opening, from the card (0) to the page (1). Returns the animations and the way to clear them.
-function shoot(page,tile,closing,between){
+function shoot(page,tile,closing,between,shot){
   const all=[],extra=[],time={duration:450,easing:MOVE,fill:'both'},add=(el,frames,o={})=>{
     if(closing)frames=frames.slice().reverse().map(f=>f.offset===undefined?f:{...f,offset:1-f.offset});
     all.push(el.animate(frames,{...time,...o}));
   };
-  const [root,v]=front(page),stage=$('.stage',page),words=$$('.bar,.builds,.nums,.brief,.gal,.app,.more-link,#more-drones,.next',page);
+  const [root,v]=front(page),stage=$('.stage',page),words=$$('.builds,.nums,.brief,.gal,.app,.more-link,#more-drones,.next',page);
   if(!tile||!seen(tile,.12)){add(page,[{opacity:0},{opacity:1}],{duration:260,easing:'linear'});return {all,extra}}
-  const c=tile.getBoundingClientRect(),W=page.offsetWidth,H=page.offsetHeight,s=stage.getBoundingClientRect();
+  const c=tile.getBoundingClientRect(),W=page.offsetWidth,s=stage.getBoundingClientRect(),y=page.scrollTop,flat=innerWidth===document.documentElement.clientWidth&&!$('html.locked');
+  const seenH=page.offsetHeight,H=seenH+(flat?FLOOR:0);
+  if(flat){
+    const pad=page.style.paddingBottom,floor=document.createElement('div');floor.className='floor';floor.style.cssText=`top:${y+seenH}px;height:${FLOOR}px`;
+    page.classList.add('laid');Object.assign(page.style,{top:scrollY+'px',width:W+'px',height:H+'px',paddingBottom:FLOOR+'px'});page.append(floor);
+    page.offsetHeight;page.scrollTop=y;// a page that changes its position forgets how far it was scrolled
+    extra.push(floor,{remove(){const t=page.scrollTop;page.classList.remove('laid');Object.assign(page.style,{top:'',width:'',height:'',paddingBottom:pad});page.offsetHeight;page.scrollTop=t}});
+  }
   add(page,[{clipPath:`inset(${c.top}px ${W-c.right}px ${H-c.bottom}px ${c.left}px)`},{clipPath:'inset(0px 0px 0px 0px)'}]);
   // The menu stays above the card for as long as the card is there, as on the home page.
   if(!between){
     home[0].classList.add('over');extra.push({remove(){home[0].classList.remove('over')}});
-    add(home[0],[{opacity:1},{opacity:0,offset:.35},{opacity:0}],{easing:'linear'});
+    add(home[0],[{opacity:1},{opacity:1,offset:.9},{opacity:0}],{easing:'linear'});
   }
+  // The bar of the page takes the menu's place: one is there or the other, so no words ever cross.
+  add($('.bar',page),[{opacity:0},{opacity:0,offset:between?.35:.9},{opacity:1}],{easing:'linear'});
   // The card's light becomes the stage's light.
-  const fly=document.createElement('div');fly.className='fly';fly.dataset.p=page.dataset.p;fly.setAttribute('aria-hidden','true');extra.push(fly);
+  const fly=document.createElement('div');fly.className='fly';fly.dataset.p=page.dataset.p;fly.setAttribute('aria-hidden','true');fly.style.cssText=`top:${y}px;width:${W}px;height:${H}px`;
+  const under=fly.cloneNode();under.classList.add('under');extra.push(fly,under);
   const light=document.createElement('div');light.className='fly-light';light.style.cssText=`left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.height}px`;
   light.style.setProperty('--at',getComputedStyle(tile).getPropertyValue('--at'));
-  fly.append(light);page.append(fly);
-  const near=s.bottom>40&&s.top<H;
+  page.append(under,fly);
+  const near=s.bottom>40&&s.top<seenH;
+  if(shot&&!near){shot.stop();shot=null}
+  // Underneath is the light of the stage itself, solid the whole way, so the card's light melts into it without a darker band.
+  if(near){
+    const glow=document.createElement('div');glow.className='ghost';glow.style.cssText=light.style.cssText;glow.style.setProperty('--at',getComputedStyle(stage).getPropertyValue('--at'));under.append(glow);
+    add(glow,[{transform:'none'},{transform:`translate(${s.left-c.left}px,${s.top-c.top}px) scale(${s.width/c.width},${s.height/c.height})`}]);
+    stage.classList.add('bare');extra.push({remove(){stage.classList.remove('bare')}});
+  }
+  under.append(light);
   add(light,[{transform:'none'},{transform:near?`translate(${s.left-c.left}px,${s.top-c.top}px) scale(${s.width/c.width},${s.height/c.height})`:'none'}]);
   // The stage shows only where that light already is, so no brighter strip runs ahead of it.
   const o=v=>Math.max(0,v)+'px';
@@ -261,23 +297,34 @@ function shoot(page,tile,closing,between){
   add(text,[{opacity:1},{opacity:0,offset:.35},{opacity:0}],{easing:'linear'});
   for(const w of words)add(w,[{opacity:0},{opacity:0,offset:.35},{opacity:1}],{easing:'linear'});
   // The product travels.
-  const from=$('.th',tile),model=!!v.view,to=model?$('.poster',root):$('.slide>img',root),still=v.bubbles.on<0;
+  const from=$('.th',tile),model=!!v.view,to=model?$('.poster',root):$('.slide>img',root),still=v.bubbles.on<0||model&&!root.classList.contains('ready');
   const hide=$$('.panel,.explode,.shut,.hint,.expand,.topic,.tools',root);
   for(const w of hide)add(w,[{opacity:0},{opacity:0,offset:.45},{opacity:getComputedStyle(w).opacity}],{easing:'linear'});
   if(near&&from.naturalWidth&&to.naturalWidth){
     const a=drawn(from),b=drawn(to),same=from.currentSrc===to.currentSrc;
     const go=(src,own,other,fade)=>{
-      const i=new Image();i.src=src;i.alt='';i.className='fly-pic';i.style.cssText=`left:${own.x}px;top:${own.y}px;width:${own.w}px;height:${own.h}px`;fly.append(i);
+      const i=new Image();i.src=src;i.alt='';i.decoding='sync';i.className='fly-pic';i.style.cssText=`left:${own.x}px;top:${own.y}px;width:${own.w}px;height:${own.h}px`;under.append(i);// behind the buttons and names, like the real one
       const k=other.w/own.w,t=`translate(${other.x+other.w/2-own.x-own.w/2}px,${other.y+other.h/2-own.y-own.h/2}px) scale(${k})`;
       add(i,own===a?[{transform:'none'},{transform:t}]:[{transform:t},{transform:'none'}]);
       if(fade)add(i,own===a?[{opacity:1},{opacity:1,offset:.45},{opacity:0,offset:.95},{opacity:0}]:[{opacity:0},{opacity:1,offset:.7},{opacity:1}],{easing:'linear'});
     };
     // The picture keeps the larger of its two sizes, so it is never blown up.
-    if(same&&still)b.w>=a.w?go(to.currentSrc,b,a):go(from.currentSrc,a,b);
+    if(same&&(still||shot))b.w>=a.w?go(to.currentSrc,b,a):go(from.currentSrc,a,b);
     else{go(from.currentSrc,a,b,true);if(still)go(to.currentSrc,b,a,true)}
+    // A model that was turned or taken apart flies along and turns back on the way.
+    if(shot){
+      const q=$('canvas',root).getBoundingClientRect(),k=a.w/b.w,X=a.x+a.w/2-(b.x+b.w/2-q.left)*k-q.left,Y=a.y+a.h/2-(b.y+b.h/2-q.top)*k-q.top;
+      const pic=shot.canvas,own=under.lastChild;
+      pic.className='fly-pic';pic.style.cssText=`left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px;transform-origin:0 0`;under.append(pic);
+      add(pic,[{transform:`translate(${X}px,${Y}px) scale(${k})`},{transform:'none'}]);
+      shot.run(all.at(-1));extra.push({remove(){pic.remove();shot.stop()}});
+      // By then both look the same, so the change can't be seen.
+      add(pic,[{opacity:0},{opacity:0,offset:.2},{opacity:1,offset:.26},{opacity:1}],{easing:'linear'});
+      add(own,[{opacity:1},{opacity:1,offset:.26},{opacity:0,offset:.28},{opacity:0}],{easing:'linear'});
+    }
     // The flying picture replaces the real one at once. A model that was turned or taken apart gives way to it quickly.
     const real=model?[$('canvas',root),$('.names',root),to]:[$('.belt',root)],moved=!still||v.bubbles.apart||root.classList.contains('turned');
-    for(const e of real){const o=closing&&moved&&e!==to?getComputedStyle(e).opacity:0;add(e,[{opacity:0},{opacity:0,offset:.5},{opacity:o}],{easing:'linear'})}
+    for(const e of real){const o=closing&&moved&&e!==to&&!(shot&&e===real[0])?getComputedStyle(e).opacity:0;add(e,[{opacity:0},{opacity:0,offset:model&&e===real[1]?.8:.5},{opacity:o}],{easing:'linear'})}
   }else if(from.naturalWidth){
     // Scrolled past the stage there is nothing to travel, so the product appears in its place on the card.
     const a=drawn(from),i=new Image();i.src=from.currentSrc;i.alt='';i.className='fly-pic';i.style.cssText=`left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px`;fly.append(i);
@@ -286,12 +333,16 @@ function shoot(page,tile,closing,between){
   return {all,extra};
 }
 // One move at a time. A second wish during a move turns it round if it is the same page, otherwise the move is finished first.
-function run(page,tile,closing,done,between=false){
-  const {all,extra}=shoot(page,tile,closing,between);
+function run(page,tile,closing,done,between=false,shot=null){
+  const {all,extra}=shoot(page,tile,closing,between,shot);
   const job=film={page,closing,between,back:false,all,finish(){
     if(film!==job)return;film=null;all.forEach(a=>a.cancel());extra.forEach(e=>e.remove());done(job.back);
   }};
   Promise.all(all.map(a=>a.finished)).then(()=>job.finish(),()=>{});
+  // The first picture is drawn and standing before the clock starts. Otherwise a phone skips the beginning and the move jumps.
+  all.forEach(a=>a.pause());
+  job.go=()=>{if(job.on||film!==job)return;job.on=true;all.forEach(a=>a.play())};
+  requestAnimationFrame(()=>requestAnimationFrame(job.go));setTimeout(job.go,120);
 }
 function open(id,tile=null,cut=false){
   if(film){if(film.page.id===id)return turn(true);film.finish()}
@@ -323,20 +374,27 @@ function close(cut=false){
   const tile=homeTile(page.id);
   viewers.forEach(v=>v.big?.finish());
   // Come back to the card this project belongs to, also after going from project to project.
-  if(!seen(tile)){const r=tile.getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+r.top-Math.max(70,(innerHeight-r.height)/2)),behavior:'instant'})}
+  // Its product must be in full view, or it would fly off the screen.
+  const r=tile.getBoundingClientRect(),h=drawn($('.th',tile)),top=innerWidth<760?80:88,low=innerHeight-24;
+  if(h.y<top||h.y+h.h>low){
+    const by=r.height<=low-top?(h.y<top?r.top-top:r.bottom-low):h.y<top?h.y-top-8:h.y+h.h-low;
+    scrollTo({top:Math.max(0,scrollY+by),behavior:'instant'});
+  }
   // Far down the page there is no product to fly back, so the page itself shrinks to the card.
+  const shot=calm.matches||cut?null:front(page)[1].view?.flight();
   viewers.forEach(v=>v.view?.show(false));page.classList.add('top');
   const land=back=>{
     if(back){page.classList.remove('top');wake();return}
     current=null;away(page);free();tile.focus({preventScroll:true});
   };
   if(cut||calm.matches)return land(false);
-  run(page,tile,true,land);
+  run(page,tile,true,land,false,shot);
 }
 // toOpen: the way the move should end.
 function turn(toOpen){
   const ends=film.closing===film.back;// true: the page ends open
   if(ends===toOpen)return;
+  if(!film.on){film.go();film.all.forEach(a=>a.currentTime=1)}
   film.back=!film.back;film.all.forEach(a=>a.reverse());
 }
 // The browser's own Back button leaves a project too.
