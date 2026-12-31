@@ -47,9 +47,11 @@ function makeCallouts(root,engine,labels,area){
   root.append(layer);
   const AWAY=130;
   let arriving=0,hiddenAt=0,last=0,fresh=true,sizes=null,measured='';
+  // On the smallest phones the names stand closer together, or two rows couldn't hold them.
+  const space=()=>engine.size[0]<350?8:16;
   // The nearest places to where the names want to be that leave a clear gap between them.
   function spread(list,rows,lo,hi){
-    const size=n=>rows?n.width+16:n.height+(layer.classList.contains('narrow')?11:18),groups=[];
+    const size=n=>rows?n.width+space():n.height+(layer.classList.contains('narrow')?11:18),groups=[];
     let along=0;
     const at=list.map((n,i)=>along+=i?(size(list[i-1])+size(n))/2:0);
     list.forEach((n,i)=>{
@@ -85,7 +87,7 @@ function makeCallouts(root,engine,labels,area){
     // on one side, or more in a row than fits.
     const lean=n=>rows&&n.rowAnchor?.[3]?n.rowAnchor[3]*h:(rows?n.ay-(first+end)/2:n.ax-w/2)+(fresh?0:n.side*(rows?14:26));
     const across=[...on].sort((a,b)=>lean(a)-lean(b)),count=on.length,own=across.filter(n=>lean(n)<0).length;
-    const full=list=>list.reduce((sum,n)=>sum+n.width+16,-16)>hi-lo;
+    const full=list=>list.reduce((sum,n)=>sum+n.width+space(),-space())>hi-lo;
     const fits=k=>rows?!full(across.slice(0,k))&&!full(across.slice(k)):k>=Math.floor(count*.35)&&k<=Math.ceil(count*.65);
     let split=own;
     for(let d=0;d<=count;d++){const k=[own-d,own+d].find(k=>k>=0&&k<=count&&fits(k));if(k!==undefined){split=k;break}}

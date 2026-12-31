@@ -14,11 +14,12 @@ $$('.viewer').forEach(root=>{
 function Bubbles(root,view){
   const panel=$('.panel',root),row=$('.row',root),list=$('.bubs',root),items=$$('.bub',root).map(li=>({li,tip:$('.tip',li),text:$('p',li)})),
     explode=$('.explode',root),shut=$('.shut',root),belt=$('.belt',root),[back,next]=$$('.go-step',root);
-  const EDGE=20,GAP=8,ARROW=44,PEEK=40;
-  let on=-1,apart=false,size=null,done=0;
-  const phone=()=>root.clientWidth<760;
+  const GAP=8,ARROW=44,PEEK=40;
+  let on=-1,apart=false,size=null,done=0,EDGE=20;
+  const phone=()=>inRow(root);
   function measure(){
-    const wide=phone()?root.clientWidth-2*(PEEK+GAP):panel.clientWidth;
+    const wide=phone()?Math.min(root.clientWidth-2*(PEEK+GAP),440):panel.clientWidth;
+    if(phone())EDGE=parseFloat(getComputedStyle(list).paddingLeft);
     root.style.setProperty('--card',wide+'px');
     size={wide,pill:items[0].tip.offsetHeight,w:items.map(b=>Math.ceil($('.face',b.tip).offsetWidth)),h:items.map(b=>b.text.offsetHeight)};
   }
@@ -31,7 +32,7 @@ function Bubbles(root,view){
       b.li.classList.toggle('open',open);b.li.classList.toggle('arrow',arrow);if(arrow)b.li.classList.toggle('left',i<on);
       b.tip.setAttribute('aria-expanded',open);
     });
-    root.classList.toggle('picked',on>=0||apart);root.classList.toggle('close-up',on>=0);
+    root.classList.toggle('picked',on>=0||apart);root.classList.toggle('close-up',on>=0);root.classList.toggle('apart',apart);
     shut.inert=on<0;
     if(explode){explode.inert=on>=0;explode.setAttribute('aria-pressed',apart);$('b',explode).textContent=apart?'Assemble':'Explode'}
     // Steps are pictures side by side; the whole product is the first one.
@@ -104,6 +105,18 @@ viewers.forEach((v,root)=>{near.observe(root);full.observe(root)});
 $$('.builds').forEach(tabs=>{
   const all=$$('button',tabs),stage=$('#'+tabs.dataset.stage),panes=$$('.viewer',stage);
   let turnNo=0;
+  const sets=$$('#'+tabs.dataset.more+' [data-build]'),ride=sets.map(g=>$$('.brief ul,.rail,.more-link .btn',g));
+  // The lists differ in length. What stands below moves up or down on the same clock, so no gap stays and nothing jumps.
+  const below=sets.length?[...sets.flatMap(g=>$$('.gal,.more-link',g)),...$$('.shared,.next',tabs.closest('.page'))]:[];
+  let shift=[];
+  function place(i,cut){
+    const spot=()=>below.map(e=>e.getBoundingClientRect().top),was=cut?null:spot();
+    shift.forEach(a=>a.cancel());shift=[];
+    sets.forEach((g,k)=>{g.classList.toggle('quiet',k!==i);ride[k].forEach(e=>e.style.transform=k===i?'':'translateX('+(k-i)*112+'%)')});
+    if(cut)return;
+    const now=spot();
+    below.forEach((e,n)=>{const d=was[n]-now[n];if(Math.abs(d)>.5&&!e.closest('.off'))shift.push(e.animate([{translate:'0px '+d+'px'},{translate:'0px 0px'}],{duration:450,easing:'cubic-bezier(.32,.72,0,1)'}))});
+  }
   // The card on the home page shows the build that was picked last, so the same product travels in and out.
   function card(i){
     const from=$('.poster',panes[i])||$('.slide>img',panes[i]),small=$('small',all[i]);
@@ -113,11 +126,10 @@ $$('.builds').forEach(tabs=>{
     });
   }
   function pick(i,first=false){
-    const no=++turnNo,cut=first||calm.matches,v=viewers.get(panes[i]),more=$('#'+tabs.dataset.more);
+    const no=++turnNo,cut=first||calm.matches,v=viewers.get(panes[i]);
     all.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
-    if(more)$$('[data-build]',more).forEach((g,k)=>{
-      const was=g.hidden;g.hidden=k!==i;if(was&&!g.hidden&&!cut)g.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'});
-    });
+    // The words and photos of the picked build ride in beside its model. The others wait at the side.
+    sets.forEach((g,k)=>{g.inert=k!==i;if(k===i)g.classList.remove('off')});
     if(!first)card(i);
     panes.forEach((p,k)=>p.inert=k!==i);panes[i].style.visibility='';
     // A model that is ready is drawn before it slides in. One that isn't is unpacked after the slide; its picture stands in.
@@ -126,8 +138,8 @@ $$('.builds').forEach(tabs=>{
     // The slide starts once the phone has drawn its first picture, so it never skips the beginning.
     const go=()=>{
       if(no!==turnNo)return;
-      tabs.style.setProperty('--i',i);panes.forEach((p,k)=>p.style.transform='translateX('+(k-i)*100+'%)');
-      setTimeout(()=>{if(no===turnNo)panes.forEach(p=>{if(p.inert){viewers.get(p).view?.show(false);p.style.visibility='hidden'}})},cut?0:520);
+      tabs.style.setProperty('--i',i);panes.forEach((p,k)=>p.style.transform='translateX('+(k-i)*100+'%)');place(i,cut);
+      setTimeout(()=>{if(no!==turnNo)return;panes.forEach(p=>{if(p.inert){viewers.get(p).view?.show(false);p.style.visibility='hidden'}});sets.forEach((g,k)=>g.classList.toggle('off',k!==i))},cut?0:520);
     };
     if(cut)go();else requestAnimationFrame(()=>requestAnimationFrame(go));
   }
@@ -179,7 +191,8 @@ function Full(root,v){
   function say(){
     button.setAttribute('aria-pressed',on);button.setAttribute('aria-label',on?'Leave full screen':'Full screen');
     root.classList.toggle('free',on);
-    for(const e of page.children)if(e!==stage&&e!==hold)e.inert=on;
+    // Everything around the stage rests, at every level up to the page.
+    for(let me=stage;me!==page;me=me.parentElement)for(const e of me.parentElement.children)if(e!==me&&e!==hold)e.inert=on;
   }
   function move(from,moves,closing){
     const all=[],W=stage.offsetWidth,H=stage.offsetHeight,add=(el,frames,o={})=>{
@@ -254,7 +267,7 @@ function shoot(page,tile,closing,between,shot){
     if(closing)frames=frames.slice().reverse().map(f=>f.offset===undefined?f:{...f,offset:1-f.offset});
     all.push(el.animate(frames,{...time,...o}));
   };
-  const [root,v]=front(page),stage=$('.stage',page),words=$$('.builds,.nums>div,.brief,.gal,.app,.more-link,#more-drones,.next',page);
+  const [root,v]=front(page),stage=$('.stage',page),words=$$('.builds,.nums>div,.brief,.gal,.app,.more-link,.next',page).filter(w=>!w.closest('.off'));
   if(!tile||!seen(tile,.12)){add(page,[{opacity:0},{opacity:1}],{duration:260,easing:'linear'});return {all,extra}}
   const c=tile.getBoundingClientRect(),W=page.offsetWidth,s=stage.getBoundingClientRect(),y=page.scrollTop,flat=innerWidth===document.documentElement.clientWidth&&!$('html.locked');
   const seenH=page.offsetHeight,H=seenH+(flat?FLOOR:0);
@@ -329,8 +342,8 @@ function shoot(page,tile,closing,between,shot){
   // The page's own words rise into place one after the other, from the top down.
   for(const w of words){
     if(rides&&w===twin)continue;
-    const r=w.getBoundingClientRect(),late=near?.34+.16*clamp(r.top/seenH,0,1):.56;
-    add(w,[{opacity:0},{opacity:0,offset:late},{opacity:1,offset:late+(near?.42:.34)},{opacity:1}],{easing:'linear'});
+    const r=w.getBoundingClientRect(),late=!near?.56:r.left>=s.right-2?.7:.34+.16*clamp(r.top/seenH,0,1);// words beside the stage wait until the light has left their place
+    add(w,[{opacity:0},{opacity:0,offset:late},{opacity:1,offset:late+(near&&late<.6?.42:Math.min(.34,1-late))},{opacity:1}],{easing:'linear'});
     if(r.top<seenH&&r.top>=edge&&!w.matches('.builds'))add(w,[{translate:'0px 34px'},{translate:'0px 0px'}]);
   }
   // The product travels.
