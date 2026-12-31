@@ -14,7 +14,8 @@ $$('.viewer').forEach(root=>{
 function Bubbles(root,view){
   const panel=$('.panel',root),row=$('.row',root),list=$('.bubs',root),items=$$('.bub',root).map(li=>({li,tip:$('.tip',li),text:$('p',li)})),
     explode=$('.explode',root),shut=$('.shut',root),belt=$('.belt',root),[back,next]=$$('.go-step',root);
-  const GAP=8,ARROW=44,PEEK=40;
+  // Beside the open card both arrows stand fully on the screen, with some room to its edge.
+  const GAP=8,ARROW=44,PEEK=innerWidth<370?52:58;
   let on=-1,apart=false,size=null,done=0,EDGE=20;
   const phone=()=>inRow(root);
   function measure(){
@@ -29,7 +30,7 @@ function Bubbles(root,view){
       const open=i===on,arrow=small&&on>=0&&!open;
       b.li.style.width=(open?size.wide:arrow?ARROW:size.w[i])+'px';
       b.li.style.height=(open?size.h[i]:arrow?ARROW:size.pill)+'px';
-      b.li.classList.toggle('open',open);b.li.classList.toggle('arrow',arrow);if(arrow)b.li.classList.toggle('left',i<on);
+      b.li.classList.toggle('open',open);b.li.classList.toggle('arrow',arrow);b.li.classList.toggle('far',arrow&&Math.abs(i-on)>1);if(arrow)b.li.classList.toggle('left',i<on);
       b.tip.setAttribute('aria-expanded',open);
     });
     root.classList.toggle('picked',on>=0||apart);root.classList.toggle('close-up',on>=0);root.classList.toggle('apart',apart);
@@ -105,24 +106,45 @@ viewers.forEach((v,root)=>{near.observe(root);full.observe(root)});
 $$('.builds').forEach(tabs=>{
   const all=$$('button',tabs),stage=$('#'+tabs.dataset.stage),panes=$$('.viewer',stage);
   let turnNo=0;
-  const sets=$$('#'+tabs.dataset.more+' [data-build]'),ride=sets.map(g=>$$('.brief ul,.rail,.more-link .btn',g));
+  const sets=$$('#'+tabs.dataset.more+' [data-build]'),ride=sets.map(g=>$$('.brief>div,.gal>*,.more-link .btn',g));
+  // Everything a build says moves as one block, by the full width of its column, like the model over it.
+  const wide=e=>e.matches('.btn')?'100vw':e.matches('.brief>div')?'100% + 2*var(--pad)':'100%';
   // The lists differ in length. What stands below moves up or down on the same clock, so no gap stays and nothing jumps.
   const below=sets.length?[...sets.flatMap(g=>$$('.gal,.more-link',g)),...$$('.shared,.next',tabs.closest('.page'))]:[];
   let shift=[];
   function place(i,cut){
     const spot=()=>below.map(e=>e.getBoundingClientRect().top),was=cut?null:spot();
     shift.forEach(a=>a.cancel());shift=[];
-    sets.forEach((g,k)=>{g.classList.toggle('quiet',k!==i);ride[k].forEach(e=>e.style.transform=k===i?'':'translateX('+(k-i)*112+'%)')});
+    sets.forEach((g,k)=>{g.classList.toggle('quiet',k!==i);ride[k].forEach(e=>e.style.transform=k===i?'':'translateX(calc('+(k-i)+'*('+wide(e)+')))')});
     if(cut)return;
     const now=spot();
     below.forEach((e,n)=>{const d=was[n]-now[n];if(Math.abs(d)>.5&&!e.closest('.off'))shift.push(e.animate([{translate:'0px '+d+'px'},{translate:'0px 0px'}],{duration:450,easing:'cubic-bezier(.32,.72,0,1)'}))});
   }
+  // The stats all drones share stand still. Their numbers count and their icons fill on the clock of the slide, or under the finger.
+  const meters=$$('.meter',tabs.closest('.pick')||tabs).map(el=>({el,num:$('i',el),fill:$('.fill',el),waves:$$('.wave',el),of:all.map(b=>+b.dataset[el.dataset.key]),now:0}));
+  const put=(m,v)=>{m.now=v;m.num.textContent=Math.round(v);if(m.fill)m.fill.style.transform='scaleX('+v/m.el.dataset.top+')';m.waves.forEach((w,n)=>w.style.opacity=(.28+.72*clamp(v-n,0,1)))};
+  // The same curve as the slide.
+  const ease=x=>{let a=0,b=1;for(let n=0;n<22;n++){const t=(a+b)/2;3*t*(1-t)*(1-t)*.32+3*t*t*(1-t)*0+t*t*t<x?a=t:b=t}const t=(a+b)/2;return 3*t*(1-t)*(1-t)*.72+3*t*t*(1-t)+t*t*t};
+  let count=0;
+  function follow(at){cancelAnimationFrame(count);const l=Math.floor(at),r=Math.min(l+1,all.length-1);meters.forEach(m=>{const v=m.of[l]+(m.of[r]-m.of[l])*(at-l);put(m,v)})}
+  // The buttons are the same for every drone, so they stand still too. Otherwise they would run through the numbers.
+  function hold(i){
+    if(!meters.length)return;const W=stage.clientWidth;
+    panes.forEach((p,k)=>{const x=new DOMMatrix(getComputedStyle(p).transform).m41,to=(k-i)*W;if(p.style.visibility!=='hidden'&&Math.abs(x-to)>1&&(k===i||Math.abs(x)<W))$$('.explode,.expand,.shut',p).forEach(e=>e.animate([{translate:-x+'px'},{translate:-to+'px'}],{duration:450,easing:'cubic-bezier(.32,.72,0,1)',id:'keep'}))});
+  }
+  function settle(i,cut){
+    if(!cut)hold(i);
+    cancelAnimationFrame(count);const from=meters.map(m=>m.now);let t0;
+    meters.forEach(m=>m.el.setAttribute('aria-label',m.el.dataset.label+': '+m.of[i]+' '+m.el.dataset.unit));
+    const step=t=>{t0??=t;const x=window.__clock??Math.min(1,(t-t0)/450),e=x>=1?1:ease(x);meters.forEach((m,n)=>put(m,from[n]+(m.of[i]-from[n])*e));if(x<1)count=requestAnimationFrame(step)};
+    if(cut)meters.forEach(m=>put(m,m.of[i]));else count=requestAnimationFrame(step);
+  }
   // The card on the home page shows the build that was picked last, so the same product travels in and out.
   function card(i){
-    const from=$('.poster',panes[i])||$('.slide>img',panes[i]),small=$('small',all[i]);
+    const from=$('.poster',panes[i])||$('.slide>img',panes[i]),time=all[i].dataset.min;
     $$('.tile[href="#'+tabs.closest('.page').id+'"]').forEach(t=>{
       $('.th',t).src=from.getAttribute('src');
-      if(small){const b=document.createElement('b');b.textContent=small.textContent.split(' · ')[0];$('.fact',t).replaceChildren(b,' '+all[i].firstChild.textContent+' flight time')}
+      if(time){const b=document.createElement('b');b.textContent=time+' min';$('.fact',t).replaceChildren(b,' '+all[i].firstChild.textContent+' battery life')}
     });
   }
   function pick(i,first=false){
@@ -138,7 +160,7 @@ $$('.builds').forEach(tabs=>{
     // The slide starts once the phone has drawn its first picture, so it never skips the beginning.
     const go=()=>{
       if(no!==turnNo)return;
-      tabs.style.setProperty('--i',i);panes.forEach((p,k)=>p.style.transform='translateX('+(k-i)*100+'%)');place(i,cut);
+      tabs.style.setProperty('--i',i);panes.forEach((p,k)=>p.style.transform='translateX('+(k-i)*100+'%)');place(i,cut);settle(i,cut);
       setTimeout(()=>{if(no!==turnNo)return;panes.forEach(p=>{if(p.inert){viewers.get(p).view?.show(false);p.style.visibility='hidden'}});sets.forEach((g,k)=>g.classList.toggle('off',k!==i))},cut?0:520);
     };
     if(cut)go();else requestAnimationFrame(()=>requestAnimationFrame(go));
@@ -153,7 +175,7 @@ $$('.builds').forEach(tabs=>{
   addEventListener('pointermove',e=>{
     if(!drag)return;const x=e.clientX-drag.x;
     if(!drag.on){if(Math.abs(x)<8||Math.abs(x)<Math.abs(e.clientY-drag.y))return;drag.on=true;tabs.classList.add('dragged')}
-    tabs.style.setProperty('--i',clamp(drag.i+x/drag.w,0,last));
+    const to=clamp(drag.i+x/drag.w,0,last);tabs.style.setProperty('--i',to);follow(to);
   });
   const drop=e=>{
     if(!drag)return;const d=drag,x=e.clientX-d.x;drag=null;if(!d.on)return;
@@ -176,6 +198,18 @@ $$('img[loading=lazy]').forEach(i=>{
 const rest=()=>$$('img[loading=lazy]').forEach(i=>i.loading='eager');
 if(document.readyState==='complete')rest();else addEventListener('load',rest);
 
+// ---- The drones' stats stand on the model view. They make way while someone uses the model ----
+{const stage=document.querySelector('#s-drones'),box=stage.querySelector('.meters'),views=[...stage.querySelectorAll('.viewer')];let from=null,busy=false,timer=0;
+const show=()=>box.classList.toggle('gone',busy||views.some(v=>!v.inert&&v.matches('.picked,.free')));
+// After a turn they come back only if no part of the drone stands where they are.
+const rest=ms=>{clearTimeout(timer);timer=setTimeout(()=>{const v=views.find(v=>!v.inert);if(viewers.get(v).view?.covers(box.getBoundingClientRect()))return;busy=false;show()},ms)};
+const use=()=>{clearTimeout(timer);busy=true;show()};
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.surface'))from=[e.clientX,e.clientY]});
+addEventListener('pointermove',e=>{if(from&&!busy&&Math.hypot(e.clientX-from[0],e.clientY-from[1])>5)use();else if(from&&busy)clearTimeout(timer)});
+for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>{if(from&&busy)rest(2500);from=null});
+stage.addEventListener('keydown',e=>{if(e.target.closest('.surface')&&/^Arrow/.test(e.key)){use();rest(2500)}});
+// Another drone starts fresh.
+new MutationObserver(list=>{if(list.some(m=>m.attributeName==='inert')){clearTimeout(timer);busy=false}if(busy&&!from&&!views.find(v=>!v.inert)?.matches('.turned'))busy=false;show()}).observe(stage,{subtree:true,attributes:true,attributeFilter:['class','inert']});}
 // ---- Full screen ----------------------------------------------------------------------------------
 // The stage grows out of its place on the page and goes back into it. The model never leaves the picture: its camera
 // carries on from where it was. A tap in between turns the move round.
@@ -321,33 +355,16 @@ function shoot(page,tile,closing,between,shot){
   // The words of the card leave first, the words of the page come last.
   const text=tile.cloneNode(true);text.removeAttribute('href');$('.th',text).style.visibility='hidden';text.className+=' fly-words';text.style.cssText=light.style.cssText;fly.append(text);
   add(text,[{opacity:1},{opacity:0,offset:.3},{opacity:0}],{easing:'linear'});
-  // The number on the card is also on the page: it travels there and never goes away.
-  const says=e=>e.textContent.replace(/\s+/g,' ').trim(),box=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()};
-  const fact=$('.fact',tile),label=fact&&fact.lastChild,twin=near&&fact&&$$('.nums>div',page).find(d=>says($('dd',d))===says($('b',fact))&&says($('dt',d))===label.textContent.trim());
-  const rides=twin&&box($('dd',twin)).bottom<seenH-10&&fact.getBoundingClientRect().bottom<seenH;// and both ends are on the screen
-  if(rides){
-    $('.fact b',text).style.visibility='hidden';
-    // Where the letters stand. The box around them is rounded to whole pixels, so it can be one pixel off.
-    const base=e=>{const i=document.createElement('i');i.style.display='inline-block';e.append(i);const y=i.getBoundingClientRect().bottom;i.remove();return y};
-    for(const [el,a,was] of [[$('dd',twin),box($('b',fact)),$('b',fact)],[$('dt',twin),box(label),fact]]){
-      const b=box(el);
-      // A label that breaks into other lines on the page can't travel, so it changes with the rest of the words.
-      if(Math.abs(b.height/a.height-1)>.4){add($('.fact',text),[{opacity:1},{opacity:0,offset:.1},{opacity:0}],{easing:'linear'});add(el,[{opacity:0},{opacity:0,offset:.42},{opacity:1,offset:.84},{opacity:1}],{easing:'linear'});continue}
-      if(was===fact)$('.fact',text).style.visibility='hidden';
-      const e=el.getBoundingClientRect(),k=a.width/b.width;
-      el.style.transformOrigin='0 0';extra.push({remove(){el.style.transformOrigin=''}});
-      add(el,[{transform:`translate(${a.left-e.left-(b.left-e.left)*k}px,${base(was)-e.top-(base(el)-e.top)*k}px) scale(${k})`},{transform:'none'}]);
-    }
-  }
   // The page's own words rise into place one after the other, from the top down.
   for(const w of words){
-    if(rides&&w===twin)continue;
     const r=w.getBoundingClientRect(),late=!near?.56:r.left>=s.right-2?.7:.34+.16*clamp(r.top/seenH,0,1);// words beside the stage wait until the light has left their place
     add(w,[{opacity:0},{opacity:0,offset:late},{opacity:1,offset:late+(near&&late<.6?.42:Math.min(.34,1-late))},{opacity:1}],{easing:'linear'});
     if(r.top<seenH&&r.top>=edge&&!w.matches('.builds'))add(w,[{translate:'0px 34px'},{translate:'0px 0px'}]);
   }
   // The product travels.
   const from=$('.th',tile),model=!!v.view,to=model?$('.poster',root):$('.slide>img',root),still=v.bubbles.on<0||model&&!root.classList.contains('ready');
+  // The numbers on the stage are away while the product flies past them.
+  const stats=$('.meters',page);if(stats)add(stats,[{opacity:0},{opacity:0,offset:.74},{opacity:1}],{easing:'linear'});
   const hide=$$('.panel,.explode,.shut,.hint,.expand,.topic,.tools',root);
   for(const w of hide){const o=getComputedStyle(w).opacity;add(w,[{opacity:0},{opacity:0,offset:.42},{opacity:o,offset:.86},{opacity:o}],{easing:'linear'})}
   if(near&&from.naturalWidth&&to.naturalWidth){
