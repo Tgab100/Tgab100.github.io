@@ -78,7 +78,7 @@ function Viewer(root){
     const w=box?box.w:root.clientWidth,h=box?box.h:root.clientHeight,l=box?box.x:0,t=box?box.y:0;
     // On a phone the open card needs more room at the bottom than the row of names.
     // In a group the row of names is away while the parts are apart, so the parts get its room too.
-    const big=w>=760,top=big?84:group&&!apart?48:64;
+    const big=w>=760,top=big?84:group&&!apart&&h>=380?48:64;
     if(phone())return {x:l,y:t+top,w,h:h-top-(close?(+panel.dataset.card||150)+(group?26:30):apart&&group?14:big?92:78)};
     const x=panel.offsetLeft+panel.offsetWidth+16;
     return {x:l+x,y:t+24,w:w-x-24,h:h-48};
@@ -302,6 +302,13 @@ function Viewer(root){
       if(!engine||look||open)return;
       engine.toStep(0,{instant:true});to=aim();cur={...to};speed={};
       for(const p of engine.parts)p.opacity=p.solid;hinge();swinger=null;engine.active(false);
+    },
+    // Is any of the drawn model inside this part of the screen?
+    covers(r){
+      if(!engine)return false;engine.request(true);drawNow();
+      const b=canvas.getBoundingClientRect(),q=canvas.width/b.width,c=document.createElement('canvas');c.width=Math.ceil(r.width/2);c.height=Math.ceil(r.height/2);
+      const x=c.getContext('2d');x.drawImage(canvas,(r.left-b.left)*q,(r.top-b.top)*q,r.width*q,r.height*q,0,0,c.width,c.height);
+      const d=x.getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>40)n++;return n>2;
     },
     pull(){pull(name).catch(()=>{})},nudge,get ready(){return !!engine}
   };
