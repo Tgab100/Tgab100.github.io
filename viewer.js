@@ -280,7 +280,7 @@ function Viewer(root){
         ink.clearRect(0,0,c.width,c.height);ink.drawImage(canvas,0,0);
       };
       return {canvas:c,
-        run(clock){let last=0;const tick=()=>{loop=later(tick);const s=clamp((clock.currentTime||0)/320,0,1);if(s!==last)paint(last=s)};tick()},
+        run(clock,time){let last=0;const tick=()=>{loop=later(tick);const s=clamp((clock.currentTime||0)/time,0,1);if(s!==last)paint(last=s)};tick()},
         // As it was before the flight. If the page is really gone, home() follows.
         stop(){
           never(loop);flying=false;Object.assign(cur,from);engine.parts.forEach((p,n)=>p.opacity=solid[n]);hinge();

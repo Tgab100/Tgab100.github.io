@@ -247,14 +247,14 @@ function wake(){viewers.forEach((v,root)=>{draw(v,root);if(live(v,root)&&v.full)
 function away(page){page.classList.remove('on','top');page.inert=true;page.scrollTop=0;viewers.forEach(v=>{if(v.page===page){v.big?.reset();v.bubbles.reset();v.view?.home()}})}
 
 // Room under the page for the part of the screen behind Safari's toolbar.
-const FLOOR=140;
+const FLOOR=140,LONG=560,GLIDE='cubic-bezier(.4,.12,.1,1)';
 // Every frame of the opening, from the card (0) to the page (1). Returns the animations and the way to clear them.
 function shoot(page,tile,closing,between,shot){
-  const all=[],extra=[],time={duration:450,easing:MOVE,fill:'both'},add=(el,frames,o={})=>{
+  const all=[],extra=[],time={duration:LONG,easing:GLIDE,fill:'both'},add=(el,frames,o={})=>{
     if(closing)frames=frames.slice().reverse().map(f=>f.offset===undefined?f:{...f,offset:1-f.offset});
     all.push(el.animate(frames,{...time,...o}));
   };
-  const [root,v]=front(page),stage=$('.stage',page),words=$$('.builds,.nums,.brief,.gal,.app,.more-link,#more-drones,.next',page);
+  const [root,v]=front(page),stage=$('.stage',page),words=$$('.builds,.nums>div,.brief,.gal,.app,.more-link,#more-drones,.next',page);
   if(!tile||!seen(tile,.12)){add(page,[{opacity:0},{opacity:1}],{duration:260,easing:'linear'});return {all,extra}}
   const c=tile.getBoundingClientRect(),W=page.offsetWidth,s=stage.getBoundingClientRect(),y=page.scrollTop,flat=innerWidth===document.documentElement.clientWidth&&!$('html.locked');
   const seenH=page.offsetHeight,H=seenH+(flat?FLOOR:0);
@@ -264,22 +264,35 @@ function shoot(page,tile,closing,between,shot){
     page.offsetHeight;page.scrollTop=y;// a page that changes its position forgets how far it was scrolled
     extra.push(floor,{remove(){const t=page.scrollTop;page.classList.remove('laid');Object.assign(page.style,{top:'',width:'',height:'',paddingBottom:pad});page.offsetHeight;page.scrollTop=t}});
   }
-  add(page,[{clipPath:`inset(${c.top}px ${W-c.right}px ${H-c.bottom}px ${c.left}px)`},{clipPath:'inset(0px 0px 0px 0px)'}]);
+  // The page itself is see-through on the way. What is around the card sinks into the dark while its light grows, so there is
+  // no black edge that wipes over the neighbors.
+  page.classList.add('clear');extra.push({remove(){page.classList.remove('clear')}});
+  const dusk=document.createElement('div');dusk.className='dusk';dusk.style.cssText=`top:${scrollY}px;height:${seenH+FLOOR}px`;document.body.append(dusk);extra.push(dusk);
+  for(const d of [dusk,$('.floor',page)])if(d)add(d,[{opacity:0},{opacity:1,offset:.42},{opacity:1}],{easing:'linear'});
+  // The real card is away meanwhile, or its button would show under the one that moves.
+  tile.style.visibility='hidden';extra.push({remove(){tile.style.visibility=''}});
   // The menu stays above the card for as long as the card is there, as on the home page.
   if(!between){
     home[0].classList.add('over');extra.push({remove(){home[0].classList.remove('over')}});
-    add(home[0],[{opacity:1},{opacity:1,offset:.9},{opacity:0}],{easing:'linear'});
+    // The dark behind the menu stays until everything under it is dark, or the words there would show through.
+    if(home[0].classList.contains('past')){
+      const cap=document.createElement('div');cap.className='cap';cap.style.top=scrollY+'px';document.body.append(cap);extra.push(cap);
+      add(cap,[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.42},{opacity:0,offset:.43},{opacity:0}],{easing:'linear'});
+    }
+    add(home[0],[{opacity:1},{opacity:1,offset:.12},{opacity:0,offset:.4},{opacity:0}],{easing:'linear'});
   }
-  // The bar of the page takes the menu's place: one is there or the other, so no words ever cross.
-  add($('.bar',page),[{opacity:0},{opacity:0,offset:between?.35:.9},{opacity:1}],{easing:'linear'});
   // The card's light becomes the stage's light.
   const fly=document.createElement('div');fly.className='fly';fly.dataset.p=page.dataset.p;fly.setAttribute('aria-hidden','true');fly.style.cssText=`top:${y}px;width:${W}px;height:${H}px`;
   const under=fly.cloneNode();under.classList.add('under');extra.push(fly,under);
   const light=document.createElement('div');light.className='fly-light';light.style.cssText=`left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.height}px`;
   light.style.setProperty('--at',getComputedStyle(tile).getPropertyValue('--at'));
   page.append(under,fly);
-  const near=s.bottom>40&&s.top<seenH;
+  // Far down the page there is no stage to come from: the card rises out of the dark in its own place.
+  const near=s.bottom>40&&s.top<seenH,FAR=`translate(${c.width*.05}px,${70+c.height*.05}px) scale(.9)`;
   if(shot&&!near){shot.stop();shot=null}
+  // The menu leaves before the bar of the page comes, so no words ever cross. Far down, the bar covers words until they are gone.
+  const bar=$('.bar',page),edge=bar.getBoundingClientRect().bottom;
+  add(bar,[{opacity:0},{opacity:0,offset:.42},{opacity:1,offset:y>4?.6:.85},{opacity:1}],{easing:'linear'});
   // Underneath is the light of the stage itself, solid the whole way, so the card's light melts into it without a darker band.
   if(near){
     const glow=document.createElement('div');glow.className='ghost';glow.style.cssText=light.style.cssText;glow.style.setProperty('--at',getComputedStyle(stage).getPropertyValue('--at'));under.append(glow);
@@ -287,19 +300,43 @@ function shoot(page,tile,closing,between,shot){
     stage.classList.add('bare');extra.push({remove(){stage.classList.remove('bare')}});
   }
   under.append(light);
-  add(light,[{transform:'none'},{transform:near?`translate(${s.left-c.left}px,${s.top-c.top}px) scale(${s.width/c.width},${s.height/c.height})`:'none'}]);
+  add(light,[{transform:'none'},{transform:near?`translate(${s.left-c.left}px,${s.top-c.top}px) scale(${s.width/c.width},${s.height/c.height})`:FAR}]);
   // The stage shows only where that light already is, so no brighter strip runs ahead of it.
   const o=v=>Math.max(0,v)+'px';
   if(near)add(stage,[{clipPath:`inset(${o(c.top-s.top)} ${o(s.right-c.right)} ${o(s.bottom-c.bottom)} ${o(c.left-s.left)})`},{clipPath:'inset(0px 0px 0px 0px)'}]);
-  add(light,[{opacity:1},{opacity:1,offset:.25},{opacity:0,offset:.8},{opacity:0}],{easing:'linear'});
+  add(light,near?[{opacity:1},{opacity:1,offset:.25},{opacity:0,offset:.8},{opacity:0}]:[{opacity:1},{opacity:0,offset:.64},{opacity:0}],{easing:'linear'});
   // The words of the card leave first, the words of the page come last.
   const text=tile.cloneNode(true);text.removeAttribute('href');$('.th',text).style.visibility='hidden';text.className+=' fly-words';text.style.cssText=light.style.cssText;fly.append(text);
-  add(text,[{opacity:1},{opacity:0,offset:.35},{opacity:0}],{easing:'linear'});
-  for(const w of words)add(w,[{opacity:0},{opacity:0,offset:.35},{opacity:1}],{easing:'linear'});
+  add(text,[{opacity:1},{opacity:0,offset:.3},{opacity:0}],{easing:'linear'});
+  // The number on the card is also on the page: it travels there and never goes away.
+  const says=e=>e.textContent.replace(/\s+/g,' ').trim(),box=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()};
+  const fact=$('.fact',tile),label=fact&&fact.lastChild,twin=near&&fact&&$$('.nums>div',page).find(d=>says($('dd',d))===says($('b',fact))&&says($('dt',d))===label.textContent.trim());
+  const rides=twin&&box($('dd',twin)).bottom<seenH-10&&fact.getBoundingClientRect().bottom<seenH;// and both ends are on the screen
+  if(rides){
+    $('.fact b',text).style.visibility='hidden';
+    // Where the letters stand. The box around them is rounded to whole pixels, so it can be one pixel off.
+    const base=e=>{const i=document.createElement('i');i.style.display='inline-block';e.append(i);const y=i.getBoundingClientRect().bottom;i.remove();return y};
+    for(const [el,a,was] of [[$('dd',twin),box($('b',fact)),$('b',fact)],[$('dt',twin),box(label),fact]]){
+      const b=box(el);
+      // A label that breaks into other lines on the page can't travel, so it changes with the rest of the words.
+      if(Math.abs(b.height/a.height-1)>.4){add($('.fact',text),[{opacity:1},{opacity:0,offset:.1},{opacity:0}],{easing:'linear'});add(el,[{opacity:0},{opacity:0,offset:.42},{opacity:1,offset:.84},{opacity:1}],{easing:'linear'});continue}
+      if(was===fact)$('.fact',text).style.visibility='hidden';
+      const e=el.getBoundingClientRect(),k=a.width/b.width;
+      el.style.transformOrigin='0 0';extra.push({remove(){el.style.transformOrigin=''}});
+      add(el,[{transform:`translate(${a.left-e.left-(b.left-e.left)*k}px,${base(was)-e.top-(base(el)-e.top)*k}px) scale(${k})`},{transform:'none'}]);
+    }
+  }
+  // The page's own words rise into place one after the other, from the top down.
+  for(const w of words){
+    if(rides&&w===twin)continue;
+    const r=w.getBoundingClientRect(),late=near?.34+.16*clamp(r.top/seenH,0,1):.56;
+    add(w,[{opacity:0},{opacity:0,offset:late},{opacity:1,offset:late+(near?.42:.34)},{opacity:1}],{easing:'linear'});
+    if(r.top<seenH&&r.top>=edge&&!w.matches('.builds'))add(w,[{translate:'0px 34px'},{translate:'0px 0px'}]);
+  }
   // The product travels.
   const from=$('.th',tile),model=!!v.view,to=model?$('.poster',root):$('.slide>img',root),still=v.bubbles.on<0||model&&!root.classList.contains('ready');
   const hide=$$('.panel,.explode,.shut,.hint,.expand,.topic,.tools',root);
-  for(const w of hide)add(w,[{opacity:0},{opacity:0,offset:.45},{opacity:getComputedStyle(w).opacity}],{easing:'linear'});
+  for(const w of hide){const o=getComputedStyle(w).opacity;add(w,[{opacity:0},{opacity:0,offset:.42},{opacity:o,offset:.86},{opacity:o}],{easing:'linear'})}
   if(near&&from.naturalWidth&&to.naturalWidth){
     const a=drawn(from),b=drawn(to),same=from.currentSrc===to.currentSrc;
     const go=(src,own,other,fade)=>{
@@ -317,7 +354,7 @@ function shoot(page,tile,closing,between,shot){
       const pic=shot.canvas,own=under.lastChild;
       pic.className='fly-pic';pic.style.cssText=`left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px;transform-origin:0 0`;under.append(pic);
       add(pic,[{transform:`translate(${X}px,${Y}px) scale(${k})`},{transform:'none'}]);
-      shot.run(all.at(-1));extra.push({remove(){pic.remove();shot.stop()}});
+      shot.run(all.at(-1),LONG*.7);extra.push({remove(){pic.remove();shot.stop()}});
       // By then both look the same, so the change can't be seen.
       add(pic,[{opacity:0},{opacity:0,offset:.2},{opacity:1,offset:.26},{opacity:1}],{easing:'linear'});
       add(own,[{opacity:1},{opacity:1,offset:.26},{opacity:0,offset:.28},{opacity:0}],{easing:'linear'});
@@ -328,7 +365,8 @@ function shoot(page,tile,closing,between,shot){
   }else if(from.naturalWidth){
     // Scrolled past the stage there is nothing to travel, so the product appears in its place on the card.
     const a=drawn(from),i=new Image();i.src=from.currentSrc;i.alt='';i.className='fly-pic';i.style.cssText=`left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px`;fly.append(i);
-    add(i,[{opacity:1},{opacity:0,offset:.6},{opacity:0}],{easing:'linear'});
+    add(i,[{opacity:1},{opacity:1,offset:.3},{opacity:0,offset:.64},{opacity:0}],{easing:'linear'});
+    add(i,[{transform:'none'},{transform:`translate(${(c.left+c.width/2-a.x-a.w/2)*.1}px,${70+(c.top+c.height/2-a.y-a.h/2)*.1}px) scale(.9)`}]);
   }
   return {all,extra};
 }
