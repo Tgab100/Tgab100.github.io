@@ -228,8 +228,10 @@ html.locked{overflow:hidden}html.locked body{padding-right:var(--sb,0px)}html.lo
 .page .nums{padding:clamp(24px,2.6vw,40px) var(--pad) 0}
 .brief{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3vw,44px) clamp(28px,5vw,96px);padding:clamp(40px,4.4vw,72px) var(--pad) 0}
 .brief h3,.gal h3{font-size:clamp(27px,2.7vw,42px);letter-spacing:-.045em;line-height:1.05}
-.brief p{margin-top:14px;max-width:34em;font-size:clamp(19px,1.6vw,25px);line-height:1.34;letter-spacing:-.025em;color:#e6e4ee}
+.brief p,.brief ul{margin-top:14px;max-width:34em;font-size:clamp(19px,1.6vw,25px);line-height:1.34;letter-spacing:-.025em;color:#e6e4ee}
 .brief>div:only-child{grid-column:1/-1}
+.brief ul{padding:0;list-style:none}.brief li{position:relative;padding-left:1.05em}.brief li+li{margin-top:.5em}
+.brief li::before{content:"";position:absolute;left:.1em;top:.54em;width:.3em;height:.3em;border-radius:50%;background:currentColor;opacity:.75}
 .brief+#more-drones .brief{padding-top:clamp(28px,3vw,44px)}
 @media(min-width:1000px){.brief:has(>:nth-child(3)){grid-template-columns:repeat(3,1fr);column-gap:clamp(28px,4vw,72px)}}
 @media(min-width:760px) and (max-width:999px){.brief>:first-child:nth-last-child(3){grid-column:1/-1}}
