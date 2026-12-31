@@ -283,3 +283,35 @@ html:not(.keys) :focus-visible{outline:none}
 .page.holding .fly{z-index:40}
 @media(max-width:759px){.expand{right:14px;top:14px;width:46px;height:46px}.viewer[data-model] :is(.explode,.shut){right:68px}}
 @media(max-width:359px){.stage .viewer[data-model] .hint{display:none}}
+
+/* The drones page: tabs, model and "My approach" are one group. What all drones share comes after it. */
+.pick{position:relative;display:grid;grid-template-columns:minmax(0,1fr);overflow-x:clip}
+.pick #more-drones,.pick [data-build]{display:contents}
+.pickbar{grid-area:1/1/2/-1;position:sticky;top:84px;z-index:8;padding-bottom:14px;background:var(--night)}.page .pickbar .builds{margin-bottom:0}.page.clear .pickbar{background:none}
+.pick>.stage,.pick>div:not([class]):not([id]){grid-area:2/1}
+.pick .brief{grid-area:3/1;overflow:clip}.pick .gal{grid-area:4/1/5/-1;overflow-x:clip}.pick .more-link{grid-area:5/1/6/-1;overflow-x:clip}
+.pick .brief ul,.pick .rail,.pick .more-link .btn{transition:transform .45s var(--slide)}
+.pick .quiet :is(.brief,.gal,.more-link){position:absolute;inset:0 0 auto}.quiet h3,.off{visibility:hidden}
+.pick #more-drones .brief{grid-template-columns:minmax(0,1fr);padding-top:clamp(12px,2vw,28px)}
+.pick .gal{padding-top:clamp(36px,3.4vw,52px)}.pick .more-link{padding-top:24px}
+.page>.shared{padding-top:clamp(44px,4.4vw,72px)}.shared+.tile.next{margin-top:clamp(48px,4.4vw,72px)}
+.page .pick .stage{height:clamp(420px,56vw,560px);--at:50% 46%}
+.apart .panel{transition:opacity .15s,visibility 0s .15s}.pick .apart .panel{opacity:0;visibility:hidden}
+@media(max-width:759px){.pickbar{top:68px;padding-bottom:10px}.page .pick .stage{height:clamp(310px,44svh,400px);--at:50% 42%}}
+@media(max-width:359px){.pick .part-layer span{font-size:12px;letter-spacing:-.03em}}
+@media(min-width:760px){
+ .page[data-p=drones] :is(.stage,.ghost)::before{background:linear-gradient(to top,#0b0a10d9 0,#0b0a1099 16%,#0b0a1000 40%)}
+ .pick .viewer canvas{-webkit-mask:none;mask:none}
+ .pick .panel{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;pointer-events:none}
+ .pick .row{height:86px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;pointer-events:auto}.pick .row::-webkit-scrollbar{display:none}
+ .pick .row.held{height:240px;overflow-x:hidden;pointer-events:none}.pick .row.held .bubs{min-width:4000px}
+ .pick .bubs{flex-direction:row;align-items:flex-end;gap:8px;width:max-content;height:100%;padding:0 var(--pad) 28px;transition:transform .45s var(--slide)}
+ .pick .bub.arrow .tip{height:44px}
+ .pick .hint{right:auto;left:var(--pad);top:38px;bottom:auto}
+}
+@media(min-width:1100px){
+ .pick{grid-template-columns:minmax(0,1.9fr) minmax(400px,1fr)}
+ .page .pick .stage{height:clamp(460px,min(100svh - 190px,40vw),760px)}
+ .pick #more-drones .brief{grid-area:2/2;align-content:start;padding-block:clamp(48px,6vw,110px) 0}
+ .page[data-p=drones] :is(.stage,.ghost)::before{background:linear-gradient(to top,#0b0a10d9 0,#0b0a1099 16%,#0b0a1000 40%),linear-gradient(to left,#0b0a10 0,#0b0a10e6 4%,#0b0a10a8 10%,#0b0a1060 17%,#0b0a1026 25%,#0b0a1000 34%)}
+}

@@ -8,6 +8,8 @@ function drawNow(){const t=performance.now();for(const [id,f] of [...jobs]){neve
 // One spring drives the camera, so a tap in the middle of a move turns it round from where it is.
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+// The names of the parts stand in a row under the model: always on a phone, and wherever the words stand beside the stage.
+const inRow=root=>root.clientWidth<760||!!root.closest('.pick');
 // Per model. parts = component names in the model file. mm = how many millimeters of the model fill the view.
 // whole, apart = the outermost points as [height, distance from the turning axis], measured from every part, so the
 // view always has room for a full turn. pose picture: size and center in mm at the starting angle.
@@ -69,13 +71,15 @@ function Viewer(root){
     panel=root.querySelector('.panel'),surface=root.querySelector('.surface');
   const KEYS=['az','el','cx','cy','cz','ls','x','y','swing','ak','ax','ay'];
   let engine,look=null,open=false,cur=null,to=null,speed={},frame=0,then=0,shown=false,turned=[0,0],nudged=false,roam=false,box=null,known=[0,0],rush=0,callouts,swinger=null,flying=false;
-  const phone=()=>root.clientWidth<760;
+  const phone=()=>inRow(root),group=!!root.closest('.pick');
   // The part of the stage that belongs to the model: right of the names on a computer, above them on a phone.
-  function region(close=look){
+  function region(close=look,apart=false){
     // Going back from full screen, the model aims for the stage's place on the page.
     const w=box?box.w:root.clientWidth,h=box?box.h:root.clientHeight,l=box?box.x:0,t=box?box.y:0;
     // On a phone the open card needs more room at the bottom than the row of names.
-    if(phone())return {x:l,y:t+64,w,h:h-64-(close?(+panel.dataset.card||150)+30:78)};
+    // In a group the row of names is away while the parts are apart, so the parts get its room too.
+    const big=w>=760,top=big?84:64;
+    if(phone())return {x:l,y:t+top,w,h:h-top-(close?(+panel.dataset.card||150)+30:apart&&group?14:big?92:78)};
     const x=panel.offsetLeft+panel.offsetWidth+16;
     return {x:l+x,y:t+24,w:w-x-24,h:h-48};
   }
@@ -84,7 +88,7 @@ function Viewer(root){
     const c=Math.cos(tilt*Math.PI/180),s=Math.abs(Math.sin(tilt*Math.PI/180));
     let up=-1/0,down=1/0,out=0;
     for(const [y,r] of points){up=Math.max(up,y*c+r*s);down=Math.min(down,y*c-r*s);out=Math.max(out,r)}
-    const air=points===set.whole&&set.air||1,big=root.classList.contains('free');
+    const air=points===set.whole&&set.air||1,big=group||root.classList.contains('free');
     return {k:Math.min(R.w*(big?.94:.84)*air/(2*out),R.h*(big?.9:.82)*air/(up-down)),middle:(up+down)/2};
   }
   function placePoster(){
@@ -92,12 +96,12 @@ function Viewer(root){
     poster.style.cssText='width:'+set.size[0]*k+'px;height:'+set.size[1]*k+'px;left:'+(R.x+R.w/2+dx-set.size[0]*k/2)+'px;top:'+(R.y+R.h/2-dy-set.size[1]*k/2)+'px';
   }
   const plan=R=>{
-    const small=phone(),rows=small&&set.reach[1]<set.reach[0]*1.3,beside=rows?30:small?100:190,above=rows?44:34;
+    const small=phone(),rows=small&&set.reach[1]<set.reach[0]*1.3,beside=rows?30:small?100:190,above=rows?group?38:44:34;
     return {rows,edge:small?8:4,scale:Math.min((R.w/2-beside)/set.reach[0],(R.h/2-above)/set.reach[1])};
   };
   // Where the camera stands when the parts are fully apart, at this tilt.
   function wide(el){
-    const R=region(null),{k:room,middle}=fit(set.apart,el,R),k=Math.min(room,plan(R).scale);
+    const R=region(null,true),{k:room,middle}=fit(set.apart,el,R),k=Math.min(room,plan(R).scale);
     return {ak:Math.log(k),ax:R.x+R.w/2-root.clientWidth/2,ay:root.clientHeight/2-R.y-R.h/2-middle*k};
   }
   const aim=()=>{const a=near();return Object.assign(a,wide(a.el))};
@@ -187,7 +191,7 @@ function Viewer(root){
     cur=aim();to={...cur};
     // The names live in the model's part of the stage, so they never cross the list.
     const holder=root.querySelector('.names');holder.dataset.model=name;
-    let R=region();
+    let R=region(null,true);
     const inside={parts:engine.parts,get size(){return [R.w,R.h]},request:()=>engine.request(),project:(p,a)=>{const [x,y]=engine.project(p,a);return [x-R.x,y-R.y]}};
     const draw=makeCallouts(holder,inside,model.labels,(w,h)=>{
       const {rows,edge,scale}=plan(R);
@@ -195,7 +199,7 @@ function Viewer(root){
       const tall=set.reach[1]*scale+18;
       return {rows,first:Math.max(12,h/2-tall),last:Math.min(h-12,h/2+tall),lo:10,hi:w-10};
     });
-    callouts=show=>{R=region();holder.style.cssText='left:'+R.x+'px;top:'+R.y+'px;width:'+R.w+'px;height:'+R.h+'px';draw(show)};
+    callouts=show=>{R=region(null,true);holder.style.cssText='left:'+R.x+'px;top:'+R.y+'px;width:'+R.w+'px;height:'+R.h+'px';draw(show)};
     engine.st.az=cur.az;engine.st.el=cur.el;
     engine.active(shown);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{root.classList.add('ready');if(look||open)apply()}));
