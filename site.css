@@ -290,15 +290,15 @@ html:not(.keys) :focus-visible{outline:none}
 .pickbar{grid-area:1/1/2/-1;position:sticky;top:84px;z-index:8;padding-bottom:14px;background:var(--night)}.page .pickbar .builds{margin-bottom:0}.page.clear .pickbar{background:none}
 .pick>.stage,.pick>div:not([class]):not([id]){grid-area:2/1}
 .pick .brief{grid-area:3/1;overflow:clip}.pick .gal{grid-area:4/1/5/-1;overflow-x:clip}.pick .more-link{grid-area:5/1/6/-1;overflow-x:clip}
-.pickbar .builds button{min-height:46px}.page .pick .nums{padding:0}.pick .brief h3{margin-top:clamp(26px,2.6vw,40px)}
-.pick .brief ul,.pick .nums,.pick .rail,.pick .more-link .btn{transition:transform .45s var(--slide)}
-.pick .quiet :is(.brief,.gal,.more-link){position:absolute;inset:0 0 auto}.quiet h3,.off{visibility:hidden}
+.pickbar .builds button{min-height:46px}.pick .stats{display:flex;gap:26px;margin:0;max-width:none;font-size:20px;line-height:1.2;letter-spacing:-.025em;color:#c3c0cf;white-space:nowrap}.stats span{display:flex;align-items:center;gap:.32em}.stats b{color:#fff;font-weight:600}.stats svg{width:1.2em;height:1.2em;flex:none}.pick .brief h3{margin-top:clamp(26px,2.6vw,40px)}
+.pick .brief>div,.pick .gal>*,.pick .more-link .btn{transition:transform .45s var(--slide)}
+.pick .quiet :is(.brief,.gal,.more-link){position:absolute;inset:0 0 auto}.off{visibility:hidden}
 .pick #more-drones .brief{grid-template-columns:minmax(0,1fr);padding-top:clamp(12px,2vw,28px)}
 .pick .gal{padding-top:clamp(36px,3.4vw,52px)}.pick .more-link{padding-top:24px}
 .page>.shared{padding-top:clamp(44px,4.4vw,72px)}.shared+.tile.next{margin-top:clamp(48px,4.4vw,72px)}
 .page .pick .stage{height:clamp(420px,56vw,560px);--at:50% 46%}
 .apart .panel{transition:opacity .15s,visibility 0s .15s}.pick .apart .panel{opacity:0;visibility:hidden}
-@media(max-width:759px){.pickbar{top:68px;padding-bottom:10px}.page .pick .stage{height:clamp(310px,100svh - 305px,520px);--at:50% 42%}.pick #more-drones .brief{padding-top:14px}.pick .brief h3{margin-top:22px}}
+@media(max-width:759px){.pickbar{top:68px;padding-bottom:10px}.page .pick .stage{height:clamp(310px,100svh - 305px,520px);--at:50% 42%}.pick #more-drones .brief{padding-top:14px}.pick .brief h3{margin-top:20px}.pick .stats{justify-content:space-between;max-width:400px;gap:8px;font-size:clamp(13.5px,4.3vw,18px);letter-spacing:-.035em}}
 @media(max-width:359px){.pick .part-layer span{font-size:12px;letter-spacing:-.03em}}
 @media(min-width:760px){
  .page[data-p=drones] :is(.stage,.ghost)::before{background:linear-gradient(to top,#0b0a10d9 0,#0b0a1099 16%,#0b0a1000 40%)}

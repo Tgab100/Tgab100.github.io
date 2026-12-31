@@ -106,24 +106,26 @@ viewers.forEach((v,root)=>{near.observe(root);full.observe(root)});
 $$('.builds').forEach(tabs=>{
   const all=$$('button',tabs),stage=$('#'+tabs.dataset.stage),panes=$$('.viewer',stage);
   let turnNo=0;
-  const sets=$$('#'+tabs.dataset.more+' [data-build]'),ride=sets.map(g=>$$('.brief ul,.nums,.rail,.more-link .btn',g));
+  const sets=$$('#'+tabs.dataset.more+' [data-build]'),ride=sets.map(g=>$$('.brief>div,.gal>*,.more-link .btn',g));
+  // Everything a build says moves as one block, by the full width of its column, like the model over it.
+  const wide=e=>e.matches('.btn')?'100vw':e.matches('.brief>div')?'100% + 2*var(--pad)':'100%';
   // The lists differ in length. What stands below moves up or down on the same clock, so no gap stays and nothing jumps.
   const below=sets.length?[...sets.flatMap(g=>$$('.gal,.more-link',g)),...$$('.shared,.next',tabs.closest('.page'))]:[];
   let shift=[];
   function place(i,cut){
     const spot=()=>below.map(e=>e.getBoundingClientRect().top),was=cut?null:spot();
     shift.forEach(a=>a.cancel());shift=[];
-    sets.forEach((g,k)=>{g.classList.toggle('quiet',k!==i);ride[k].forEach(e=>e.style.transform=k===i?'':'translateX('+(k-i)*112+'%)')});
+    sets.forEach((g,k)=>{g.classList.toggle('quiet',k!==i);ride[k].forEach(e=>e.style.transform=k===i?'':'translateX(calc('+(k-i)+'*('+wide(e)+')))')});
     if(cut)return;
     const now=spot();
     below.forEach((e,n)=>{const d=was[n]-now[n];if(Math.abs(d)>.5&&!e.closest('.off'))shift.push(e.animate([{translate:'0px '+d+'px'},{translate:'0px 0px'}],{duration:450,easing:'cubic-bezier(.32,.72,0,1)'}))});
   }
   // The card on the home page shows the build that was picked last, so the same product travels in and out.
   function card(i){
-    const from=$('.poster',panes[i])||$('.slide>img',panes[i]),time=sets[i]&&$('.nums dd',sets[i]);
+    const from=$('.poster',panes[i])||$('.slide>img',panes[i]),time=sets[i]&&$('.stats b',sets[i]);
     $$('.tile[href="#'+tabs.closest('.page').id+'"]').forEach(t=>{
       $('.th',t).src=from.getAttribute('src');
-      if(time){const b=document.createElement('b');b.textContent=time.textContent;$('.fact',t).replaceChildren(b,' '+all[i].firstChild.textContent+' flight time')}
+      if(time){const b=document.createElement('b');b.textContent=time.textContent;$('.fact',t).replaceChildren(b,' '+all[i].firstChild.textContent+' battery life')}
     });
   }
   function pick(i,first=false){
